@@ -1,0 +1,1404 @@
+/* ORKr simple shell (simple-ui.js). Solid surfaces only: no frost, no glass. Scoped to html.o-simple / #sx. */
+html.o-simple body > header.top,
+html.o-simple body > nav.tabs,
+html.o-simple body > main.wrap,
+html.o-simple body > footer.foot,
+html.o-simple #o-more-panel,
+html.o-simple .o-more-btn,
+html.o-simple #level-btn,
+html.o-simple #welcome,
+html.o-simple #unlocks,
+html.o-simple #roadmap-home{display:none!important}
+html.o-simple body::before,html.o-simple body::after{display:none!important}
+#sx-boot{display:none}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(:has(#sx)) #sx-boot{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  position:fixed;inset:0;z-index:9999;margin:0;
+  background:#F4F6F8;color:#0A0B0D;
+  font-family:var(--sx-font,-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif)
+}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(:has(#sx)) #sx-boot>img[src*="orkr-logo"]{width:28px;height:28px;display:block;flex:none}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(:has(#sx)) #sx-boot b{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:#0A0B0D}
+@media (prefers-color-scheme:dark){
+  html.o-simple:not(.sx-ready):not(.sx-legacy):not(:has(#sx)) #sx-boot{background:#0A0B0D;color:#F3F5F8}
+  html.o-simple:not(.sx-ready):not(.sx-legacy):not(:has(#sx)) #sx-boot b{color:#F3F5F8}
+}
+html.sx-ready #sx-boot,html.sx-legacy #sx-boot,html:not(.o-simple) #sx-boot,html.sx-splash-skip #sx-boot,html:has(#sx) #sx-boot:not(.sx-splash-full){display:none!important}
+html.o-simple body{background:var(--sx-bg)!important;padding:0!important}
+html.o-simple{
+  --sx-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+  --sx-blue:#1A6BFF;--sx-blue-press:#1458D6;--sx-done:#1A6BFF;--sx-field:#EEF3FF;
+  --sx-bg:#F4F6F8;--sx-surface:#FFFFFF;--sx-surface-2:#F4F6F9;--sx-fill:#EBEEF2;
+  --sx-text:#0A0B0D;--sx-text-2:#545A66;--sx-text-3:#6B7280;
+  --sx-sep:rgba(10,11,13,.09);--sx-sep-strong:rgba(10,11,13,.22);--sx-radio-ring:rgba(10,11,13,.55);
+  --sx-pos:#08713F;--sx-pos-tint:#E3F3EA;--sx-wait:#8A4B00;--sx-wait-tint:#FFF1D6;
+  --sx-agent:#1450CC;--sx-link:#1458D6;--sx-bad:#A31515;--sx-bad-tint:#FDE8E8;--sx-urg:#B3261E;--sx-urg-on:#FFFFFF;
+  --sx-av-grok:#0A0B0D;--sx-av-grok-t:#FFFFFF;--sx-av-claude:#D97757;--sx-av-claude-t:#FFFFFF;--sx-av-slate:#566070;--sx-av-slate-t:#FFFFFF;--sx-claude-text:#A4441F;
+  --sx-shadow:0 1px 2px rgba(10,11,13,.05),0 0 0 1px rgba(10,11,13,.06);
+  --sx-dock:64px;--sx-head:56px;
+}
+@media (prefers-color-scheme:dark){
+  html.o-simple{
+    --sx-blue:#2E6BFF;--sx-blue-press:#4A80FF;--sx-done:#4C82FF;--sx-field:#1A2744;
+    --sx-bg:#0A0B0D;--sx-surface:#15171B;--sx-surface-2:#1C1F25;--sx-fill:#252930;
+    --sx-text:#F3F5F8;--sx-text-2:#B4BAC4;--sx-text-3:#9AA1AD;
+    --sx-sep:rgba(255,255,255,.09);--sx-sep-strong:rgba(255,255,255,.28);--sx-radio-ring:rgba(255,255,255,.42);
+    --sx-pos:#6BDDA5;--sx-pos-tint:rgba(92,214,154,.16);--sx-wait:#F6C25A;--sx-wait-tint:rgba(244,183,64,.16);
+    --sx-agent:#9CBCFF;--sx-link:#9CBCFF;--sx-bad:#FF9C9C;--sx-bad-tint:rgba(255,107,107,.18);--sx-urg:#FF8A80;--sx-urg-on:#2A0606;
+    --sx-av-grok:#F3F5F8;--sx-av-grok-t:#0A0B0D;--sx-av-claude:#D97757;--sx-av-claude-t:#FFFFFF;--sx-av-slate:#9AA3B2;--sx-av-slate-t:#0A0B0D;--sx-claude-text:#F0A184;
+    --sx-shadow:0 0 0 1px rgba(255,255,255,.08);
+  }
+}
+#sx{font-family:var(--sx-font);color:var(--sx-text);background:var(--sx-bg);min-height:100vh;min-height:100dvh;line-height:1.4;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--sx-dock) + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+#sx *,#sx *::before,#sx *::after{box-sizing:border-box}
+#sx button,#sx input,#sx select,#sx textarea{font:inherit;color:inherit;letter-spacing:normal;text-transform:none}
+#sx button{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;box-shadow:none;border-radius:0;min-height:0;width:auto;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+#sx button:disabled{cursor:default;opacity:.55}
+#sx :focus-visible{outline:3px solid rgba(26,107,255,.45);outline-offset:2px}
+#sx h1,#sx h2,#sx h3,#sx p{margin:0}
+#sx a{color:var(--sx-link)}
+
+/* header: solid */
+#sx .sx-top{position:sticky;top:0;z-index:40;height:calc(var(--sx-head) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 6px 0 16px;
+  display:flex;align-items:center;justify-content:space-between;background:var(--sx-bg);border-bottom:1px solid var(--sx-sep)}
+#sx .sx-brand{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;color:var(--sx-text);text-decoration:none}
+#sx .sx-brand img{width:28px;height:28px;display:block;flex:none}
+#sx .sx-brand b{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+#sx .sx-icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--sx-text);flex:none}
+
+/* main */
+#sx .sx-main{width:100%;max-width:720px;margin:0 auto;padding:16px 16px 24px}
+#sx .sx-screen,#sx .sx-conn-slot{display:none}
+#sx[data-view="plan"] .sx-screen[data-s="plan"],#sx[data-view="agents"] [data-s="agents"],#sx[data-view="check"] .sx-screen[data-s="check"],#sx[data-view="safe"] .sx-screen[data-s="safe"]{display:block}
+#sx .sx-h1{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.03em;margin:4px 0 14px}
+#sx .sx-lead{font-size:15px;line-height:21px;color:var(--sx-text-2);margin:-6px 0 16px}
+#sx .sx-card{background:var(--sx-surface);border-radius:16px;box-shadow:var(--sx-shadow);padding:16px;margin:0 0 12px}
+#sx .sx-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}
+#sx .sx-when{font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text)}
+#sx .sx-count{font-size:13px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--sx-text-2);white-space:nowrap}
+#sx .sx-bar{height:6px;border-radius:999px;background:var(--sx-field);overflow:hidden}
+#sx .sx-bar>i{display:block;height:100%;background:var(--sx-blue);border-radius:inherit;min-width:0}
+#sx .sx-hint,#sx .sx-note{font-size:13px;line-height:18px;color:var(--sx-text-3);margin:10px 0 0}
+#sx .sx-note{margin:8px 0 12px}
+#sx .sx-sub{font-size:14px;line-height:20px;color:var(--sx-text-2)}
+#sx .sx-date{font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2);margin:4px 0 10px}
+#sx .sx-empty{font-size:15px;line-height:21px;color:var(--sx-text-2);background:var(--sx-surface);border-radius:16px;box-shadow:var(--sx-shadow);padding:20px 16px;margin:0 0 12px}
+#sx .sx-link{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;color:var(--sx-link)}
+#sx .sx-example{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--sx-wait-tint);color:var(--sx-text);border-radius:12px;padding:6px 6px 6px 14px;margin:0 0 14px;font-size:14px;line-height:20px}
+
+/* segmented control */
+#sx .sx-seg{display:flex;gap:2px;background:var(--sx-fill);border-radius:12px;padding:3px;margin:0 0 12px}
+#sx .sx-seg button{flex:1;min-width:0;min-height:44px;border-radius:9px;text-align:center;font-size:14px;line-height:18px;font-weight:600;color:var(--sx-text-2)}
+#sx .sx-seg button[aria-selected="true"]{background:var(--sx-surface);color:var(--sx-text);box-shadow:0 1px 2px rgba(10,11,13,.08),0 0 0 1px var(--sx-sep)}
+
+/* tasks */
+#sx .sx-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+#sx .sx-task{display:flex;align-items:flex-start;gap:8px;background:var(--sx-surface);border-radius:16px;box-shadow:var(--sx-shadow);padding:10px 14px 12px 8px}
+#sx .sx-check{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#sx .sx-check i{width:24px;height:24px;border-radius:50%;border:2px solid var(--sx-sep-strong);background:var(--sx-surface);display:grid;place-items:center;box-sizing:border-box}
+#sx .sx-check:not([aria-pressed="true"]) i{border-color:var(--sx-sep-strong);border-width:2px}
+#sx .sx-check[aria-pressed="true"] .sx-minidot{display:none}
+@keyframes sx-check-pop{0%{transform:scale(.7)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+#sx .sx-check.sx-pop i{animation:sx-check-pop .32s cubic-bezier(.2,1.4,.3,1)}
+@media (prefers-reduced-motion:reduce){#sx .sx-check.sx-pop i{animation:none}}
+#sx .sx-check[aria-pressed="true"] i{background-color:var(--sx-done);border-color:var(--sx-done);border-width:2px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath d='M778.24 512A266.24 266.24 0 0 1 245.76 512' fill='none' stroke='%23fff' stroke-width='81.92'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+#sx .sx-task-body{flex:1;min-width:0;padding-top:10px}
+#sx .sx-task h3{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;overflow-wrap:anywhere}
+#sx .sx-task.is-done h3{color:var(--sx-text-2)}
+#sx .sx-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#sx .sx-goal{font-size:13px;line-height:18px;color:var(--sx-text-3);margin-top:6px;overflow-wrap:anywhere}
+#sx .sx-pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12.5px;line-height:16px;font-weight:600;white-space:nowrap;background:var(--sx-fill);color:var(--sx-text-2);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#sx .sx-pill.sx-agent,#sx .sx-pill.sx-working{background:var(--sx-field);color:var(--sx-agent)}
+#sx .sx-pill.sx-wait{background:var(--sx-wait-tint);color:var(--sx-wait)}
+#sx .sx-pill.sx-ok{background:var(--sx-pos-tint);color:var(--sx-pos)}
+#sx .sx-pill.sx-new{background:transparent;color:var(--sx-text-2);box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+
+/* forms and buttons */
+#sx .sx-add-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;border-radius:16px;background:var(--sx-blue);color:#fff;box-shadow:none;font-size:16px;font-weight:600;margin:0 0 12px}
+#sx .sx-add-btn span{font-size:22px;line-height:1;font-weight:500;color:#fff}
+#sx .sx-add-btn:active{background:var(--sx-blue-press)}
+#sx .sx-form{display:flex;flex-direction:column;gap:8px}
+#sx .sx-lab{font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2)}
+#sx .sx-form input:not([type=hidden]),#sx .sx-form select,#sx .sx-form textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--sx-sep-strong);background:var(--sx-surface-2);color:var(--sx-text);font-size:16px;line-height:22px;margin:0 0 4px;box-shadow:none;max-width:100%}
+#sx .sx-form textarea{resize:vertical}
+#sx .sx-two{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:420px){#sx .sx-two{grid-template-columns:1fr 1fr}}
+#sx .sx-two>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+#sx .sx-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#sx .sx-acts-row{flex-direction:row}
+#sx .sx-acts-row .sx-btn{flex:1}
+#sx .sx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:999px;font-size:15px;line-height:20px;font-weight:600;text-align:center;width:100%}
+#sx .sx-primary{background:var(--sx-blue);color:#fff}
+#sx .sx-primary:active{background:var(--sx-blue-press)}
+#sx .sx-ghost{background:var(--sx-surface);color:var(--sx-text);box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+
+/* goals */
+#sx .sx-meters{display:flex;flex-direction:column;gap:14px}
+#sx .sx-meter.sx-card{padding:14px 16px 14px}
+#sx .sx-goalcard h2{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+#sx .sx-goalcard .sx-sub{margin:0 0 12px}
+#sx .sx-goalcard>.sx-row:first-child{margin-bottom:6px}
+
+/* agents */
+#sx .sx-agent-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#sx .sx-agent-head>div{min-width:0;flex:1}
+#sx .sx-agent h2{font-size:17px;line-height:22px;font-weight:700}
+#sx .sx-avatar{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--sx-field);color:var(--sx-agent);font-size:15px;font-weight:700}
+#sx .sx-conn{flex:none;font-size:12.5px;line-height:16px;font-weight:600;color:var(--sx-pos);background:var(--sx-pos-tint);border-radius:999px;padding:4px 9px}
+#sx .sx-jobs{list-style:none;margin:0;padding:0}
+#sx .sx-jobs li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--sx-sep);font-size:15px;line-height:20px}
+#sx .sx-jobs li:first-child{border-top:0;padding-top:0}
+#sx .sx-label{flex:1;min-width:0;overflow-wrap:anywhere}
+#sx .sx-jobs .sx-pill{flex:none}
+#sx .sx-conn-slot .o-soon-conn.sx-anchor{display:none}
+#sx .sx-conn-slot #orkr-mcp-preview{margin:0 0 12px;background:var(--sx-surface);color:var(--sx-text-2);border:0;box-shadow:var(--sx-shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+#sx .sx-conn-slot .o-soon-conn-name{color:var(--sx-text)}
+#sx .sx-conn-slot .o-soon-conn-note{color:var(--sx-text-2)}
+
+/* check it */
+#sx .sx-from{font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2);margin:0 0 6px;overflow-wrap:anywhere}
+#sx .sx-result h2{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 10px;overflow-wrap:anywhere}
+#sx .sx-draft{font-size:15px;line-height:22px;color:var(--sx-text);background:var(--sx-surface-2);border-radius:12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#sx .sx-draft.is-clamped{max-height:calc(22px * 8 + 24px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+#sx .sx-result .sx-form{margin-top:12px}
+
+/* start safe sub screen: the existing card, solid */
+#sx .sx-subhead{margin:0 0 4px}
+#sx .sx-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 8px 0 0;font-size:15px;font-weight:600;color:var(--sx-link)}
+#sx .sx-safe-slot #safe-track{display:block!important;margin:0 0 12px}
+#sx #safe-track .trk-body .check,#sx #safe-track .trk-sub{color:var(--sx-text-2)}
+
+/* intro for first visit (homepage heading lives here) */
+#sx .sx-intro-slot #intro{display:block!important;margin:0 0 8px;padding:0}
+#sx .sx-intro-slot .o-pagehead{padding:0}
+#sx .sx-intro-slot #intro .intro-h{font-size:30px;line-height:36px;letter-spacing:-.03em;color:var(--sx-text);margin:0 0 6px}
+#sx .sx-intro-slot #intro p{color:var(--sx-text-2);font-size:15px;line-height:21px;margin:0 0 4px}
+#sx .sx-intro-slot #intro details.more{margin:0}
+#sx .sx-intro-slot #intro b,#sx .sx-intro-slot #intro summary,#sx .sx-intro-slot #intro .safe-link{color:var(--sx-link)}
+#sx .sx-intro-slot #intro summary{min-height:44px;display:flex;align-items:center;font-weight:600}
+
+/* bottom nav: solid */
+#sx .sx-dock{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--sx-dock) + env(safe-area-inset-bottom,0px));padding:0 8px env(safe-area-inset-bottom,0px);
+  display:grid;grid-template-columns:repeat(3,1fr);background:var(--sx-surface);border-top:1px solid var(--sx-sep)}
+#sx .sx-dock-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:var(--sx-dock);color:var(--sx-text-3);font-size:12px;line-height:14px;font-weight:600;text-align:center}
+#sx .sx-dock-btn svg{display:block}
+#sx .sx-dock-btn[aria-current="page"]{color:var(--sx-blue)}
+@media (prefers-color-scheme:dark){#sx .sx-dock-btn[aria-current="page"]{color:#9CBCFF}}
+#sx .sx-badge{position:absolute;top:7px;left:calc(50% + 7px);min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--sx-blue);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--sx-surface);font-variant-numeric:tabular-nums}
+#sx .sx-badge[hidden]{display:none}
+
+/* menu: solid, high contrast */
+#sx .sx-scrim{display:none;position:fixed;inset:0;z-index:70;background:rgba(10,11,13,.5)}
+#sx .sx-menu{display:none;position:fixed;inset:0;z-index:71;background:#FFFFFF;color:#0A0B0D;overflow:auto;padding:0 16px 32px}
+html.sx-menu-open #sx .sx-scrim,html.sx-menu-open #sx .sx-menu{display:block}
+#sx .sx-menu-top{position:sticky;top:0;height:calc(var(--sx-head) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px 8px;padding-left:16px;padding-right:6px;background:inherit;border-bottom:1px solid rgba(10,11,13,.1)}
+#sx .sx-menu-top h2{flex:1;font-size:17px;line-height:22px;font-weight:700}
+#sx .sx-menu .sx-icon{color:inherit}
+#sx .sx-group{margin:16px 0 0;padding:0}
+#sx .sx-group+.sx-group{margin-top:24px}
+#sx .sx-group-label{margin:0 4px 6px;font-size:13px;line-height:18px;font-weight:600;color:#4A4F57}
+#sx .sx-menu-p{margin:0 4px 8px;font-size:15px;line-height:21px;color:#3D424A}
+#sx .sx-mlist{list-style:none;margin:0;padding:0}
+#sx .sx-mlist li+li .sx-mrow{border-top:1px solid rgba(10,11,13,.1)}
+#sx .sx-mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 4px;font-size:17px;line-height:22px;font-weight:500;color:inherit;text-decoration:none;cursor:pointer}
+#sx .sx-chev{color:#6B7280;flex:none;display:flex}
+@media (prefers-color-scheme:dark){
+  #sx .sx-menu{background:#15171B;color:#F3F5F8}
+  #sx .sx-menu-top{border-bottom-color:rgba(255,255,255,.12)}
+  #sx .sx-group-label{color:#B4BAC4}
+  #sx .sx-menu-p{color:#D3D8DF}
+  #sx .sx-mlist li+li .sx-mrow{border-top-color:rgba(255,255,255,.12)}
+  #sx .sx-chev{color:#9AA1AD}
+}
+
+/* footer */
+#sx .sx-foot{max-width:720px;margin:0 auto;padding:8px 16px 24px;font-size:12.5px;line-height:18px;color:var(--sx-text-3)}
+#sx .sx-foot a{display:inline-flex;min-height:44px;min-width:44px;padding:0 4px;margin-left:-4px;align-items:center;font-weight:600;font-size:14px}
+#sx .sx-foot p{margin:0}
+
+/* trips and full plans use the older page with a way back */
+#sx .sx-legacy-bar{display:none}
+html.o-simple.sx-legacy body > main.wrap{display:block!important}
+html.o-simple.sx-legacy main.wrap > :not(#trip-setup):not(#output){display:none!important}
+html.sx-legacy #sx{min-height:0;padding-bottom:0}
+html.sx-legacy #sx .sx-main,html.sx-legacy #sx .sx-dock,html.sx-legacy #sx .sx-foot,html.sx-legacy #sx .sx-rail{display:none}
+html.sx-legacy #sx .sx-legacy-bar{display:block;max-width:720px;margin:0 auto;padding:4px 12px}
+
+html.o-simple #toast{bottom:calc(var(--sx-dock) + 16px + env(safe-area-inset-bottom,0px))}
+
+/* desktop: left rail, task list, slim progress column */
+#sx .sx-rail,#sx .sx-aside{display:none}
+@media (min-width:1024px){
+  #sx{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-bottom:0}
+  #sx .sx-rail{display:flex;flex-direction:column;gap:4px;grid-column:1;grid-row:1 / span 3;position:sticky;top:0;height:100vh;padding:20px 16px;background:var(--sx-surface);border-right:1px solid var(--sx-sep)}
+  #sx .sx-rail .sx-brand{margin:0 8px 24px}
+  #sx .sx-rail-nav{display:flex;flex-direction:column;gap:4px}
+  #sx .sx-nav{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--sx-text-2);width:100%;text-align:left}
+  #sx .sx-nav[aria-current="page"]{background:var(--sx-field);color:var(--sx-text)}
+  #sx .sx-nav .sx-badge{position:static;margin-left:auto;box-shadow:none}
+  #sx .sx-rail-menu{margin-top:auto}
+  #sx .sx-top{display:none}
+  #sx .sx-main{grid-column:2;grid-row:2;max-width:1000px;margin:0;padding:24px 40px 48px}
+  #sx .sx-foot{grid-column:2;grid-row:3;margin:0;padding:0 40px 24px}
+  #sx .sx-dock{display:none}
+  #sx .sx-plan-wrap:has(.sx-aside){display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+  #sx .sx-aside{display:block;position:sticky;top:80px}
+  #sx .sx-mobile-only{display:none}
+  #sx .sx-aside-goal{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-top:1px solid var(--sx-sep);font-size:14px;line-height:20px;color:var(--sx-text-2)}
+  #sx .sx-aside-goal span{min-width:0;overflow-wrap:anywhere}
+  #sx .sx-aside-goal b{color:var(--sx-text);font-variant-numeric:tabular-nums}
+  #sx .sx-acts{flex-direction:row}
+  #sx .sx-acts .sx-btn{width:auto;min-width:160px}
+  #sx .sx-menu{left:auto;width:380px;box-shadow:-12px 0 32px rgba(10,11,13,.18)}
+  html.o-simple #toast{bottom:24px}
+  html.sx-legacy #sx{display:block}
+}
+@media (prefers-reduced-motion:reduce){#sx *{transition:none!important;animation:none!important}}
+
+/* Notes, Reminders, Vault open as solid full screens that fully cover Plan and the bottom nav. */
+html.o-simple #sheet{background:#FFFFFF;color:#0A0B0D;z-index:100;backdrop-filter:none;-webkit-backdrop-filter:none;--bg:#FFFFFF;--text:#0A0B0D}
+html.o-simple #sheet:not(.hidden){display:block}
+html.o-simple #sheet .wrap{max-width:720px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}
+html.o-simple #sheet .sheet-top{position:sticky;top:0;z-index:2;min-height:56px;margin:0 -16px 12px;padding:0 10px 0 16px;background:#FFFFFF;border-bottom:1px solid rgba(10,11,13,.1);align-items:center}
+html.o-simple #sheet .sheet-top .label{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em;text-transform:none;color:#0A0B0D}
+html.o-simple #sheet .sheet-top .ghost{min-height:44px;min-width:64px}
+@media (prefers-color-scheme:dark){
+  html.o-simple #sheet{background:#15171B;color:#F3F5F8;--bg:#15171B;--text:#F3F5F8}
+  html.o-simple #sheet .sheet-top{background:#15171B;border-bottom-color:rgba(255,255,255,.12)}
+  html.o-simple #sheet .sheet-top .label{color:#F3F5F8}
+}
+html.o-simple #sheet :where(h1,h2,h3,.sheet-h){text-transform:none}
+/* The 17px bar title is the page name. Hide the duplicate big heading; keep the lead underneath. */
+html.o-simple #sheet .sheet-h{display:none}
+html.o-simple #sheet .sheet-h + .lead{margin-top:16px;margin-bottom:20px}
+
+/* Trips is out of the new menu and flow. The old page and its saved data stay in the code, just not shown. */
+html.o-simple #trip-setup,html.o-simple .trip-chip{display:none!important}
+
+/* Dark mode for the older Notes / Reminders / Vault screens: solid dark controls, readable text. */
+@media (prefers-color-scheme:dark){
+  html.o-simple #sheet{color-scheme:dark;--accent-soft:#1A2744;--accent-line:rgba(138,176,255,.35);--accent-ink:#9CBCFF;--muted:#B4BAC4;--faint:#B4BAC4;--line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.28)}
+  html.o-simple #sheet .ghost,html.o-simple #sheet .btnlink.ghost{background:#252930;color:#F3F5F8;border:1px solid rgba(255,255,255,.28);box-shadow:none}
+  html.o-simple #sheet input:not([type=checkbox]):not([type=radio]),html.o-simple #sheet select,html.o-simple #sheet textarea{background:#1C1F25;color:#F3F5F8;border:1px solid rgba(255,255,255,.28)}
+  html.o-simple #sheet input::placeholder,html.o-simple #sheet textarea::placeholder{color:#9AA1AD}
+  html.o-simple #sheet input[type=checkbox]{accent-color:#2E6BFF}
+  html.o-simple #sheet .lead,html.o-simple #sheet .mini,html.o-simple #sheet label.check,html.o-simple #sheet .d,html.o-simple #sheet .sub,html.o-simple #sheet p,html.o-simple #sheet .fine{color:#B4BAC4}
+  html.o-simple #sheet .callout{background:#1A2744;color:#D3D8DF}
+  html.o-simple #sheet .callout b,html.o-simple #sheet .soon-row b,html.o-simple #sheet .card b{color:#F3F5F8}
+  html.o-simple #sheet .soon-row{background:#1C1F25;border-color:rgba(255,255,255,.28)}
+  html.o-simple #sheet .soon-tag{background:#1A2744;color:#9CBCFF;border-color:rgba(138,176,255,.35)}
+  html.o-simple #sheet .warnbox{background:#3A2A0C;color:#F6C25A;border-color:rgba(246,194,90,.4)}
+  html.o-simple #sheet .warnbox b{color:#F6C25A}
+  html.o-simple #sheet .card{background:#1C1F25;border-color:rgba(255,255,255,.1)}
+}
+html.o-simple #sheet .sub{color:#545A66}
+@media (prefers-color-scheme:dark){html.o-simple #sheet .sub{color:#B4BAC4}}
+
+/* life-area tiles on empty Planner and the Goals tab */
+#sx .sx-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;max-width:440px}
+#sx .sx-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:6px 6px;border-radius:16px;background:var(--sx-surface);box-shadow:var(--sx-shadow);color:var(--sx-text);font-size:13px;line-height:16px;font-weight:600;width:100%;text-align:center}
+#sx .sx-tile-e{font-size:20px;line-height:1}
+#sx .sx-tile-l{color:var(--sx-text)}
+#sx .sx-tile.is-on{background:var(--sx-field);box-shadow:inset 0 0 0 2px var(--sx-blue)}
+#sx .sx-tile.is-on .sx-tile-l{color:var(--sx-text)}
+#sx .sx-tile:active{background:var(--sx-fill)}
+#sx #sx-tiles-l{margin:0 0 4px}
+#sx .sx-sugs{display:flex;flex-direction:column;gap:0;margin:4px 0 0}
+#sx .sx-sugs > .sx-note{margin:0 0 4px}
+#sx .sx-sug{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;padding:8px 0 0;margin:6px 0 0;border-top:1px solid var(--sx-sep)}
+#sx .sx-sug input[type=text]{grid-column:1 / -1;min-width:0;min-height:44px;margin:0}
+#sx .sx-sug-who{display:flex;flex-direction:column;gap:4px;min-width:120px}
+#sx .sx-sug-who select{min-height:44px;margin:0}
+#sx .sx-sug-drop{min-height:44px;min-width:44px;padding:0 12px;border-radius:12px;font-size:14px;line-height:18px;font-weight:600;color:var(--sx-link);background:transparent}
+
+#sx [data-sx-form=goal] button.sx-primary{white-space:nowrap}
+@media (min-width:1024px){#sx [data-sx-form=goal] button.sx-primary{min-width:200px}}
+
+/* agent task actions: Copy prompt, Pick agent */
+#sx .sx-pick-hint{font-size:13px;line-height:18px;color:var(--sx-text-2);margin:8px 0 0}
+#sx .sx-task-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#sx .sx-btn.sx-mini{width:auto;flex:1 1 0;min-width:120px;min-height:44px;padding:8px 14px;font-size:14px}
+#sx .sx-pick{margin-top:10px;border-radius:14px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep-strong);padding:10px 8px 8px}
+#sx .sx-pick-h{font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2);margin:0 6px 6px}
+#sx .sx-pick-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+#sx .sx-pick-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 8px;border-radius:10px;text-align:left;color:var(--sx-text);background:transparent}
+#sx .sx-pick-row:active,#sx .sx-pick-row[aria-pressed="true"]{background:var(--sx-surface)}
+#sx .sx-pick-row[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--sx-blue)}
+#sx .sx-pick-row .sx-avatar{width:36px;height:36px;font-size:13px}
+#sx .sx-pick-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+#sx .sx-pick-txt b{font-size:15px;line-height:20px;font-weight:600;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-pick-txt span{font-size:13px;line-height:18px;color:var(--sx-text-2);overflow-wrap:anywhere}
+#sx .sx-pick-on{flex:none;font-size:12.5px;line-height:16px;font-weight:600;color:var(--sx-agent);padding:0 4px}
+
+/* Set an agent: suggestion first, then your agents, then Create a new agent, then Any AI tool */
+#sx .sx-mini.sx-set-first{background:var(--sx-field);color:var(--sx-agent);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--sx-blue)}
+#sx .sx-pick-sub{font-size:12.5px;line-height:16px;font-weight:600;color:var(--sx-text-2);margin:10px 6px 4px}
+#sx .sx-pick-h + .sx-pick-sub{margin-top:2px}
+#sx .sx-pick-row.sx-pick-sug{min-height:64px;background:var(--sx-surface);box-shadow:inset 0 0 0 2px var(--sx-blue)}
+#sx .sx-pick-row.sx-pick-sug .sx-pick-txt b{font-size:16px}
+#sx .sx-pick-new{flex:none;font-size:12px;line-height:16px;font-weight:700;color:var(--sx-agent);background:var(--sx-field);border-radius:999px;padding:3px 9px}
+#sx .sx-pick-row[aria-pressed="true"]:not(.sx-pick-sug){background:transparent;box-shadow:none}
+#sx .sx-pick-row[aria-pressed="true"]:not(.sx-pick-sug) .sx-pick-on{color:var(--sx-text-2)}
+#sx .sx-pick-more{margin-top:8px;padding-top:6px;border-top:1px solid var(--sx-sep)}
+#sx .sx-pick-add .sx-avatar{font-size:22px;font-weight:500;background:transparent;box-shadow:inset 0 0 0 1.5px var(--sx-sep-strong)}
+#sx .sx-pick-form{padding:6px;gap:6px}
+#sx .sx-pick-form .sx-opt{font-weight:400;color:var(--sx-text-3);margin-left:4px}
+#sx .sx-pick-form .sx-task-acts{margin-top:6px}
+#sx .sx-pick-row:focus-visible{outline-offset:-2px}
+
+/* One decision: the suggestion is primary; everything else is quiet */
+#sx .sx-pick-quiet{min-height:44px;background:transparent;box-shadow:none}
+#sx .sx-pick-quiet .sx-pick-txt b{font-size:14px;line-height:20px;font-weight:600;color:var(--sx-text-2)}
+#sx .sx-pick-quiet .sx-pick-txt span{font-size:12.5px;line-height:16px;color:var(--sx-text-3)}
+#sx .sx-pick-quiet .sx-avatar{width:32px;height:32px;font-size:12px;background:transparent;color:var(--sx-text-2);box-shadow:inset 0 0 0 1.5px var(--sx-sep-strong)}
+#sx .sx-pick-fold{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:6px 8px;margin-top:6px;border-radius:10px;font-size:14px;line-height:20px;font-weight:600;color:var(--sx-text-2)}
+#sx .sx-pick-fold i{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 4px 0 0;transition:transform .15s}
+#sx .sx-pick-fold[aria-expanded="true"] i{transform:rotate(-135deg);margin-top:3px}
+#sx .sx-pick-mine{padding-bottom:4px}
+@media (prefers-reduced-motion:reduce){#sx .sx-pick-fold i{transition:none}}
+#sx .sx-pick-form .sx-task-acts .sx-btn{white-space:nowrap;min-width:0;padding:8px 10px}
+
+/* Connect Grok inside Set an agent. Not a pick row: it never sets an agent and never shows Connected. */
+#sx .sx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#sx .sx-grok{margin:10px 0 0;padding:10px 8px 8px;border-top:1px solid var(--sx-sep)}
+#sx .sx-grok-head{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 0 0 0}
+#sx .sx-grok-head .sx-avatar{width:36px;height:36px;font-size:13px}
+#sx .sx-grok-head .sx-pick-txt span{color:var(--sx-text-2)}
+#sx .sx-grok-head .sx-pick-txt{flex:1 1 auto;min-width:max-content}
+#sx .sx-grok-head .sx-pick-txt span{white-space:nowrap}
+#sx .sx-grok-head .sx-grok-btn{flex:0 1 auto;width:auto;min-width:0;padding:8px 16px;white-space:nowrap;margin-left:auto}
+#sx .sx-grok-head .sx-grok-pick{flex:1 1 auto;min-width:0;min-height:52px;padding:6px 8px;margin:0 0 0 -8px}
+#sx .sx-grok-head .sx-grok-pick .sx-pick-txt{min-width:0}
+#sx .sx-grok-pick[aria-pressed="true"]{background:var(--sx-surface);box-shadow:inset 0 0 0 1.5px var(--sx-blue)}
+#sx .sx-grok-head .sx-grok-btn{flex:none}
+#sx .sx-grok-pick .sx-pick-txt b{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+#sx .sx-grok-pick .sx-grok-cur{padding:0;font-size:12.5px;color:var(--sx-agent)}
+@media (max-width:599px){#sx .sx-grok-head{flex-wrap:wrap;gap:4px 8px}#sx .sx-grok-head .sx-grok-pick{flex:1 1 100%}#sx .sx-grok-head .sx-grok-btn{margin:0 0 0 46px}}
+/* Grok form: ORKr's own form, already filled, one Go. */
+#sx .sx-gw{margin:12px 0 0;padding:14px 14px 14px;border-radius:14px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep-strong);color:var(--sx-text);min-width:0}
+#sx .sx-gw-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -8px 6px 0}
+#sx .sx-gw-top h4{margin:0;font-size:16px;line-height:22px;font-weight:700;color:var(--sx-text)}
+#sx .sx-gw-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--sx-text-2)}
+#sx .sx-gw-x svg{width:20px;height:20px}
+#sx .sx-gw-f{margin:0 0 10px;min-width:0}
+#sx .sx-gw-l{display:block;font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2);margin:0 0 4px}
+#sx .sx-gw-in{display:block;width:100%;max-width:100%;min-height:46px;padding:11px 12px;border-radius:12px;border:1px solid var(--sx-sep-strong);background:var(--sx-surface);color:var(--sx-text);font-size:16px;line-height:22px;font-weight:600;box-shadow:none;-webkit-text-fill-color:var(--sx-text);opacity:1}
+#sx .sx-gw-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;letter-spacing:-.1px}
+#sx .sx-gw-copy{display:flex;gap:8px;align-items:center;min-width:0}
+#sx .sx-gw-copy .sx-gw-in{flex:1 1 auto;min-width:0}
+#sx .sx-gw-copy .sx-btn.sx-mini{flex:0 0 auto;width:auto;min-width:0;min-height:44px;padding:8px 14px;white-space:nowrap}
+@media (max-width:599px){#sx .sx-gw-copy{flex-wrap:wrap}#sx .sx-gw-copy .sx-gw-in{flex:1 1 100%}#sx .sx-gw-copy .sx-btn.sx-mini{width:100%;white-space:normal}}
+#sx .sx-gw-in:focus{outline:2px solid var(--sx-blue);outline-offset:1px}
+#sx .sx-btn.sx-gw-go{width:100%;min-height:50px;margin:4px 0 0;font-size:17px;line-height:22px;font-weight:700;border-radius:999px}
+#sx .sx-gw-say{margin:10px 0 0;font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-gw-next{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--sx-field);color:var(--sx-text)}
+#sx .sx-gw-next p{margin:0 0 6px;font-size:14px;line-height:20px;color:var(--sx-text)}
+#sx .sx-gw-next p:last-child{margin:0}
+#sx .sx-gw-next b{font-weight:700;color:var(--sx-text)}
+#sx .sx-gw-again{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--sx-link)}
+#sx .sx-gw-key{margin:10px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+#sx .sx-gw-key p{margin:0;flex:1 1 180px;font-size:14px;line-height:20px;color:var(--sx-text)}
+#sx p.sx-gw-key-none{display:block;font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-btn.sx-gw-copykey{flex:none;min-height:44px}
+#sx .sx-gw-steps{margin:10px 0 0;padding:0 0 0 22px;font-size:14px;line-height:20px;color:var(--sx-text)}
+#sx .sx-gw-steps li{margin:0 0 4px}
+#sx .sx-gw-next .sx-gw-steps{margin:4px 0 6px}
+#sx .sx-gw-tip{margin:10px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--sx-sep-strong);font-size:13px;line-height:18px;color:var(--sx-text)}
+#sx .sx-gw-tip p{margin:0 0 4px;font-size:13px;line-height:18px;color:var(--sx-text)}
+#sx .sx-gw-tip p:last-child{margin:0}
+#sx .sx-gw-tip b{font-weight:700;color:var(--sx-text)}
+#sx .sx-gw-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--sx-sep);font-size:13px;line-height:18px;color:var(--sx-text-2)}
+@media (min-width:600px){#sx .sx-gw{max-width:460px}}
+/* Claude row and form: same pattern, sequence and colors as Grok. Uses only #sx --sx-* variables, so light and dark follow the app. */
+#sx .sx-claude{margin:0;padding:0 8px 8px}
+#sx .sx-grok-head .sx-claude-pick{flex:1 1 auto;min-width:0;min-height:52px;padding:6px 8px;margin:0 0 0 -8px}
+#sx .sx-grok-head .sx-claude-pick .sx-pick-txt{min-width:0}
+#sx .sx-claude-pick[aria-pressed="true"]{background:var(--sx-surface);box-shadow:inset 0 0 0 1.5px var(--sx-blue)}
+#sx .sx-claude-pick .sx-pick-txt b{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+#sx .sx-claude-pick .sx-grok-cur{padding:0;font-size:12.5px;color:var(--sx-agent)}
+@media (max-width:599px){#sx .sx-grok-head .sx-claude-pick{flex:1 1 100%}}
+#sx a.sx-btn.sx-cw-go{color:#fff;text-decoration:none}
+#sx a.sx-btn.sx-cw-go:active{background:var(--sx-blue-press)}
+/* Who does this task? Shown right after a task is added. Three rows, one dismiss. Same surfaces as the picker and the connect forms. */
+#sx .sx-who{margin:12px 0 0;padding:12px 10px 10px;border-radius:14px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep-strong);color:var(--sx-text);min-width:0}
+#sx .sx-who .sx-gw-top{margin:-4px -4px 4px 6px}
+#sx .sx-who .sx-gw-top h4{margin:0;font-size:16px;line-height:22px;font-weight:700;color:var(--sx-text)}
+#sx .sx-who .sx-pick-row{min-height:60px;background:var(--sx-surface);box-shadow:inset 0 0 0 1px var(--sx-sep)}
+#sx .sx-who .sx-pick-row:active{box-shadow:inset 0 0 0 1.5px var(--sx-blue)}
+#sx .sx-who .sx-pick-list{gap:6px}
+#sx .sx-who .sx-avatar{width:36px;height:36px;font-size:13px}
+#sx .sx-who-note{margin:10px 6px 0;font-size:13px;line-height:18px;color:var(--sx-text-2)}
+@media (min-width:600px){#sx .sx-who{max-width:460px}}
+/* ORKr key: Copy key, or save it once (checked by ORKr). Inside Set an agent and the Connect sheets. */
+#sx .sx-dev{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--sx-surface);box-shadow:inset 0 0 0 1px var(--sx-sep-strong);color:var(--sx-text);min-width:0;display:block}
+#sx .sx-dev-h{margin:0 0 4px;font-size:14px;line-height:20px;font-weight:600;color:var(--sx-text)}
+#sx .sx-dev-p{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-dev-p.sx-dev-bad{color:var(--sx-text);font-weight:600}
+#sx .sx-dev .sx-gw-l{margin-top:8px}
+#sx .sx-dev .sx-gw-in{font-weight:500;background:var(--sx-surface-2);text-overflow:ellipsis}
+#sx .sx-dev-acts{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+@media (min-width:600px){#sx .sx-dev{max-width:460px}}
+/* Goal choice on Add a task. Not under a goal is the default; nothing is forced. */
+#sx .sx-goalpick{border:0;margin:8px 0 0;padding:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+#sx .sx-goalpick legend{padding:0;margin:0 0 6px}
+#sx .sx-goalopt{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep-strong);color:var(--sx-text);font-size:15px;line-height:20px;cursor:pointer;min-width:0}
+#sx .sx-goalopt span{overflow-wrap:anywhere;min-width:0}
+#sx .sx-form .sx-goalopt input[type=radio]{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-width:20px;min-height:0;max-width:20px;margin:0;padding:0;flex:none;border-radius:50%;border:2px solid var(--sx-radio-ring);background:var(--sx-surface);background-image:none;box-shadow:none;display:block}
+#sx .sx-form .sx-goalopt input[type=radio]:checked{border-color:var(--sx-blue);background-color:var(--sx-surface);background-image:radial-gradient(circle at center,var(--sx-blue) 0 5px,var(--sx-surface) 5.5px 100%)}
+#sx .sx-goalopt:has(input:checked){box-shadow:inset 0 0 0 2px var(--sx-blue)}
+#sx .sx-goal-none{font-style:italic}
+#sx .sx-ac{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 0 0 46px;padding:0 0 2px}
+#sx .sx-ac-p{flex:0 1 auto;margin:0;font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-ac .sx-ac-off{flex:none;width:auto;padding:6px 14px;white-space:nowrap}
+#sx .sx-grok-head .sx-pick-txt span.sx-ac-on{color:var(--sx-pos);font-weight:600}
+/* Another app: Make a key. A row under Grok and Claude, the list of keys and apps with Last used and Disconnect, and the key form. Only #sx --sx-* variables, so light and dark follow the app. */
+#sx .sx-other{padding-top:0}
+#sx .sx-grok-head .sx-other-row{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;min-height:52px;padding:6px 8px;margin:0 0 0 -8px;border-radius:10px;text-align:left;color:var(--sx-text)}
+#sx .sx-grok-head .sx-other-row .sx-pick-txt{min-width:0}
+#sx .sx-grok-head .sx-other-row .sx-avatar{background:var(--sx-fill);color:var(--sx-text)}
+@media (max-width:599px){#sx .sx-grok-head .sx-other-row{flex:1 1 100%}}
+#sx .sx-kl{list-style:none;margin:2px 0 0 46px;padding:0;display:flex;flex-direction:column;gap:6px}
+#sx .sx-kl-i{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0}
+#sx .sx-kl-p{flex:1 1 160px;margin:0;min-width:0;font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-kl-p b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-kl-p span{display:block}
+#sx .sx-kl .sx-ac-off{flex:none;width:auto;padding:6px 14px;white-space:nowrap}
+#sx .sx-kf-lead{margin:0 0 10px}
+#sx .sx-kf-form{gap:6px;margin:0 0 12px}
+#sx .sx-kf-opt span{display:flex;flex-direction:column;gap:1px}
+#sx .sx-kf-opt b{font-weight:600;color:var(--sx-text)}
+#sx .sx-kf-opt small{font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-kf-err{margin:4px 0 0;font-size:14px;line-height:20px;font-weight:600;color:var(--sx-text)}
+#sx .sx-kf-once{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--sx-field);color:var(--sx-text);font-size:14px;line-height:20px}
+#sx .sx-kf-once b{font-weight:700;color:var(--sx-text)}
+#sx .sx-kf .sx-btn.sx-gw-go{margin:4px 0 12px}
+#sx .sx-kf-copy{display:flex;gap:8px;align-items:center;min-width:0}
+#sx .sx-kf-copy .sx-gw-in{flex:1 1 auto;min-width:0}
+#sx .sx-kf-copy .sx-btn.sx-mini{flex:0 0 auto;width:auto;min-width:76px;min-height:44px;padding:8px 16px}
+#sx .sx-kf .sx-gw-mono{text-overflow:ellipsis}
+#sx #sx-kf-key{font-size:12.5px;letter-spacing:-.1px}
+#sx textarea#sx-kf-key{resize:none;height:auto;white-space:normal;word-break:break-all;overflow:hidden;text-overflow:clip}
+@media (max-width:599px){#sx .sx-kf-copy{flex-wrap:wrap}#sx .sx-kf-copy .sx-gw-in{flex:1 1 100%}}
+
+/* goal line on a task: tap to move the task to another goal, or out of any goal */
+#sx .sx-goal-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0;padding:6px 0;text-align:left;background:transparent;border:0;border-radius:10px;font:inherit;font-size:13px;line-height:18px;color:var(--sx-text-3);cursor:pointer}
+#sx .sx-goal-btn .sx-goal-t{min-width:0;overflow-wrap:anywhere}
+#sx .sx-goal-btn .sx-goal-chg{flex:none;font-size:13px;line-height:18px;font-weight:600;color:var(--sx-link);font-style:normal}
+#sx .sx-goal-btn:focus-visible{outline-offset:2px}
+#sx .sx-move{margin-top:4px}
+#sx .sx-move .sx-pick-row{min-height:48px}
+
+/* status chip on a task card: honest and glanceable */
+#sx .sx-pill svg{flex:none;margin-right:4px}
+#sx .sx-pill.sx-waiting{background:var(--sx-fill);color:var(--sx-text)}
+#sx .sx-pill.sx-redo{background:var(--sx-wait-tint);color:var(--sx-wait)}
+#sx .sx-pill.sx-live .sx-dot{width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;flex:none;animation:sx-live 1.6s ease-in-out infinite}
+@keyframes sx-live{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+#sx button.sx-pill.sx-ready{position:relative;border:0;cursor:pointer;font-family:inherit;background:var(--sx-blue-press);color:#fff}
+#sx button.sx-pill.sx-ready::after{content:"";position:absolute;inset:-10px -6px}
+@media (prefers-color-scheme:dark){#sx button.sx-pill.sx-ready{background:var(--sx-agent);color:#0A0B0D}}
+#sx button.sx-pill.sx-ready:focus-visible{outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#sx .sx-pill.sx-live .sx-dot{animation:none}}
+
+/* Set an agent: connected agents first, then Connect another */
+#sx .sx-conn-none{margin:2px 6px 8px}
+#sx .sx-conn-row{min-height:60px}
+#sx .sx-conn-row .sx-pick-txt span{font-size:13px;line-height:18px}
+#sx .sx-conn-row[aria-pressed="true"]{background:var(--sx-surface);box-shadow:inset 0 0 0 1.5px var(--sx-blue)}
+#sx .sx-pick-div{height:0;border-top:1px solid var(--sx-sep-strong);margin:12px 6px 0}
+#sx .sx-cn-h{margin-top:10px}
+#sx .sx-cn .sx-grok,#sx .sx-cn .sx-claude{margin:0;padding:6px 8px;border-top:0}
+#sx .sx-cn .sx-grok-head .sx-pick-txt{min-width:0}
+#sx .sx-cn .sx-grok-head .sx-pick-txt span{white-space:normal}
+#sx .sx-cn .sx-other-row .sx-avatar{background:var(--sx-field);color:var(--sx-agent)}
+#sx .sx-cn .sx-other .sx-other-row .sx-avatar{background:var(--sx-fill);color:var(--sx-text)}
+
+/* My Agents: the admin list of connected agents */
+#sx .sx-h2{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.01em;margin:22px 0 10px}
+#sx .sx-cx{margin:0 0 14px}
+#sx .sx-cx-h{font-size:15px;line-height:20px;font-weight:700;margin:0 0 8px;color:var(--sx-text)}
+#sx .sx-cx-p{margin:0;font-size:14px;line-height:20px;color:var(--sx-text-2)}
+#sx .sx-cx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+#sx .sx-cx-i{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--sx-sep)}
+#sx .sx-cx-i:first-child{border-top:0;padding-top:4px}
+#sx .sx-cx-i .sx-avatar{width:40px;height:40px;font-size:14px;flex:none}
+#sx .sx-cx-b{flex:1;min-width:0}
+#sx .sx-cx-b h3{font-size:16px;line-height:22px;font-weight:600;margin:0;overflow-wrap:anywhere}
+#sx .sx-cx-src{margin:0;font-size:13px;line-height:18px;color:var(--sx-text-2);overflow-wrap:anywhere}
+#sx .sx-cx-line{margin:2px 0 0;font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-cx-what.is-ro{color:var(--sx-wait);font-weight:600}
+#sx .sx-cx-used.is-used{color:var(--sx-pos);font-weight:600}
+#sx .sx-cx-use{color:var(--sx-wait);font-weight:600}
+#sx .sx-cx-off{width:auto;margin-top:8px;padding:6px 14px;white-space:nowrap}
+#sx .sx-cx-ask{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+#sx .sx-cx-ask p{margin:0;font-size:14px;line-height:20px;color:var(--sx-text)}
+#sx .sx-cx-ask .sx-task-acts{margin-top:8px}
+#sx .sx-cx-pick{margin:0;padding:0}
+#sx .sx-cx-add .sx-gw{margin-top:10px}
+#sx .sx-anote h2{font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 10px;overflow-wrap:anywhere}
+#sx .sx-anote .sx-draft{max-height:none}
+#sx .sx-loose-list{list-style:none;margin:10px 0 0;padding:0}
+#sx .sx-loose-list li{font-size:15px;line-height:22px;color:var(--sx-text);padding:8px 0;border-top:1px solid var(--sx-line,rgba(128,128,128,.25));overflow-wrap:anywhere}
+#sx .sx-switch{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:10px 0 2px;padding:6px 12px;border:0;border-radius:12px;background:var(--sx-surface-2);color:var(--sx-text);font:inherit;text-align:left;cursor:pointer}
+#sx .sx-switch:disabled{opacity:.6;cursor:default}
+#sx .sx-switch-t{position:relative;flex:none;width:46px;height:28px;border-radius:999px;background:#8a8f98;transition:background .15s}
+#sx .sx-switch-t i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+#sx .sx-switch.is-on .sx-switch-t{background:var(--sx-blue)}
+#sx .sx-switch.is-on .sx-switch-t i{transform:translateX(18px)}
+#sx .sx-switch-l{flex:1;font-size:15px;line-height:20px;font-weight:600}
+#sx .sx-switch-v{font-size:15px;line-height:20px;font-weight:700;color:var(--sx-text-2)}
+#sx .sx-switch.is-on .sx-switch-v{color:var(--sx-blue)}
+#sx .sx-switch:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-cx-sw-p{margin-top:4px}
+#sx .sx-en-here{margin-top:6px}
+@media (prefers-reduced-motion:reduce){#sx .sx-switch-t,#sx .sx-switch-t i{transition:none}}
+
+/* Saved copy status (Johnny's setup) and Paste the result */
+#sx .sx-saved { margin: 16px 0 0; font-size: 13px; color: var(--sx-text-2); text-align: center; }
+#sx .sx-saved[hidden] { display: none; }
+#sx .sx-paste-open { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
+#sx .sx-paste { margin-top: 10px; }
+#sx .sx-paste textarea { width: 100%; box-sizing: border-box; }
+#sx .sx-card.sx-paste { padding: 16px; }
+#sx .sx-save-own { display: grid; gap: 8px; }
+#sx .sx-save-own p { margin: 0; }
+#sx .sx-save-own .sx-btn { justify-self: start; }
+#sx .sx-save-own input { width: 100%; box-sizing: border-box; }
+
+/* Tasks by agent: the whole card opens the agent's sheet. */
+#sx .sx-agent-tap{cursor:pointer;transition:box-shadow .15s}
+#sx .sx-agent-tap:hover{box-shadow:var(--sx-shadow),0 0 0 2px rgba(26,107,255,.25)}
+#sx .sx-agent-open{all:unset;cursor:pointer;font:inherit;color:inherit;border-radius:6px;overflow-wrap:anywhere}
+#sx .sx-agent-open:focus-visible{outline:2px solid var(--sx-blue);outline-offset:3px}
+#sx .sx-agent-edit{flex:none;display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 2px 0 8px;color:var(--sx-link);font-size:14px;font-weight:600}
+#sx .sx-undo{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--sx-surface);box-shadow:var(--sx-shadow);border-left:4px solid var(--sx-blue);border-radius:14px;padding:10px 12px 10px 14px;margin:0 0 12px}
+#sx .sx-undo p{margin:0;font-size:15px;line-height:21px;color:var(--sx-text)}
+#sx .sx-undo .sx-btn.sx-mini{flex:none;min-width:88px}
+/* Agent sheet */
+#sx .sx-ag-form .sx-lab{margin-top:8px}
+#sx .sx-ag-form input,#sx .sx-ag-form textarea{width:100%;box-sizing:border-box}
+#sx .sx-ag-danger{margin-top:20px;padding-top:16px;border-top:1px solid var(--sx-sep)}
+#sx .sx-btn.sx-danger{background:#B42318;color:#fff;border:1px solid #B42318}
+#sx .sx-btn.sx-danger:disabled{opacity:.6}
+#sx .sx-btn.sx-danger-ghost{background:transparent;color:#B42318;border:1px solid rgba(180,35,24,.45);width:auto}
+#sx .sx-ag-ask{background:#FEF3F2;border:1px solid rgba(180,35,24,.3);border-radius:12px;padding:12px}
+#sx .sx-ag-ask p{margin:0 0 10px;font-size:15px;line-height:21px;color:#0A0B0D}
+@media (prefers-color-scheme:dark){
+  #sx .sx-btn.sx-danger{background:#F97066;color:#0A0B0D;border-color:#F97066}
+  #sx .sx-btn.sx-danger-ghost{color:#FDA29B;border-color:rgba(253,162,155,.5)}
+  #sx .sx-ag-ask{background:rgba(249,112,102,.12);border-color:rgba(253,162,155,.35)}
+  #sx .sx-ag-ask p{color:#F3F5F8}
+}
+
+/* Wake link (Let ORKr start tasks) */
+#sx .sx-wake{margin-top:16px;padding-top:12px;border-top:1px solid var(--sx-sep)}
+#sx .sx-wake .sx-group-label{margin:0 4px 8px}
+#sx .sx-wake form input{width:100%;box-sizing:border-box}
+#sx .sx-wake .sx-lab{margin-top:8px}
+#sx .sx-wake-now{background:var(--sx-field);border-radius:12px;padding:10px 12px}
+#sx .sx-wake-off{color:var(--sx-wait)}
+#sx .sx-err{color:#B42318;font-size:14px;line-height:20px;margin:6px 0}
+#sx .sx-wake-p{margin:12px 4px 0}
+#sx .sx-wake-p summary{cursor:pointer;color:var(--sx-link);font-weight:600;min-height:44px;display:flex;align-items:center}
+#sx .sx-wake-prompt{width:100%;box-sizing:border-box;font-size:13.5px;line-height:19px;margin:6px 0 8px;background:var(--sx-surface-2);color:var(--sx-text);border:1px solid var(--sx-sep);border-radius:10px;padding:10px;resize:vertical}
+#sx .sx-cx-wake .sx-link{display:flex;padding:0;font-size:15px}
+#sx .sx-gw-wake{margin-top:12px;padding-top:10px;border-top:1px solid var(--sx-sep)}
+@media (prefers-color-scheme:dark){#sx .sx-err{color:#FDA29B}}
+
+#sx .sx-sugline{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--sx-field);color:var(--sx-text);font-size:15px;line-height:20px;font-weight:600;text-align:left}
+#sx .sx-sugline .sx-sug-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sx-blue)}
+#sx .sx-sugline span:nth-child(2){flex:1;min-width:0}
+#sx .sx-sugline .sx-sug-go{flex:none;color:var(--sx-link);font-weight:700}
+#sx .sx-sugg{border-left:4px solid var(--sx-blue)}
+#sx .sx-note-goal{margin:0 0 12px}
+#sx .sx-note-goal .sx-select{width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--sx-sep-strong);background:var(--sx-surface);color:var(--sx-text);font-size:16px}
+
+/* Color by app (colors and initials only). Initials are bold and 19px so white on orange still reads as large text. */
+#sx .sx-avatar.av-grok,#sx .sx-cn .sx-other-row .sx-avatar.av-grok,#sx .sx-grok-head .sx-other-row .sx-avatar.av-grok{background:var(--sx-av-grok);color:var(--sx-av-grok-t);font-size:19px}
+#sx .sx-avatar.av-claude,#sx .sx-cn .sx-other-row .sx-avatar.av-claude,#sx .sx-grok-head .sx-other-row .sx-avatar.av-claude{background:var(--sx-av-claude);color:var(--sx-av-claude-t);font-size:19px}
+#sx .sx-avatar.av-slate,#sx .sx-cn .sx-other-row .sx-avatar.av-slate,#sx .sx-grok-head .sx-other-row .sx-avatar.av-slate,#sx .sx-cn .sx-other .sx-other-row .sx-avatar.av-slate{background:var(--sx-av-slate);color:var(--sx-av-slate-t);font-size:19px}
+#sx .sx-avatar.av-none{background:var(--sx-fill);color:var(--sx-text-2)}
+/* Task status dot: an open gray ring with an A means an agent is set, an empty gray ring means no agent, a solid brand-blue circle (full ring size) means done. */
+#sx .sx-sdot{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;box-sizing:border-box;vertical-align:middle;-webkit-touch-callout:none;user-select:none}
+#sx .sx-sdot.is-none{border:2px solid var(--sx-radio-ring);background:transparent}
+#sx .sx-sdot.is-done{background-color:var(--sx-done);color:#fff;border:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath d='M778.24 512A266.24 266.24 0 0 1 245.76 512' fill='none' stroke='%23fff' stroke-width='81.92'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+#sx .sx-sdot.is-asg{border:2px solid var(--sx-sep-strong);background:transparent}
+#sx .sx-from .sx-sdot{margin-right:8px;position:relative;top:-1px}
+#sx .sx-jobs li .sx-sdot{margin-top:2px}
+#sx .sx-legend{display:flex;flex-wrap:nowrap;align-items:center;gap:4px 12px;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:var(--sx-surface);box-shadow:var(--sx-shadow);font-size:12.5px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-legend .sx-lg-i{display:inline-flex;align-items:center;gap:6px}
+#sx .sx-legend .sx-lg-x{margin-left:auto;font-size:13px;min-height:32px}
+#sx .sx-jobs li .sx-label{flex:1;min-width:0}
+
+#sx .sx-lg-ring{flex:none;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:2px solid var(--sx-sep-strong);background:transparent;display:grid;place-items:center}
+#sx .sx-lg-ring.av-none{border-width:2px;border-color:var(--sx-sep-strong)}
+#sx .sx-lg-ring.is-done{border-color:var(--sx-done);background-color:var(--sx-done);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath d='M778.24 512A266.24 266.24 0 0 1 245.76 512' fill='none' stroke='%23fff' stroke-width='81.92'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+#sx .sx-lg-ring.is-done .sx-minidot{display:none}
+
+/* Small A-for-Agent mark inside a status ring. One slate style in light and dark. */
+#sx .sx-minidot{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;flex:none;box-sizing:border-box;font-size:10px;line-height:1;font-weight:700;letter-spacing:-.05em;overflow:hidden;background:#566070;color:#fff;box-shadow:none}
+#sx .sx-check .sx-avatar.sx-minidot,#sx .sx-sdot .sx-avatar.sx-minidot,#sx .sx-lg-ring .sx-avatar.sx-minidot{background:#566070;color:#fff;box-shadow:none}
+#sx .sx-check .sx-avatar.sx-minidot{font-size:10px}
+#sx .sx-sdot .sx-minidot,#sx .sx-lg-ring .sx-minidot,#sx .sx-sdot .sx-avatar.sx-minidot,#sx .sx-lg-ring .sx-avatar.sx-minidot{width:14px;height:14px;font-size:9px}
+
+/* GB-19 (all users): Today's three, Accept and Push, Done today, task notes, plans, goal grouping */
+#sx .sx-h3{font-size:15px;line-height:20px;font-weight:700;letter-spacing:-.01em;margin:0;color:var(--sx-text)}
+#sx .sx-three-h{margin:4px 2px 8px}
+#sx .sx-also{margin:16px 2px 8px}
+#sx .sx-three .sx-task{box-shadow:var(--sx-shadow),inset 3px 0 0 var(--sx-blue)}
+#sx .sx-bucket-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+#sx .sx-bucket-acts .sx-accept{background:var(--sx-blue);color:#fff;border-color:var(--sx-blue)}
+#sx .sx-bucket-acts .sx-acc{height:32px;padding:0 12px}
+#sx .sx-sched{display:flex;width:100%;margin-top:8px;padding:3px;border-radius:12px;background:var(--sx-fill);gap:2px}
+#sx .sx-sched-opt{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;min-height:44px;padding:8px 4px;border-radius:10px;text-align:center;font:inherit;font-size:13.5px;font-weight:600;line-height:18px;color:var(--sx-text-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sx .sx-sched-opt.is-on{background:var(--sx-surface);color:var(--sx-text);box-shadow:var(--sx-shadow)}
+#sx .sx-sched-opt:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-task-sheet .sx-sched{margin-top:0}
+#sx .sx-tnote-wrap{margin-top:8px}
+#sx .sx-tnotes{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-direction:column;gap:4px}
+#sx .sx-tnotes li{font-size:13.5px;line-height:19px;color:var(--sx-text-2);background:var(--sx-surface-2);border-radius:10px;padding:6px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+#sx .sx-tnotes b{color:var(--sx-text);font-weight:600;margin-right:4px}
+#sx .sx-tnote-add,#sx .sx-tnote-more{font-size:13.5px;min-height:32px;margin-right:12px}
+#sx .sx-tnote-form{margin-top:6px}
+#sx .sx-done-today{margin-top:16px}
+#sx .sx-dt-list{list-style:none;margin:8px 0 0;padding:0}
+#sx .sx-dt{position:relative;display:flex;align-items:flex-start;gap:10px;padding:12px 84px 14px 0;border-top:1px solid var(--sx-sep)}
+#sx .sx-dt:first-child{border-top:0}
+#sx .sx-dt-c{flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;background-color:var(--sx-done);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath d='M778.24 512A266.24 266.24 0 0 1 245.76 512' fill='none' stroke='%23fff' stroke-width='81.92'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+#sx .sx-dt-b{flex:1;min-width:0}
+#sx .sx-dt-b b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-dt-by{margin:3px 0 0;font-size:14px;line-height:19px;color:var(--sx-text-2);overflow-wrap:anywhere}
+#sx .sx-proof{margin:6px 0 0;font-size:13px;line-height:18px;color:var(--sx-text);background:var(--sx-pos-tint);border-radius:10px;padding:6px 10px;overflow-wrap:anywhere}
+#sx .sx-proof span{font-weight:700;color:var(--sx-pos);margin-right:4px}
+/* Undo sits on the first line: the 44px tap target is centered on the 20px title line (12px top padding - 12px). */
+#sx .sx-dt .sx-dt-undo{position:absolute;right:0;top:0;flex:none;min-width:72px}
+@keyframes sx-dt-in{0%{background:var(--sx-field)}100%{background:transparent}}
+#sx .sx-dt-new{animation:sx-dt-in 1.2s ease-out}
+#sx .sx-dt-new .sx-dt-c{animation:sx-check-pop .32s cubic-bezier(.2,1.4,.3,1)}
+@media (prefers-reduced-motion:reduce){#sx .sx-dt-new,#sx .sx-dt-new .sx-dt-c{animation:none}}
+#sx .sx-plan-list{list-style:none;margin:10px 0 12px;padding:0}
+#sx .sx-plan-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:8px 0;border-top:1px solid var(--sx-sep);font-size:15px;line-height:20px}
+#sx .sx-plan-list li:first-child{border-top:0}
+#sx .sx-pl-t{flex:1;min-width:0;overflow-wrap:anywhere}
+#sx .sx-pl-m{display:inline-flex;gap:6px;flex-wrap:wrap}
+#sx .sx-goal-tasks{list-style:none;margin:12px 0 0;padding:0}
+#sx .sx-goal-tasks li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--sx-sep);font-size:14.5px;line-height:20px}
+#sx .sx-goal-tasks li:first-child{border-top:0}
+#sx .sx-goal-tasks li.is-done .sx-label{color:var(--sx-text-2)}
+#sx .sx-goal-tasks .sx-pill{flex:none}
+/* Tappable task rows and the task sheet (all users) */
+#sx .sx-ttl{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:10px 0;margin:-10px 0;cursor:pointer;font:inherit;color:inherit;overflow-wrap:anywhere}
+#sx .sx-ttl .sx-chev,#sx .sx-trow .sx-chev{flex:none;color:var(--sx-text-2);display:inline-flex;align-items:center;height:20px}
+#sx .sx-ttl:focus-visible,#sx .sx-trow:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px;border-radius:8px}
+#sx .sx-goal-tasks li,#sx .sx-jobs li{padding:0}
+#sx .sx-trow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 2px;cursor:pointer;font-size:14.5px;line-height:20px;color:var(--sx-text);-webkit-tap-highlight-color:transparent}
+#sx .sx-trow .sx-label{flex:1;min-width:0;overflow-wrap:anywhere}
+#sx .sx-trow .sx-pill{flex:none}
+#sx .sx-trow:active{background:var(--sx-surface-2);border-radius:10px}
+@media (hover:hover){#sx .sx-trow:hover{background:var(--sx-surface-2);border-radius:10px}}
+#sx .sx-goal-tasks li.is-done .sx-trow .sx-label{color:var(--sx-text-2)}
+#sx .sx-sheet-back{position:fixed;inset:0;background:rgba(0,0,0,.38);z-index:60}
+#sx .sx-task-sheet{position:fixed;z-index:61;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;background:var(--sx-surface,var(--sx-bg));color:var(--sx-text);border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+@media (min-width:760px){#sx .sx-task-sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:520px;border-radius:18px;max-height:84vh}}
+#sx .sx-task-sheet .sx-form input,#sx .sx-task-sheet .sx-form textarea{width:100%;box-sizing:border-box}
+#sx .sx-ts-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--sx-sep)}
+#sx .sx-ts-sec:empty{display:none}
+#sx .sx-brief summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--sx-text);min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+#sx .sx-brief summary::-webkit-details-marker{display:none}
+#sx .sx-brief summary::after{content:'';width:7px;height:7px;border:solid var(--sx-text-3);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 6px 0 0;flex:none}
+#sx .sx-brief details[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+#sx .sx-brief summary:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px;border-radius:6px}
+#sx .sx-brief-pre{margin:8px 0 0;padding:10px 12px;background:var(--sx-surface-2);border:1px solid var(--sx-sep);border-radius:10px;font:13px/1.45 var(--sx-font);color:var(--sx-text);white-space:pre-wrap;overflow-wrap:anywhere}
+#sx .sx-ts-del{display:flex;justify-content:flex-start}
+#sx .sx-del-btn{color:#B42318}
+@media (prefers-color-scheme:dark){#sx .sx-del-btn{color:#FF8A80}}
+#sx .sx-del-ask p{margin:0 0 8px;font-size:14px}
+#sx .sx-undo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--sx-surface-2);font-size:14px}
+#sx .sx-undo-bar span{min-width:0;overflow-wrap:anywhere}
+#sx .sx-undo-bar .sx-link{min-height:44px}
+#sx .sx-bucket-acts .sx-btn.sx-mini{flex:none;min-width:96px;min-height:44px;padding:8px 18px}
+
+/* Assignee chip (all users): the You or agent name is the one tap to change who does the task. */
+#sx button.sx-who-chip{margin:0;border:0;font:inherit;cursor:pointer;min-height:44px;padding:0 32px 0 11px;position:relative;-webkit-tap-highlight-color:transparent;box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+#sx button.sx-who-chip::after{content:"";position:absolute;right:11px;top:50%;width:9px;height:9px;border-right:2.25px solid currentColor;border-bottom:2.25px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:1;color:var(--sx-text)}
+#sx button.sx-who-chip.sx-agent::after{color:var(--sx-agent)}
+#sx button.sx-who-chip[aria-expanded="true"]::after{transform:translateY(-30%) rotate(225deg)}
+#sx button.sx-who-chip:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx button.sx-who-chip[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--sx-blue)}
+#sx .sx-assign{margin:8px 0 4px;padding:10px 8px 8px;border-radius:14px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+#sx .sx-assign-h{margin:0 8px 6px;font-size:13.5px;line-height:18px;font-weight:700;color:var(--sx-text)}
+#sx .sx-assign-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+#sx .sx-assign-opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 10px;border-radius:12px;background:var(--sx-surface);color:var(--sx-text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sx .sx-assign-opt.is-on{box-shadow:inset 0 0 0 1.5px var(--sx-blue)}
+#sx .sx-assign-opt:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-assign-opt .sx-avatar{width:36px;height:36px;font-size:13px}
+#sx .sx-assign-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+#sx .sx-assign-txt b{font-size:15px;line-height:20px;font-weight:600;color:var(--sx-text)}
+#sx .sx-assign-txt span{font-size:12.5px;line-height:16px;color:var(--sx-text-2)}
+#sx .sx-assign-opt .sx-chev{flex:none;color:var(--sx-text-2)}
+#sx .sx-task-sheet .sx-assign{margin-top:8px}
+@media (min-width:600px){#sx .sx-assign{max-width:460px}}
+
+/* + New goal, inline on the Move this task to chooser (all users). */
+#sx .sx-move .sx-move-new{margin:4px 0 0;padding:8px 8px 4px;background:var(--sx-surface);border-radius:12px}
+#sx .sx-move .sx-move-new .sx-lab{margin:0 0 6px}
+#sx .sx-move .sx-move-new .sx-task-acts{margin-top:8px}
+#sx .sx-move .sx-move-new-btn .sx-pick-txt b{font-weight:600}
+
+/* Check it: Copy and Reply (all users) */
+#sx .sx-res-head{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px}
+#sx .sx-res-head h2{flex:1 1 auto;min-width:0;margin:0}
+#sx .sx-btn.sx-copy-res{flex:0 0 auto;width:auto;min-width:76px;min-height:44px;padding:8px 14px;margin:-6px 0 0}
+#sx .sx-btn.sx-copy-res.is-copied{color:var(--sx-pos)}
+#sx .sx-reply{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+#sx .sx-reply-row{display:flex;gap:8px;align-items:stretch}
+#sx .sx-reply-row textarea{flex:1 1 auto;min-width:0;width:auto;resize:vertical;min-height:44px}
+#sx .sx-reply-row .sx-reply-go{flex:0 0 auto;width:auto;min-width:76px;min-height:44px;align-self:flex-start}
+#sx .sx-reply-hint{margin:0}
+#sx .sx-reply-row textarea::placeholder{color:var(--sx-text-2);opacity:1}
+#sx .sx-result .sx-reply + .sx-acts{margin-top:12px}
+#sx .sx-replied{border-left:4px solid var(--sx-pos);padding-left:14px}
+#sx .sx-replied-h{margin:0 0 6px;font-size:16px;line-height:22px}
+#sx .sx-replied-list{margin:0 0 8px;padding-left:20px;font-size:15px;line-height:22px;overflow-wrap:anywhere}
+
+/* Due dates (all users): a small chip, amber within 3 days, red when overdue. Not a calendar. */
+#sx .sx-pill.sx-due{position:relative;overflow:visible;background:var(--sx-fill);color:var(--sx-text-2);font-weight:600}
+#sx .sx-pill.sx-due.is-soon{background:var(--sx-wait-tint);color:var(--sx-wait)}
+#sx .sx-pill.sx-due.is-over{background:var(--sx-bad-tint);color:var(--sx-bad)}
+#sx .sx-pill.sx-due.is-edit{cursor:pointer;box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+#sx .sx-pill.sx-due .sx-due-in{position:absolute;inset:-10px -6px;width:calc(100% + 12px);height:calc(100% + 20px);min-height:0;opacity:0;cursor:pointer;margin:0;padding:0;border:0;font-size:16px}
+#sx .sx-pill.sx-due.is-edit:focus-within{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-due-h{font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2);margin:16px 2px 8px}
+#sx .sx-due-h:first-child{margin-top:4px}
+#sx .sx-due-add{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px}
+#sx .sx-due-add input[type=date]{width:auto;max-width:100%;align-self:flex-start;min-width:170px}
+#sx .sx-due-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#sx .sx-due-row .sx-btn.sx-mini{flex:0 0 auto;min-width:88px}
+
+/* Urgent (all users): a solid tag, so it reads apart from the soft Due and Overdue tags beside it. */
+#sx .sx-pill.sx-urgent{background:var(--sx-urg);color:var(--sx-urg-on);font-weight:700;letter-spacing:.01em}
+#sx .sx-pill.sx-urgent::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;flex:none}
+#sx .sx-urg-line{margin:0 0 6px}
+#sx .sx-urgopt{margin:12px 0 4px;align-items:flex-start}
+#sx .sx-urgopt>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+#sx .sx-urgopt b{font-weight:600}
+#sx .sx-form .sx-urgopt input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-width:20px;min-height:0;max-width:20px;margin:1px 0 0;padding:0;flex:none;border-radius:6px;border:2px solid var(--sx-radio-ring);background:var(--sx-surface);background-image:none;box-shadow:none;display:block}
+#sx .sx-form .sx-urgopt input[type=checkbox]:checked{border-color:var(--sx-urg);background-color:var(--sx-urg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:100% 100%}
+#sx .sx-urgopt:has(input:checked){box-shadow:inset 0 0 0 2px var(--sx-urg)}
+#sx .sx-urgopt:has(input:focus-visible){outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-pill.sx-top3{background:var(--sx-field);color:var(--sx-agent);font-weight:700;box-shadow:inset 0 0 0 1px var(--sx-agent)}
+#sx .sx-urg-line .sx-pill+.sx-pill{margin-left:6px}
+/* Done check (all users): every filled blue done circle (Plan check-off, Goals list and Agents view dots, legend, Done today)
+   carries a crisp white check, an SVG background image set on each rule above. Unfinished circles are unchanged. */
+
+/* goals (all users): a tappable title that never lets a long link take over the card, and a clear no-tasks block */
+#sx .sx-goalcard h2{margin:0;flex:1;min-width:0}
+#sx .sx-goalcard .sx-gttl{align-items:center;min-height:44px;padding:6px 0;margin:-6px 0;-webkit-tap-highlight-color:transparent}
+#sx .sx-goalcard .sx-gttl-t{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere;word-break:break-word}
+#sx .sx-goalcard .sx-gttl:active .sx-gttl-t{opacity:.7}
+#sx .sx-eg{margin-top:4px;padding-top:12px;border-top:1px solid var(--sx-sep)}
+#sx .sx-eg-h{margin:0 0 2px;font-size:15px;line-height:20px;font-weight:600;color:var(--sx-text)}
+#sx .sx-eg .sx-sub{margin:0 0 4px}
+#sx .sx-eg .sx-acts{margin-top:8px}
+#sx .sx-eg .sx-acts-row .sx-btn{width:auto;min-width:0}
+@media (max-width:359px){#sx .sx-eg .sx-acts-row{flex-direction:column}}
+#sx .sx-goal-sheet .sx-gs-or{margin:10px 0 8px}
+#sx .sx-goal-sheet .sx-ts-sec .sx-form{margin-top:6px}
+#sx .sx-goal-sheet input{min-height:44px}
+#sx .sx-goal-sheet [data-sx=goal-plan]{width:100%}
+#sx .sx-goal-sheet .sx-ts-sec>.sx-lab{margin-bottom:2px}
+/* button-review (all users): a sheet's title row and its X stay pinned at the top while the sheet scrolls, so Close is always in
+   view (Have an agent plan it opened the task sheet scrolled down to Who does it, with the X scrolled out of sight). */
+#sx .sx-task-sheet>.sx-gw-top{position:sticky;top:-16px;z-index:3;margin:-16px -16px 6px;padding:10px 8px 4px 16px;background:var(--sx-surface,var(--sx-bg));border-radius:18px 18px 0 0}
+#sx .sx-task-sheet [id]{scroll-margin-top:60px}
+/* button-review (all users): on phones and tablets (the screens with the dock), Schedule my lessons floats just above the dock
+   so it is always in view; it sat under the dock at 320px wide, and lower still after skipping a course. A sticky button cannot
+   work here because #sx clips sideways overflow, so it is fixed, with room left at the end of the page. */
+@media (max-width:1023.98px){
+  #sx .sx-lt>[data-sx=learn-add]{position:fixed;left:16px;right:16px;width:auto;max-width:560px;margin:0 auto;bottom:calc(var(--sx-dock) + env(safe-area-inset-bottom,0px) + 10px);z-index:39;box-shadow:0 6px 18px rgba(10,11,13,.22)}
+  #sx .sx-lt{padding-bottom:76px}
+  @supports selector(:has(a)){#sx .sx-lt{padding-bottom:0}#sx:has(.sx-lt>[data-sx=learn-add]){padding-bottom:calc(var(--sx-dock) + env(safe-area-inset-bottom,0px) + 76px)}}
+}
+/* button-review (all users): tap areas of at least 44px without moving the layout. */
+#sx .sx-legend .sx-lg-x{position:relative}
+#sx .sx-legend .sx-lg-x::after{content:"";position:absolute;inset:-6px -12px}
+#sx .sx-lt .sx-subhead .sx-back{position:relative}
+#sx .sx-lt .sx-subhead .sx-back::after{content:"";position:absolute;left:-4px;right:0;top:-4px;bottom:-4px}
+#sx .sx-safe-slot .trk-h{min-height:44px}
+#sx .sx-safe-slot [data-trk=copy],#sx .sx-safe-slot [data-trk=copy-all]{display:inline-flex;align-items:center;min-height:44px}
+
+/* Optional notes on the create-task forms (Plan "Add a task" and the goal sheet "Add a task"). */
+#sx .sx-add-notes{display:flex;flex-direction:column;gap:6px;margin:12px 0 0}
+#sx .sx-add-notes textarea{min-height:48px;margin:0;resize:vertical;field-sizing:content;max-height:180px}
+#sx .sx-add-notes .sx-note{margin:0}
+#sx .sx-gs-add .sx-add-notes{margin:10px 0 2px}
+/* Small phones: the goal sheet already holds the goal name, Done when and Save, so keep the notes box to one line there. */
+@media (max-height:680px){#sx .sx-goal-sheet .sx-add-notes textarea{min-height:44px}}
+/* Apps your agent can connect (Agents). A plain list: nothing here is ever shown as connected. */
+#sx .sx-ap-lead{font-size:14px;line-height:20px;color:var(--sx-text-2);margin:6px 0 12px}
+#sx .sx-ap-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#sx .sx-ap-q,#sx .sx-ap-cat{min-height:44px;border-radius:12px;border:1px solid var(--sx-sep-strong);background:var(--sx-surface);color:var(--sx-text);font:inherit;font-size:16px;padding:8px 12px;min-width:0}
+#sx .sx-ap-q{flex:1 1 200px;-webkit-appearance:none;appearance:none}
+#sx .sx-ap-cat{flex:0 1 auto;max-width:100%}
+@media (max-width:599px){#sx .sx-ap-q,#sx .sx-ap-cat{flex:1 1 100%;width:100%}}
+#sx .sx-ap-q:focus-visible,#sx .sx-ap-cat:focus-visible,#sx .sx-ap-step:focus-visible{outline:2px solid var(--sx-blue);outline-offset:1px}
+#sx .sx-ap-count{font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2);margin:4px 0 6px}
+#sx .sx-ap-list{list-style:none;margin:0;padding:0}
+#sx .sx-ap-i{border-top:1px solid var(--sx-sep)}
+#sx .sx-ap-i:first-child{border-top:0}
+#sx .sx-ap-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;text-align:left;background:none;border:0;color:var(--sx-text);font:inherit;cursor:pointer}
+#sx .sx-ap-av{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sx-fill);color:var(--sx-text);font-size:13px;font-weight:700}
+#sx .sx-ap-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+#sx .sx-ap-t b{font-size:15px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+#sx .sx-ap-t span{font-size:13px;line-height:18px;color:var(--sx-text-2);overflow-wrap:anywhere}
+#sx .sx-ap-chev{flex:none;width:9px;height:9px;border-right:2px solid var(--sx-text-3);border-bottom:2px solid var(--sx-text-3);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+#sx .sx-ap-i.is-open .sx-ap-chev{transform:rotate(-135deg);margin-bottom:-4px}
+#sx .sx-ap-panel{padding:0 0 14px}
+#sx .sx-ap-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#sx .sx-ap-tag{font-size:12px;line-height:16px;font-weight:600;color:var(--sx-text-2);background:var(--sx-fill);border-radius:999px;padding:3px 9px}
+#sx .sx-ap-needs{font-size:14px;line-height:20px;font-weight:700;color:var(--sx-agent);margin:0 0 8px}
+#sx .sx-ap-lbl{display:block;font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text);margin:0 0 4px}
+#sx .sx-ap-step{display:block;width:100%;box-sizing:border-box;min-height:72px;resize:vertical;border-radius:12px;border:1px solid var(--sx-sep-strong);background:var(--sx-surface);color:var(--sx-text);font:inherit;font-size:16px;line-height:22px;padding:8px 12px}
+#sx .sx-ap-hint{font-size:13px;line-height:18px;color:var(--sx-text-3);margin:6px 0 0}
+#sx .sx-ap-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#sx .sx-ap-empty p{font-size:14px;line-height:20px;color:var(--sx-text-2);margin:4px 0 10px}
+#sx .sx-ap-more{margin:8px 0 0}
+@media (min-width:600px){#sx .sx-ap-acts .sx-btn.sx-mini{flex:0 0 auto;min-width:168px}}
+
+/* prelaunch-1209: the Ready to check pill on a task card is a button; give it a 44px tall tap area without changing its look (all users). */
+#sx .sx-pill.sx-ready{position:relative;overflow:visible}
+#sx .sx-pill.sx-ready::after{content:"";position:absolute;left:-3px;right:-3px;top:-10px;bottom:-10px}
+/* prelaunch-1209: Make a task on a Check it result, a secondary full-width row on note and plan cards in Check it (all users). Result cards put it beside Check it off. */
+#sx .sx-acts-make{margin-top:8px}
+#sx .sx-acts-make .sx-btn{width:100%}
+#sx .sx-add-from{margin:0 0 10px}
+/* prelaunch-1209 (all users): on phones and tablets the Create my plan / Add these 7 steps button sits in the page right under the
+   Your goal preview instead of floating, so it never covers the preview. Room is left above the dock so it is never under it. */
+@media (max-width:1023.98px){
+  #sx .sx-lt>[data-sx=learn-add]{position:static;left:auto;right:auto;width:100%;max-width:none;margin:4px 0 12px;box-shadow:none;z-index:auto}
+  #sx .sx-lt{padding-bottom:16px}
+  @supports selector(:has(a)){#sx .sx-lt{padding-bottom:0}#sx:has(.sx-lt>[data-sx=learn-add]){padding-bottom:calc(var(--sx-dock) + env(safe-area-inset-bottom,0px) + 16px)}}
+}
+#sx .sx-dt-make{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 -10px;padding:0;font-size:14px}
+/* prelaunch-1209: Find a bot for this job link in the Set an agent picker (all users). */
+#sx .sx-find-bot{display:flex;gap:4px;width:max-content;max-width:100%;align-items:center;min-height:44px;margin:4px 6px 0;font-size:14px;font-weight:600;color:var(--sx-link);text-decoration:none}
+#sx .sx-find-bot:hover{text-decoration:underline}
+/* support-page push: space the footer links (Learn, Privacy, Support). */
+#sx .sx-foot > a + a{margin-left:14px}
+/* One list (Dec 9 draft): no Check it tab. Suggested tasks and agent results sit in the Plan list. */
+#sx .sx-dock{grid-template-columns:repeat(2,1fr)}
+#sx .sx-incoming{margin:0 0 14px}
+#sx .sx-sugtask{box-shadow:var(--sx-shadow),inset 0 0 0 1.5px var(--sx-blue);background:var(--sx-surface)}
+#sx .sx-check-sug i{border:2px dashed var(--sx-blue)!important;background:var(--sx-surface);position:relative}
+#sx .sx-check-sug i::before,#sx .sx-check-sug i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;border-radius:1px;background:var(--sx-blue)}
+#sx .sx-check-sug i::after{transform:rotate(90deg)}
+#sx .sx-check-sug:active i{transform:scale(.92)}
+#sx .sx-pill.sx-sugpill{background:var(--sx-field);color:var(--sx-link)}
+#sx .sx-sug-ctx{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--sx-text-2);overflow-wrap:anywhere}
+#sx .sx-sugtask .sx-note-goal{margin-top:10px}
+#sx .sx-sug-acts{align-items:center}
+#sx .sx-sug-acts .sx-sug-edit{min-height:44px;padding:0 6px}
+#sx span.sx-pill.sx-ready{background:var(--sx-blue-press);color:#fff}
+@media (prefers-color-scheme:dark){#sx span.sx-pill.sx-ready{background:var(--sx-agent);color:#0A0B0D}#sx .sx-check-sug i::before,#sx .sx-check-sug i::after{background:var(--sx-agent)}#sx .sx-check-sug i{border-color:var(--sx-agent)!important}#sx .sx-sugtask{box-shadow:var(--sx-shadow),inset 0 0 0 1.5px var(--sx-agent)}}
+#sx .sx-task.is-review{box-shadow:var(--sx-shadow),inset 3px 0 0 var(--sx-blue)}
+#sx .sx-review{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--sx-sep)}
+#sx .sx-review .sx-res-head{margin:0 0 8px;align-items:center}
+#sx .sx-review .sx-res-head .sx-from{flex:1 1 auto;min-width:0;margin:0}
+#sx .sx-review .sx-review-mine{display:inline-flex;align-items:center;min-height:44px;margin-top:4px}
+#sx span.sx-pill.sx-ready::after{content:none}
+
+/* Toast in its own row (Dec 9 draft, review fix). The toast used to float over the page (under the top bar on a phone, at the
+   bottom on desktop) and covered the Planner heading, buttons and task text, also when the page was scrolled. Now, while a toast
+   shows, #sx becomes the scrolling area and the toast takes a row above it, so it pushes the page down instead of covering it.
+   The dock stays fixed at the bottom of the screen. */
+@media screen{
+  html.o-simple:not(.sx-legacy):has(#toast.show){height:100%;overflow:hidden}
+  html.o-simple:not(.sx-legacy) body:has(> #toast.show){display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+  html.o-simple:not(.sx-legacy) body:has(> #toast.show) > #sx{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:contain}
+  html.o-simple:not(.sx-legacy) body > #toast.toast.show{position:static;order:-1;flex:none;align-self:center;transform:none;opacity:1;margin:8px 16px;max-width:calc(100vw - 32px);top:auto;bottom:auto!important;text-align:center;z-index:60}
+}
+@media screen{
+  /* The old phone rule pushed .sx-screen down by the toast height. The toast now has its own row, so no extra gap. */
+  body:has(#toast.show) #sx .sx-screen{padding-top:0}
+}
+@media screen{
+  /* Notice bar colors (Johnny, 10:18 PM PT): not dark black. Light blue tint with dark blue text; in dark mode a deep blue tint with light text. */
+  html.o-simple:not(.sx-legacy) body > #toast.toast.show{align-self:stretch;max-width:none;margin:0;border-radius:0;padding:calc(11px + env(safe-area-inset-top,0px)) 16px 11px;background:var(--sx-field);color:var(--sx-agent);font-weight:600;box-shadow:inset 0 -1px 0 var(--sx-sep-strong)}
+}
+@media screen and (prefers-color-scheme:dark){
+  html.o-simple:not(.sx-legacy) body > #toast.toast.show{background:var(--sx-field);color:var(--sx-text)}
+}
+
+/* Desktop rail is 100vh tall. While the notice bar takes the top row, #sx is shorter than the window by the bar
+   height, so a 100vh rail sticks out of #sx and scrolls up under the bar. Size the rail to #sx while the bar shows. */
+@media screen and (min-width:1024px){html.o-simple:not(.sx-legacy) body:has(> #toast.show) > #sx .sx-rail{height:calc(100vh - var(--sx-toast-h, 44px));height:calc(100dvh - var(--sx-toast-h, 44px))}}
+
+/* ---- Dec 10 dopamine pass: the ORKr smile is the done mark; checking off is the big moment; setting a task is quieter. Presentation only. ---- */
+#sx .sx-check[aria-pressed="true"] i,#sx .sx-dt-c,#sx .sx-sdot.is-done,#sx .sx-lg-ring.is-done{background-origin:border-box;background-clip:border-box}
+/* Today card on phones: one clean count and a segment per task. */
+#sx .sx-hero{padding:16px 16px 14px}
+#sx .sx-hero .sx-row{margin-bottom:2px}
+#sx .sx-hero-n{margin:0 0 12px;line-height:1.1}
+#sx .sx-hero-n .sx-count{display:block;font-size:15px;font-weight:600;color:var(--sx-text-2)}
+#sx .sx-hero-n b{font-size:34px;line-height:38px;font-weight:700;letter-spacing:-.03em;color:var(--sx-text);margin-right:4px}
+#sx .sx-bar.sx-segs{display:flex;gap:5px;height:10px;background:none;border-radius:0;overflow:visible}
+#sx .sx-bar.sx-segs>i{flex:1;height:10px;min-width:0;border-radius:5px;background:var(--sx-fill);display:block}
+#sx .sx-bar.sx-segs>i.on{background:var(--sx-blue)}
+#sx .sx-hero .sx-hint{margin:10px 0 0}
+#sx .sx-hero-dt{font-size:14px;font-weight:600;margin-left:6px;min-height:32px}
+/* The check-off moment: the smile fills in with a pop, a ring spreads out, and a little confetti. */
+@keyframes sx-ring-out{0%{box-shadow:0 0 0 0 rgba(26,107,255,.45)}100%{box-shadow:0 0 0 14px rgba(26,107,255,0)}}
+@keyframes sx-confetti{0%{transform:scale(.2);opacity:1}70%{opacity:1}100%{transform:scale(1.9);opacity:0}}
+#sx .sx-check{position:relative}
+#sx .sx-check.sx-pop i{animation:sx-check-pop .5s cubic-bezier(.2,1.6,.3,1),sx-ring-out .8s ease-out}
+#sx .sx-check.sx-pop::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:2px;pointer-events:none;z-index:2;
+  box-shadow:-17px -11px 0 #1A6BFF,15px -14px 0 #08A05A,19px 5px 0 #F6B73C,-14px 13px 0 #FF7A6B,2px -20px 0 #8AB0FF,3px 19px 0 #1A6BFF,-21px 1px 0 #F6B73C,12px 15px 0 #08A05A;animation:sx-confetti .75s ease-out forwards}
+@media (prefers-color-scheme:dark){#sx .sx-check.sx-pop i{animation:sx-check-pop .5s cubic-bezier(.2,1.6,.3,1),sx-ring-out-d .8s ease-out}}
+@keyframes sx-ring-out-d{0%{box-shadow:0 0 0 0 rgba(76,130,255,.6)}100%{box-shadow:0 0 0 14px rgba(76,130,255,0)}}
+@media (prefers-reduced-motion:reduce){#sx .sx-check.sx-pop i,#sx .sx-check.sx-pop::after{animation:none}#sx .sx-check.sx-pop::after{display:none}}
+#sx .sx-task.is-landing{background:var(--sx-pos-tint);border-radius:16px;box-shadow:0 0 0 1px rgba(8,113,63,.18)}
+#sx .sx-task.is-landing h3{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--sx-text-3)}
+#sx .sx-landing{margin:2px 0 8px;font-size:13px;line-height:18px;font-weight:700;color:var(--sx-pos)}
+/* Setting a task: quiet. The new task is tinted for a moment and tagged. */
+@keyframes sx-set-in{0%{background:var(--sx-field)}100%{background:transparent}}
+#sx .sx-task.is-justset{animation:sx-set-in 1.6s ease-out;border-radius:16px}
+#sx .sx-pill.sx-justset{background:var(--sx-field);color:var(--sx-link);font-weight:700}
+@media (prefers-reduced-motion:reduce){#sx .sx-task.is-justset{animation:none}}
+/* Overwhelmed: one next task, the rest parked. */
+#sx .sx-calm{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:4px 0 12px;padding:10px 12px;border:1.5px dashed var(--sx-sep-strong);border-radius:14px;background:transparent;color:var(--sx-link);font:600 14px/20px var(--sx-font);cursor:pointer}
+#sx .sx-nextone{margin:4px 0 12px}
+#sx .sx-eyebrow{margin:0 0 8px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sx-link)}
+#sx .sx-nextone .sx-list{margin-top:0;border-radius:20px;box-shadow:0 0 0 2px var(--sx-blue),0 8px 24px rgba(26,107,255,.14)}
+#sx .sx-nextone .sx-task h3{font-size:19px;line-height:25px}
+#sx .sx-nextone-acts{display:flex;justify-content:center;margin:12px 0 0}
+#sx .sx-parked{text-align:center;margin:12px 8px 6px}
+#sx .sx-nextone>.sx-link{display:block;margin:0 auto;min-height:44px}
+/* Pick your own Today's three: Slide off / Move to top 3 on each today row, plus a sideways swipe on touch. */
+#sx .sx-pick3{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--sx-line, rgba(127,127,127,.35));background:transparent;color:var(--sx-link);font-size:13px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}
+#sx .sx-pick3:active{transform:scale(.97)}
+#sx .sx-pick3:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-three-open{margin:8px 4px 0}
+#sx .sx-three > .sx-task, #sx .sx-also-list > .sx-task{touch-action:pan-y}
+#sx .sx-task.is-swiping{transition:none;position:relative;z-index:1}
+#sx .sx-task.is-swipe-go{transition:transform .18s ease-out, opacity .18s ease-out}
+#sx .sx-swipe-hint{position:absolute;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--sx-link);pointer-events:none;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#sx .sx-task.is-swipe-go{transition:none}}
+#sx .sx-three, #sx .sx-also-list{overflow-x:clip;overflow-y:visible;padding-left:6px;padding-right:6px;margin-left:-6px;margin-right:-6px}
+/* Voice task (all users): mic next to "What needs doing?" and a status line under it. */
+#sx .sx-voice-row{display:flex;gap:8px;align-items:flex-start}
+#sx .sx-voice-row input{flex:1 1 auto;min-width:0}
+#sx .sx-mic{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;background:var(--sx-field);color:var(--sx-agent);font-size:15px;line-height:20px;font-weight:600;box-shadow:inset 0 0 0 1px var(--sx-sep-strong);white-space:nowrap}
+#sx .sx-mic:active{opacity:.8}
+#sx .sx-mic.sx-mic-on{background:var(--sx-urg);color:var(--sx-urg-on);box-shadow:none;animation:sx-mic-pulse 1.4s ease-in-out infinite}
+@keyframes sx-mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.35)}50%{box-shadow:0 0 0 6px rgba(179,38,30,0)}}
+#sx .sx-voice-st{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--sx-text-2);background:var(--sx-surface-2);border-radius:12px;padding:10px 12px;margin:0 0 4px}
+#sx .sx-voice-st p{margin:0;flex:1 1 220px}
+#sx .sx-voice-st b{color:var(--sx-text)}
+#sx .sx-voice-heard{display:block;margin-top:4px;color:var(--sx-text);font-style:italic;overflow-wrap:anywhere}
+#sx .sx-voice-done{background:var(--sx-pos-tint);color:var(--sx-text)}
+#sx .sx-voice-silent,#sx .sx-voice-blocked,#sx .sx-voice-nodict,#sx .sx-voice-offline,#sx .sx-voice-nomic,#sx .sx-voice-error{background:var(--sx-wait-tint);color:var(--sx-text)}
+#sx .sx-btn.sx-voice-sort{flex:0 0 auto;min-width:96px}
+@media (prefers-reduced-motion:reduce){#sx .sx-mic.sx-mic-on{animation:none}}
+/* Home screen example strip and one-tap first tasks (connect fix, Dec 11) */
+#sx .sx-sample{padding:12px 14px;margin:0 0 12px;max-width:560px}
+#sx .sx-sm-h{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:13px;line-height:18px;font-weight:600;color:var(--sx-text-2)}
+#sx .sx-sm-list{list-style:none;margin:0;padding:0}
+#sx .sx-sm-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--sx-sep)}
+#sx .sx-sm-row:first-child{border-top:0}
+#sx .sx-sm-av{width:22px;height:22px;font-size:10px}
+#sx .sx-sm-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px;line-height:19px;color:var(--sx-text)}
+#sx .sx-sm-t b{font-weight:600}
+#sx .sx-sm-t span{font-size:12.5px;line-height:16px;color:var(--sx-text-2)}
+#sx .sx-sm-row .sx-pill{flex:none}
+#sx .sx-try{margin:0 0 12px}
+#sx .sx-try-list{display:flex;flex-direction:column;gap:6px;max-width:560px}
+#sx .sx-try-chip{display:block;width:100%;min-height:44px;padding:10px 14px;border-radius:14px;background:var(--sx-surface);box-shadow:var(--sx-shadow);color:var(--sx-text);font-size:15px;line-height:20px;font-weight:600;text-align:left}
+#sx .sx-try-chip:active{background:var(--sx-fill)}
+@media (max-width:520px){#sx .sx-intro-slot #intro .intro-h{font-size:26px;line-height:31px}}
+/* Bottom nav, iPhone Safari (Dec 11 nav fix 3, phone and tablet width only, all users). Safari 26 ends its layout viewport above the toolbar and lets the
+   document scroll behind it, so tasks showed in the strip under the bar. On a phone the page itself no longer scrolls: html and body are fixed to the screen,
+   #sx is the scroller, and html and body carry the dock color so whatever Safari paints behind its toolbar is plain background. The toast row, the dock and
+   the sheets keep working because the toast mode already scrolled inside #sx. Desktop (1024 and up) keeps normal page scroll and the left rail. */
+@media screen and (max-width:1023px){
+  html.o-simple.sx-ready:not(.sx-legacy){height:100%;overflow:hidden;background:var(--sx-surface)!important}
+  html.o-simple.sx-ready:not(.sx-legacy) body{position:fixed;top:0;right:0;bottom:0;left:0;height:auto!important;margin:0;display:flex;flex-direction:column;overflow:hidden;background:var(--sx-surface)!important}
+  /* The Home Screen app (standalone) draws under the status bar and Dynamic Island: the whole app column starts below it, so every
+     row at the top (notes, the header) can be read and tapped. In Safari and Chrome the inset is 0, so nothing moves. */
+  html.o-simple.sx-ready:not(.sx-legacy) body{padding-top:var(--sx-safe-top,env(safe-area-inset-top,0px))!important;box-sizing:border-box}
+  html.o-simple.sx-ready:not(.sx-legacy) #sx .sx-top{height:var(--sx-head);padding-top:0}
+  html.o-simple.sx-ready:not(.sx-legacy) body > #sx{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+}
+
+/* Steps, questions and the task chat */
+#sx .sx-pill.sx-yourmove{background:var(--sx-blue-press);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){#sx .sx-pill.sx-yourmove{background:var(--sx-agent);color:#0A0B0D}}
+#sx .sx-pill.sx-stepn{background:var(--sx-fill);color:var(--sx-text-2)}
+#sx .sx-stepline{margin:6px 0 0;font-size:14px;line-height:20px;color:var(--sx-text-2)}
+#sx .sx-stepline .sx-hold{display:block;color:var(--sx-wait);font-weight:600}
+#sx .sx-ask{margin:10px 0 2px;padding:12px;border-radius:14px;background:var(--sx-field);border:1px solid var(--sx-sep)}
+#sx .sx-ask-from{margin:0 0 4px;font-size:13px;line-height:18px;font-weight:700;color:var(--sx-agent)}
+#sx .sx-ask-q{margin:0 0 8px;font-size:16px;line-height:22px;font-weight:600;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-ask-r{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--sx-surface);font-size:14px;line-height:20px;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-ask-opts{display:flex;flex-direction:column;gap:8px}
+#sx .sx-ask-opt{width:100%;min-height:44px}
+#sx .sx-ask .sx-note{margin:8px 0 0}
+#sx .sx-ask .sx-chat-form{margin-top:10px}
+#sx .sx-aw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:8px 0 0;font-size:14px;line-height:20px;color:var(--sx-text-2)}
+#sx .sx-aw b{color:var(--sx-agent)}
+#sx .sx-aw .sx-dot{align-self:center}
+#sx .sx-answered{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--sx-text-2)}
+#sx .sx-steps{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-direction:column;gap:2px}
+#sx .sx-st{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:12px}
+#sx .sx-st.is-cur{background:var(--sx-surface-2)}
+#sx .sx-st-n{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--sx-fill);color:var(--sx-text-2)}
+#sx .sx-st-done .sx-st-n{background:var(--sx-pos-tint);color:var(--sx-pos)}
+#sx .sx-st-ok .sx-st-n{background:var(--sx-wait-tint);color:var(--sx-wait)}
+#sx .sx-st-working .sx-st-n,#sx .sx-st.is-cur .sx-st-n{background:var(--sx-field);color:var(--sx-agent)}
+#sx .sx-st-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+#sx .sx-st-t{font-size:15px;line-height:21px;font-weight:600;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-st-done .sx-st-t{color:var(--sx-text-2);font-weight:500}
+#sx .sx-st-m{font-size:13px;line-height:18px;color:var(--sx-text-2)}
+#sx .sx-st-r{font-size:13px;line-height:18px;color:var(--sx-text-3);overflow-wrap:anywhere}
+#sx .sx-chat{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+#sx .sx-cm{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;max-width:92%;background:var(--sx-surface-2);overflow-wrap:anywhere}
+#sx .sx-cm-you{align-self:flex-end;background:var(--sx-field)}
+#sx .sx-cm-h{display:flex;gap:8px;align-items:baseline;font-size:12px;line-height:16px;color:var(--sx-text-3)}
+#sx .sx-cm-h b{color:var(--sx-text-2)}
+#sx .sx-cm-t{font-size:14px;line-height:20px;color:var(--sx-text)}
+#sx .sx-cm-o{font-size:13px;line-height:18px;color:var(--sx-text-3)}
+#sx .sx-chat-lab{margin-top:14px}
+#sx .sx-acts-steps{margin-top:8px}
+#sx .sx-acts-steps .sx-btn{width:100%}
+
+#sx .sx-st-e{margin-left:auto;display:flex;gap:4px;flex:none}
+#sx .sx-st-btn{min-width:36px;min-height:36px;border-radius:10px;border:1px solid var(--sx-sep);background:var(--sx-surface);color:var(--sx-text-2);font-size:16px;line-height:1;cursor:pointer}
+#sx .sx-st-btn:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-step-add{display:inline-block;margin:0 0 8px;min-height:44px}
+#sx .sx-step-form{margin:4px 0 12px}
+#sx .sx-step-form select{min-height:44px}
+#sx .sx-sugstep{background:var(--sx-surface-2)}
+
+/* Whose move on a multi-step card */
+#sx .sx-pill.sx-whose{background:rgba(120,130,150,.16);color:inherit}
+#sx .sx-pill.sx-whose.is-working{background:rgba(26,86,219,.12);color:#1a56db}
+@media (prefers-color-scheme:dark){#sx .sx-pill.sx-whose.is-working{background:rgba(120,165,255,.18);color:#9cc0ff}}
+
+/* One decision per card */
+#sx .sx-more{margin-left:auto;min-width:44px;min-height:32px;border:0;background:transparent;color:inherit;font-size:20px;line-height:1;border-radius:10px;cursor:pointer;opacity:.7}
+#sx .sx-more[aria-expanded="true"]{background:rgba(120,130,150,.16);opacity:1}
+#sx .sx-more-m{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;padding:10px;border-radius:12px;background:rgba(120,130,150,.10)}
+#sx .sx-more-m .sx-more-i,#sx .sx-more-m .sx-pick3,#sx .sx-more-m .sx-btn{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(120,130,150,.35);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+#sx .sx-more-m .sx-acts,#sx .sx-more-m .sx-task-acts{display:contents}
+#sx .sx-acts-one,#sx .sx-acts-two{display:flex;gap:10px;margin-top:10px}
+#sx .sx-acts-one .sx-btn,#sx .sx-acts-two .sx-btn{flex:1;min-height:44px}
+#sx .sx-review-one .sx-draft{margin-top:6px}
+
+/* Agents on it: top-3 flagged tasks an agent is working on, no buttons */
+#sx .sx-aon{margin:6px 0 14px;padding:10px 12px;border-radius:14px;background:rgba(120,130,150,.10)}
+#sx .sx-aon-h{margin:0 0 6px;font-size:13px;font-weight:700;opacity:.75}
+#sx .sx-aon-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#sx .sx-aon-i{display:flex;align-items:center;gap:10px}
+#sx .sx-aon-t{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:inherit;font:inherit;padding:2px 0;cursor:pointer}
+#sx .sx-aon-t b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sx .sx-aon-t span{display:block;font-size:13px;opacity:.75}
+#sx .sx-three-calm{margin:4px 0 10px}
+
+/* First page versions (html[data-fp] = pick, night, steps). Same colors and fonts as the app. */
+#sx .sx-fp{margin:4px 0 16px;max-width:640px}
+#sx .sx-fp-h{font-size:34px;line-height:40px;letter-spacing:-.03em;font-weight:800;color:var(--sx-text);margin:0 0 10px}
+#sx .sx-fp-sub{font-size:16px;line-height:23px;color:var(--sx-text-2);margin:0 0 16px;max-width:560px}
+#sx .sx-fp-box{display:flex;gap:8px;align-items:stretch;max-width:560px;margin:0}
+#sx .sx-fp-box input{flex:1;min-width:0;min-height:52px;padding:0 16px;border-radius:14px;border:1.5px solid var(--sx-sep-strong);background:var(--sx-surface);color:var(--sx-text);font:inherit;font-size:17px}
+#sx .sx-fp-box input:focus{outline:none;border-color:var(--sx-blue);box-shadow:0 0 0 3px rgba(26,107,255,.18)}
+#sx .sx-fp-box .sx-fp-go{flex:none;min-height:52px;padding:0 20px;font-size:16px;white-space:nowrap}
+#sx .sx-fp-small{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--sx-text-3)}
+#sx .sx-fp-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sx .sx-fp-chips-l{margin:14px 0 6px}
+#sx .sx-fp-chips{display:flex;flex-wrap:wrap;gap:8px;max-width:560px}
+#sx .sx-fp-chip{min-height:40px;padding:8px 14px;border-radius:999px;background:var(--sx-surface);box-shadow:var(--sx-shadow);color:var(--sx-text);font-size:14.5px;line-height:20px;font-weight:600}
+#sx .sx-fp-chip:active{background:var(--sx-fill)}
+#sx .sx-fp-demo-h{margin:18px 0 8px}
+#sx .sx-fp-demo{list-style:none;margin:0;padding:0 0 4px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+#sx .sx-fp-demo li{flex:0 0 82%;max-width:300px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+#sx .sx-fp-demo img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:var(--sx-shadow)}
+#sx .sx-fp-step{font-size:13px;line-height:18px;font-weight:700;color:var(--sx-text-2)}
+#sx .sx-fp-or{margin:20px 0 6px}
+#sx .sx-fp-pick + .sx-sample{margin-top:4px}
+@media (min-width:900px){
+  #sx .sx-fp{max-width:none}
+  #sx .sx-fp-h{font-size:48px;line-height:54px;max-width:760px}
+  #sx .sx-fp-sub{font-size:18px;line-height:26px}
+  #sx .sx-fp-demo{overflow:visible}
+  #sx .sx-fp-demo li{flex:1 1 0;max-width:300px}
+}
+@media (max-width:380px){#sx .sx-fp-h{font-size:30px;line-height:36px}#sx .sx-fp-box{flex-direction:column}}
+
+
+#sx .sx-fp-box input{width:auto;flex:1 1 auto}
+#sx .sx-fp-box .sx-fp-go{width:auto;margin:0}
+@media (max-width:620px){#sx .sx-fp-box{flex-direction:column}#sx .sx-fp-box input{width:100%;flex:none;box-sizing:border-box}#sx .sx-fp-box .sx-fp-go{width:100%}}
+
+
+/* pick, Johnny copy Dec 12 4:27 PM PT: keep "super power." together on one line */
+#sx .sx-fp-nw{white-space:nowrap}
+
+/* pick, Dec 12 4:35 PM PT: Johnny's 3 favorites (Mistral, Linear, Figma). Huge centered headline, few words, one action. ORKr colors and fonts. */
+#sx .sx-fp-pick{margin:8px auto 0;max-width:860px;text-align:center}
+#sx .sx-fp-pick .sx-fp-h{font-size:46px;line-height:50px;letter-spacing:-.035em;font-weight:800;margin:14px auto 16px;max-width:780px;text-wrap:balance}
+#sx .sx-fp-pick .sx-fp-act{font-size:21px;line-height:28px;font-weight:700;color:var(--sx-text);margin:0 auto 18px}
+#sx .sx-fp-pick .sx-fp-box{margin:0 auto;max-width:560px}
+#sx .sx-fp-pick .sx-fp-small{text-align:center}
+#sx .sx-fp-pick .sx-fp-chips-l{text-align:center;margin-top:16px}
+#sx .sx-fp-pick .sx-fp-chips{justify-content:center;margin:0 auto}
+#sx .sx-fp-pick + .sx-sample{margin:36px auto 12px;max-width:560px}
+@media (max-width:380px){#sx .sx-fp-pick .sx-fp-h{font-size:40px;line-height:44px}}
+@media (min-width:900px){
+  #sx .sx-fp-pick{margin-top:20px}
+  #sx .sx-fp-pick .sx-fp-h{font-size:80px;line-height:84px;margin:24px auto 22px}
+  #sx .sx-fp-pick .sx-fp-act{font-size:26px;line-height:34px;margin-bottom:24px}
+  #sx .sx-fp-pick + .sx-sample{margin-top:56px}
+}
+
+
+/* Schedule it (all users): third review button, day picker, repeating day tasks. */
+#sx .sx-acts-three .sx-btn{flex:1}
+#sx .sx-sched-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#sx .sx-sched-btn svg{flex:none}
+@media (min-width:621px){#sx .sx-acts-three .sx-btn{min-width:0}}
+#sx .sx-rsched{margin-top:12px;padding:14px 12px;border-radius:14px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep)}
+#sx .sx-sched-h{margin:0 0 2px;font-size:16px;line-height:22px;font-weight:700;color:var(--sx-text)}
+#sx .sx-sched-hint{margin:0 0 10px}
+#sx .sx-rsched .sx-lab{margin:10px 0 6px}
+#sx .sx-dchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#sx .sx-dchip{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;height:46px;padding:0 4px;border-radius:12px;border:0;background:var(--sx-surface);color:var(--sx-text);font:inherit;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--sx-sep-strong);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sx .sx-dchip[aria-pressed="true"]{background:var(--sx-blue);color:#fff;box-shadow:none}
+#sx .sx-rseg{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--sx-fill)}
+#sx .sx-seg-b{flex:1;height:40px;text-align:center;padding:0 6px;border:0;border-radius:9px;background:transparent;color:var(--sx-text-2);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sx .sx-seg-b[aria-pressed="true"]{background:var(--sx-surface);color:var(--sx-text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#sx .sx-dchip:focus-visible,#sx .sx-seg-b:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-sched-upd{margin-top:12px}
+#sx .sx-sched-upd input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-width:20px;min-height:0;max-width:20px;margin:1px 0 0;padding:0;flex:none;border-radius:6px;border:2px solid var(--sx-radio-ring);background:var(--sx-surface)}
+#sx .sx-sched-upd input[type=checkbox]:checked{border-color:var(--sx-blue);background-color:var(--sx-blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:100% 100%}
+#sx .sx-urgopt.sx-sched-upd:has(input:checked){box-shadow:inset 0 0 0 2px var(--sx-blue)}
+#sx .sx-sched-foot{margin:12px 0 0}
+#sx .sx-sched-acts{margin-top:12px}
+#sx .sx-sched-acts .sx-btn{flex:1;min-width:0}
+#sx .sx-pill.sx-rep{gap:5px;background:var(--sx-field);color:var(--sx-blue)}
+#sx .sx-pill.sx-rep svg{flex:none}
+#sx .sx-rep-body{margin:8px 0 0;font-size:14.5px;line-height:21px;color:var(--sx-text-2);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#sx .sx-reps{margin-top:20px}
+#sx .sx-rep-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+#sx .sx-rep-row{padding:14px;border-radius:14px;background:var(--sx-surface);box-shadow:inset 0 0 0 1px var(--sx-sep)}
+#sx .sx-rep-ttl{margin:0;font-size:15.5px;line-height:21px;font-weight:600;color:var(--sx-text)}
+#sx .sx-rep-main .sx-note{margin:2px 0 8px}
+#sx .sx-rep-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#sx .sx-rsched .sx-goalopt{background:var(--sx-surface)}
+
+/* Done task ... menu with Schedule it (all users) */
+#sx .sx-dt:has(> .sx-more){padding-right:124px;flex-wrap:wrap}
+#sx .sx-dt > .sx-more{position:absolute;right:76px;top:-4px;margin:0;min-height:44px}
+#sx .sx-dt-x{flex:0 0 auto;width:calc(100% + 124px);margin-right:-124px;min-width:0}
+#sx .sx-dt .sx-more-m{margin-top:8px}
+#sx .sx-dt .sx-rsched{margin-top:10px}
+#sx .sx-ts-sched{display:flex;flex-direction:column}
+#sx .sx-ts-sched > .sx-sched-btn{align-self:flex-start}
+/* Desktop has room: the seven day chips in one row. Phones and narrow cards keep two rows (Mon to Thu, then Fri to Sun). */
+@media (min-width:621px){#sx .sx-dchips{display:flex;gap:6px}#sx .sx-dchips .sx-dchip{flex:1 1 0}}
+
+/* Review notes for today (all users): the sheet lists agent notes; four actions each. */
+#sx .sx-review-sheet .sx-rv-sub{margin:2px 0 12px}
+#sx .sx-review-sheet .sx-rv-note{margin:0 0 12px}
+#sx .sx-rv-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#sx .sx-rv-acts .sx-btn{width:100%;min-height:44px}
+#sx .sx-rv-acts .sx-make-task:only-child{grid-column:1/-1}
+#sx .sx-rv-foot{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:6px 0 4px}
+#sx .sx-review-sheet .sx-undo-bar{margin:0 0 10px}
+/* Dec 13: the example plan legend fits a 375px phone. Items never break inside, Got it stays on one line, and on a narrow screen the row wraps cleanly. */
+#sx .sx-legend .sx-lg-i,#sx .sx-legend .sx-lg-x{white-space:nowrap}
+@media (max-width:560px){#sx .sx-legend{flex-wrap:wrap;gap:6px 14px;padding:8px 8px 8px 12px}#sx .sx-legend .sx-lg-x{min-height:28px;padding:0 4px}}
+
+/* Dec 13: in the Home Screen app the pinned toast takes the status bar band itself, so the notch inset is not stacked twice (body padding + toast padding). */
+@media screen{
+  html.o-simple.sx-ready:not(.sx-legacy) body:has(> #toast.toast.show){padding-top:0!important}
+  html.o-simple.sx-ready:not(.sx-legacy) body > #toast.toast.show{padding-top:calc(11px + var(--sx-safe-top,env(safe-area-inset-top,0px)))}
+
+/* First page examples marquee (Dec 13, Johnny: Push). Two slow rows of example tasks. Same chip look as before. */
+#sx .sx-mq{position:relative;margin:0 auto;max-width:860px;text-align:center}
+#sx .sx-mq-row{overflow:hidden;padding:4px 0 10px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%)}
+#sx .sx-mq-track{display:flex;width:max-content;animation:sx-mq-l var(--mq-dur,150s) linear infinite;will-change:transform}
+#sx .sx-mq-row[data-dir="r"] .sx-mq-track{animation-name:sx-mq-r}
+#sx .sx-mq-set{display:flex;flex:none;gap:8px;padding-right:8px}
+#sx .sx-mq .sx-fp-chip{flex:none;white-space:nowrap}
+@keyframes sx-mq-l{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes sx-mq-r{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+#sx .sx-mq.is-paused .sx-mq-track,#sx .sx-mq.is-touch .sx-mq-track{animation-play-state:paused}
+@media (hover:hover){#sx .sx-mq-rows:hover .sx-mq-track{animation-play-state:paused}}
+#sx .sx-mq-pause{display:inline-block;min-height:36px;margin:0 auto;padding:6px 14px;border-radius:999px;background:transparent;color:var(--sx-text-3);font:inherit;font-size:13px;line-height:18px;font-weight:600}
+#sx .sx-mq-pause:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+/* Keyboard focus on a chip: a plain row you can scroll, so the chip in focus is always in view. */
+#sx .sx-mq.is-static .sx-mq-row{overflow-x:auto;-webkit-mask-image:none;mask-image:none;-webkit-overflow-scrolling:touch}
+#sx .sx-mq.is-static .sx-mq-track{animation:none;transform:none;will-change:auto}
+#sx .sx-mq.is-static .sx-mq-copy,#sx .sx-mq.is-static .sx-mq-pause{display:none}
+@media (prefers-reduced-motion:reduce){
+  #sx .sx-mq-row{overflow-x:auto;-webkit-mask-image:none;mask-image:none;-webkit-overflow-scrolling:touch}
+  #sx .sx-mq-track{animation:none!important;transform:none!important;will-change:auto}
+  #sx .sx-mq-copy,#sx .sx-mq-pause{display:none}
+}
+
+/* Dec 14: laptop and desktop, the "start with a bigger goal" section on the first page lines up with the centered hero and example card. */
+/* Dec 15: the first page Example card shows 2 more rows on laptop only. */
+#sx .sx-sample .sx-sm-extra{display:none}
+@media (min-width:621px){
+  #sx .sx-plan-main > .sx-start{max-width:760px;margin:0 auto}
+  #sx .sx-start .sx-tiles{max-width:none;gap:10px}
+  #sx .sx-start .sx-tile{min-height:84px;font-size:15px;line-height:20px;border-radius:18px}
+  #sx .sx-start .sx-tile-e{font-size:26px}
+  #sx .sx-start > [data-sx="example"]{display:block;margin-left:auto;margin-right:auto}
+  #sx .sx-fp-pick + .sx-sample{max-width:760px}
+  #sx .sx-sample .sx-sm-extra{display:flex}
+}
+/* Dec 14: Menu, Appearance choice (Light, Dark, Auto). */
+#sx .sx-theme-seg{margin:4px 0 8px}
+#sx .sx-theme-note{margin:0 4px}
+/* Dec 14: on the first page the footer links line up with the centered start section on laptop and desktop. */
+@media (min-width:1024px){
+  #sx:has(.sx-plan-main > .sx-start) .sx-foot{width:100%;max-width:1000px;box-sizing:border-box;padding-left:calc(40px + max(0px, (min(1000px, 100vw - 240px) - 80px - 760px) / 2));padding-right:40px}
+}
+
+/* Where it goes (Today's three, Today, Not today) in the Add task form and in Make a task from a note. All users. */
+#sx .sx-whenpick{margin:12px 0 0}
+#sx .sx-whenopt{align-items:center}
+#sx .sx-whenopt > span{display:flex;flex-direction:column;gap:1px}
+#sx .sx-whenopt b{font-weight:600}
+#sx .sx-when-sub{font-size:13px;line-height:18px;color:var(--sx-text-2)}
+/* Links in agent results and notes, and the Review it button (all users, Dec 14) */
+#sx a.sx-txtlink{color:var(--sx-link);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+#sx .sx-tnotes,#sx .sx-ask-r,#sx .sx-st-r,#sx .sx-rep-body,#sx .sx-aw-l,#sx .sx-aw-last,#sx .sx-proof{overflow-wrap:anywhere}
+#sx a.sx-btn.sx-review-it{display:flex;width:100%;margin-top:10px;color:var(--sx-text);text-decoration:none}
+#sx .sx-ask .sx-review-it{margin-bottom:8px}
+/* Review it sheet: the full result when it has no link (all users, Dec 14) */
+#sx .sx-ri-sheet .sx-ri-task{margin:2px 0 8px;font-weight:600;color:var(--sx-text)}
+#sx .sx-ri-body{font-size:15px;line-height:22px;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-ri-body p{margin:0 0 10px}
+#sx .sx-ri-body .sx-ri-h{margin:14px 0 6px;font-size:17px;line-height:23px;font-weight:700}
+#sx .sx-ri-body ul,#sx .sx-ri-body ol{margin:0 0 10px;padding-left:22px}
+#sx .sx-ri-body li{margin:0 0 4px}
+#sx .sx-ri-body .sx-ri-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;margin:0;white-space:pre-wrap}
+#sx .sx-ri-body hr{border:0;border-top:1px solid var(--sx-sep,rgba(0,0,0,.12));margin:12px 0}
+#sx .sx-ri-sheet .sx-gw-top{position:sticky;top:-16px;background:var(--sx-surface,var(--sx-bg));padding-top:16px;margin-top:-16px;z-index:1}
+
+/* Gemini row on Connect an agent: same row style as Claude, letter avatar in a neutral slate. */
+#sx .sx-avatar.av-gemini,#sx .sx-cn .sx-other-row .sx-avatar.av-gemini,#sx .sx-grok-head .sx-other-row .sx-avatar.av-gemini{background:#3C4A63;color:#FFFFFF;font-size:15px}
+#sx .sx-mw-pre{margin:8px 0 0;padding:10px 12px;border:1px solid var(--sx-sep);border-radius:10px;background:var(--sx-field);font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;white-space:pre;overflow-x:auto;user-select:all;-webkit-user-select:all}
+
+/* Plan badge landing: the item the badge counts is highlighted for a moment (all users). */
+@keyframes sx-badge-hit{0%,60%{box-shadow:0 0 0 3px var(--sx-blue);background:var(--sx-field)}100%{box-shadow:0 0 0 3px transparent;background:transparent}}
+#sx .sx-task.sx-badge-hit{animation:sx-badge-hit 2.4s ease-out;border-radius:16px}
+@media (prefers-reduced-motion:reduce){#sx .sx-task.sx-badge-hit{animation:none;box-shadow:0 0 0 3px var(--sx-blue)}}
+
+/* Connect Gemini steps (My Agents): the Gemini CLI settings.json code block was dark gray text on the dark blue field in dark mode. Match the light text of the /builders/gemini code blocks. Light mode unchanged. All users. */
+@media (prefers-color-scheme:dark){#sx .sx-mw-pre,#sx .sx-mw-pre code{color:var(--sx-text)}}
+
+/* Dec 14 sweep (all users, desktop 1024 and up): overflow-x:hidden on #sx made it a scroll box, so the sticky left rail and the progress panel
+   scrolled away with the plan and left a dark strip. clip cuts off sideways overflow the same way without breaking sticky. Browsers without clip keep hidden. */
+@media screen and (min-width:1024px){#sx{overflow-x:clip}}
+/* Connect Gemini, In Gemini CLI: command box with Copy, and a collapsed settings-file option. Code text uses the theme text color so it reads in dark and light. */
+#sx .sx-mw-pre{color:var(--sx-text)}
+#sx .sx-mw-pre code{color:inherit}
+#sx .sx-mw-cmd{display:flex;gap:8px;align-items:center;margin:6px 0 4px}
+#sx .sx-mw-cmd .sx-mw-pre{flex:1 1 auto;min-width:0;margin:0}
+#sx .sx-mw-cmdline{font-size:12px;white-space:pre-wrap;overflow-wrap:normal;word-break:normal}
+@media (max-width:599px){#sx .sx-mw-cmd{flex-wrap:wrap}#sx .sx-mw-cmd .sx-mw-pre{flex:1 1 100%}}
+#sx .sx-mw-cmd .sx-btn.sx-mini{flex:0 0 auto;width:auto;min-width:64px;min-height:44px;padding:8px 14px}
+#sx .sx-mw-more{margin:10px 0 0}
+#sx .sx-mw-more summary{cursor:pointer;font-size:14px;color:var(--sx-agent);min-height:32px;padding:4px 0}
+#sx .sx-mw-more .sx-gw-say{margin-top:6px}
+#sx .sx-mw-nw{white-space:nowrap}
+
+/* Connect Gemini, simple steps (design 1214 v2) */
+#sx .sx-mw-easy{list-style:none;padding:0;margin:14px 0 0;counter-reset:mw}
+#sx .sx-mw-easy>li{counter-increment:mw;position:relative;padding:0 0 0 34px;margin:0 0 16px;font-size:15px;line-height:22px}
+#sx .sx-mw-easy>li::before{content:counter(mw);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--sx-field);color:var(--sx-text);font-size:13px;font-weight:700;display:grid;place-items:center}
+#sx .sx-mw-easy>li:first-child::before{top:12px}
+#sx a.sx-mw-open{display:flex;width:100%;min-height:48px;text-decoration:none;font-size:16px}
+#sx .sx-mw-url{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+#sx .sx-mw-url .sx-gw-in{flex:1 1 auto;min-width:0}
+#sx .sx-mw-url .sx-btn.sx-mini{flex:0 0 auto;width:auto;min-width:72px;min-height:44px;padding:8px 16px}
+#sx .sx-mw-who{margin-top:4px}
+#sx .sx-mw-dev{margin-top:12px}
+#sx .sx-mw-dev .sx-gw-say{margin-top:8px}
+#sx .sx-mw-plain{border-top:0;padding-top:0;margin-top:8px}
+#sx .sx-mw-url{flex-wrap:nowrap}
+#sx .sx-mw-url .sx-gw-in{flex:1 1 auto}
+@media (max-width:599px){#sx .sx-mw-url{flex-wrap:wrap}#sx .sx-mw-url .sx-gw-in{flex:1 1 100%}}
+
+/* Make tasks (all users, Dec 14): button under Looks good, done, and the checklist panel. */
+#sx .sx-mt-open{margin-top:8px}
+#sx .sx-mt-open .sx-btn{width:100%}
+#sx .sx-mt-ok{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--sx-surface-2);color:var(--sx-text);font-size:15px;line-height:20px}
+#sx .sx-mt{margin-top:12px;padding:14px 12px;border-radius:14px;background:var(--sx-surface-2);box-shadow:inset 0 0 0 1px var(--sx-sep)}
+#sx .sx-mt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#sx .sx-mt-row{border-radius:12px;background:var(--sx-surface);box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+#sx .sx-mt-row.is-on{box-shadow:inset 0 0 0 2px var(--sx-blue)}
+#sx .sx-mt-row.is-made{opacity:.6}
+#sx .sx-mt-pick{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:11px 12px;cursor:pointer;color:var(--sx-text);font-size:15px;line-height:20px}
+#sx .sx-mt-pick input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-width:22px;margin:0;padding:0;flex:none;border-radius:6px;border:2px solid var(--sx-radio-ring, var(--sx-sep-strong));background:var(--sx-surface);cursor:pointer}
+#sx .sx-mt-pick input[type=checkbox]:checked{border-color:var(--sx-blue);background-color:var(--sx-blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px 16px;background-position:center;background-repeat:no-repeat}
+#sx .sx-mt-pick input:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px}
+#sx .sx-mt-ttl{overflow-wrap:anywhere;min-width:0}
+#sx .sx-mt-made{display:inline-block;margin-left:4px;font-size:13px;color:var(--sx-muted, var(--sx-text))}
+#sx .sx-mt-dir{padding:0 12px 12px}
+#sx .sx-mt-dir .sx-lab{display:block;margin:0 0 6px}
+#sx .sx-mt-dir input[type=text]{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--sx-sep-strong);background:var(--sx-surface-2);color:var(--sx-text);font-size:16px;line-height:22px}
+#sx .sx-mt-who-h{margin:14px 0 6px}
+#sx .sx-mt-who{display:flex;gap:8px}
+#sx .sx-mt-who-opt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;background:var(--sx-surface);box-shadow:inset 0 0 0 1px var(--sx-sep-strong);cursor:pointer;font-size:15px;font-weight:600;color:var(--sx-text)}
+#sx .sx-mt-who-opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--sx-blue)}
+#sx .sx-mt-who-opt input{accent-color:var(--sx-blue);width:18px;height:18px;margin:0}
+#sx .sx-mt-acts{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
+#sx .sx-mt-acts .sx-btn{width:100%}
+#sx .sx-mt-acts .sx-btn[disabled]{opacity:.45}
+#sx .sx-mt-cancel{min-height:44px;padding:8px 16px}
+
+#sx .sx-mt-acts{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+#sx .sx-mt-dir input[type=text]{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+/* MCP connector addresses in results and notes (all users, Dec 14): code-style address with a small Copy button, not a tappable link. */
+#sx .sx-mcp{display:inline}
+#sx .sx-mcp-a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;padding:1px 5px;border-radius:6px;background:var(--sx-field);border:1px solid var(--sx-sep);color:var(--sx-text);overflow-wrap:anywhere;word-break:break-word;-webkit-user-select:all;user-select:all}
+#sx .sx-mcp-c{display:inline-block;margin:0 0 0 6px;padding:1px 10px;min-height:26px;border-radius:999px;border:1px solid var(--sx-sep);background:var(--sx-surface);color:var(--sx-blue);font:inherit;font-size:13px;font-weight:600;line-height:20px;vertical-align:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sx .sx-mcp-c.is-copied{color:var(--sx-text-2)}
+@media (prefers-color-scheme:dark){#sx .sx-mcp-c{color:#9CBCFF}}
+
+/* Phone and Home Screen app (all users, Dec 14): the page behind the scrolling list never scrolls. Any scrollIntoView or focus() inside #sx could move
+   the fixed body by itself (body scrollTop 110), which hid the header and left a black strip under the tab bar. overflow:clip forbids that. */
+@media screen and (max-width:1023px){
+  @supports (overflow:clip){html.o-simple.sx-ready:not(.sx-legacy),html.o-simple.sx-ready:not(.sx-legacy) body{overflow:clip!important}}
+}
+
+/* Dec 15: Make tasks sits right under Looks good, done; Schedule it and Change this follow it */
+#sx .sx-acts-okrow{margin-top:12px}
+#sx .sx-acts-okrow .sx-btn{flex:1;width:100%}
+#sx .sx-mt-open + .sx-acts-after-mt,#sx .sx-mt + .sx-acts-after-mt,#sx .sx-mt-ok + .sx-acts-after-mt{margin-top:8px}
+
+/* Dec 15: agent tasks can go in Today's three; Agents on it rows get Move to top 3 */
+#sx .sx-aon-i .sx-aon-t{flex:1;min-width:0}
+#sx .sx-aon-up{flex:0 0 auto;white-space:nowrap}
+
+/* Dec 16: a not started task set to Claude (or an agent with no wake link) says it starts when you open it, with one big button. */
+#sx .sx-cstart{margin-top:10px}
+#sx .sx-cstart-p{margin:0 0 8px;font-size:15px;line-height:20px}
+#sx .sx-btn.sx-cstart-go{width:100%;min-height:50px;margin:0}
+#sx .sx-cstart-after{margin:8px 0 0;font-size:14px;line-height:19px}
+#sx .sx-cstart-after[hidden]{display:none}
+#sx .sx-btn.sx-mw-copy{width:100%;min-height:50px;margin:8px 0 0;font-size:17px;line-height:22px;font-weight:700}
+#sx .sx-mw-url{flex-wrap:wrap}
+#sx .sx-mw-url .sx-gw-in{flex:1 1 100%}
+#sx .sx-cx-off-p{margin:6px 0}
+#sx .sx-btn.sx-cx-on{width:100%;margin:4px 0 8px}
+#sx .sx-gw-copied{margin:8px 0 0}
+#sx .sx-gw-hand{margin:12px 0 4px}
+#sx .sx-gw-hand summary{cursor:pointer;font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center}
+#sx .sx-btn.sx-gw-handcopy{margin-top:8px}
+#sx .sx-gw-urlcopied{margin:8px 0 0}
+#sx .sx-mw-copied{margin:8px 0 0}

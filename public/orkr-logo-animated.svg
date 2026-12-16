@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="ORKr">
+  <style>
+    /* Path starts at 3 o'clock and runs clockwise: the first half is the same
+       smile as orkr-logo.svg. Resting state uses dashoffset 0 (no negative
+       offsets — Chrome treated those as a quarter arc). Closed-O keyframes
+       use C+12 overlap so butt caps hide the seam. */
+    .orkr-mark-stroke {
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 81.92;
+      stroke-linecap: butt;
+      stroke-dasharray: 836.42 1672.84;
+      stroke-dashoffset: 0;
+      animation: orkr-o 1.2s cubic-bezier(.22, 1.18, .36, 1) both;
+    }
+    @keyframes orkr-o {
+      /* Close the ring into the O (ends overlap so there is no seam), hold, then open into the smile. */
+      0%   { stroke-dasharray: 1204.44 467.40; stroke-dashoffset: 0; }
+      32%  { stroke-dasharray: 1684.84 0;      stroke-dashoffset: 0; }
+      46%  { stroke-dasharray: 1684.84 0;      stroke-dashoffset: 0; }
+      82%  { stroke-dasharray: 744.41 1672.84; stroke-dashoffset: 0; }
+      100% { stroke-dasharray: 836.42 1672.84; stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orkr-mark-stroke { animation: none; }
+    }
+  </style>
+  <circle cx="512" cy="512" r="512" fill="#1A6BFF"/>
+  <path class="orkr-mark-stroke" d="M778.24,512.00 A266.24,266.24 0 0 1 245.76,512.00 A266.24,266.24 0 0 1 778.24,512.00"/>
+</svg>

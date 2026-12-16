@@ -1,0 +1,30 @@
+
+// Captures REAL app card states for the first-page demo (version B). LOCAL ONLY.
+import { launch, ctxFor, watch, connectAgent } from "./cards/brief-lib.mjs";
+const BASE = process.env.ORKR_BASE; if (!BASE || !BASE.startsWith("http://127.0.0.1:")) throw new Error("localhost only");
+const scheme = process.argv[2] || "light"; const OUT = "/workspace/orkr-review/next-push-1212-golf-icon/work/demo-cap/";
+import fs from "node:fs"; fs.mkdirSync(OUT, { recursive: true });
+const b = await launch("chromium"); const ctx = await ctxFor(b, "chromium", "phone", scheme, BASE);
+const p = await ctx.newPage(); const errs = watch(p);
+const back = async () => { await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await p.waitForTimeout(1800); };
+const TASK = "Find a twilight tee time for Saturday";
+const card = () => p.locator(".sx-task", { hasText: TASK }).first();
+const snap = async (n) => { const c = card(); await c.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await c.screenshot({ path: OUT + n + "-" + scheme + ".png" }); console.log(n, (await c.innerText()).replace(/\n+/g, " / ").slice(0, 200)); };
+await p.goto(BASE + "/?fp=base", { waitUntil: "load" }); await p.waitForTimeout(1200);
+await p.fill("#sx-goal-text", "Golf"); await p.locator("button", { hasText: /^Add Task or Goal$/ }).first().click(); await p.waitForTimeout(500);
+await p.fill("#sx-task-text", TASK); await p.locator("input[name=goal]").nth(1).check(); await p.locator("button", { hasText: /^Add task$/ }).first().click(); await p.waitForTimeout(700);
+await p.locator(".sx-pick-row", { hasText: /Grok bot/ }).first().click(); await p.waitForTimeout(600); await p.locator("button", { hasText: /^Copy and open Grok/ }).first().click(); await p.waitForTimeout(600);
+const ag = await connectAgent(ctx, BASE, "grok"); await back();
+const lg = await ag.mcp("list_goals"); const goal = lg.goals.find((g) => g.text === "Golf");
+const nx = await ag.mcp("get_next_task"); const tid = nx.task_id;
+await snap("1-set");
+await ag.mcp("report_status", { task_id: tid, goal_id: goal.id, status: "working", result: "Checking Saturday afternoon tee times at Lakeside Golf Club." }); await back();
+await snap("2-working");
+await ag.mcp("report_status", { task_id: tid, goal_id: goal.id, status: "check", result: "Found 2:40 PM at Lakeside Golf Club for 2 players, twilight rate. Booking link added." }); await back();
+await snap("3-review");
+await card().locator("[data-sx=ok]").first().click(); await p.waitForTimeout(1200);
+const done = p.locator(".sx-task", { hasText: TASK }).first();
+const dc = p.locator(".sx-card", { hasText: "Done today" }).last(); await dc.scrollIntoViewIfNeeded(); await p.waitForTimeout(400); await dc.screenshot({ path: OUT + "4-done-" + scheme + ".png" }); console.log("4-done", (await dc.innerText()).replace(/\n+/g," / "));
+await p.screenshot({ path: OUT + "4-page-" + scheme + ".png" });
+console.log("errs", errs.join(" | "));
+await b.close();

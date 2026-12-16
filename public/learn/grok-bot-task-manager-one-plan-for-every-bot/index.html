@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#EEF3FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF3FF">
+<meta name="application-name" content="ORKr">
+<meta name="apple-mobile-web-app-title" content="ORKr">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2" sizes="180x180">
+<link rel="manifest" href="../../site.webmanifest?v=2">
+<title>Grok Bot task manager: one plan for every job | ORKr</title>
+<meta name="description" content="A Grok Bot task manager keeps one plan for your bot: set it on each task, add a due date, and review what it reports in one place. Steps and prompts.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ORKr">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Grok Bot task manager: one plan for every job your bot runs | ORKr Learn">
+<meta property="og:description" content="A Grok Bot task manager keeps one plan for your bot: set it on each task, add a due date, and review what it reports in one place. Steps and prompts.">
+<meta property="og:url" content="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="og:image" content="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORKESTRATE: Grok Bot task manager: one plan for every job your bot runs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grok Bot task manager: one plan for every job your bot runs | ORKr Learn">
+<meta name="twitter:description" content="A Grok Bot task manager keeps one plan for your bot: set it on each task, add a due date, and review what it reports in one place. Steps and prompts.">
+<meta name="twitter:image" content="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/og.png">
+<meta name="twitter:image:alt" content="ORKESTRATE: Grok Bot task manager: one plan for every job your bot runs">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../learn/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Grok Bot task manager: one plan for every job your bot runs","description":"A Grok Bot task manager keeps one plan for your bot: set it on each task, add a due date, and review what it reports in one place. Steps and prompts.","datePublished":"2026-12-09","dateModified":"2026-12-11","author":{"@type":"Organization","name":"ORKr","url":"https://orkr.app"},"publisher":{"@type":"Organization","name":"ORKr","url":"https://orkr.app"},"mainEntityOfPage":"https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/","keywords":"Productivity, Getting started","image":"https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ORKr","item":"https://orkr.app/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://orkr.app/learn/"},{"@type":"ListItem","position":3,"name":"Grok Bot task manager: one plan for every job your bot runs","item":"https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I connect Grok Bot to ORKr?","acceptedAnswer":{"@type":"Answer","text":"Open Agents and tap Connect Grok, then copy the Server URL. In Grok, add it as a Custom Connector named ORKr, and approve when ORKr asks. You do this once."}},{"@type":"Question","name":"Why does Grok show as not connected?","acceptedAnswer":{"@type":"Answer","text":"Grok shows as not connected in ORKr until it makes its own call to ORKr. That is normal. Also check that its Can take tasks switch in My Agents is on. It is on for a new Grok connection."}},{"@type":"Question","name":"Can Grok Bot send messages or buy things through ORKr?","acceptedAnswer":{"@type":"Answer","text":"No. It uses five tools on your plan: list your goals, get its next task, report its status, add a note, and ask you a short question with answer buttons (ask_user). None of them send a message, buy, book, or post."}},{"@type":"Question","name":"What if results keep coming back weak?","acceptedAnswer":{"@type":"Answer","text":"The fix is usually a clearer task, not another bot. Write one clear line in the task: what to do and what done looks like."}}]}</script>
+<script defer data-domain="orkr.app" src="https://plausible.io/js/script.manual.js"></script>
+<script defer src="/plausible-orkr.js"></script>
+<script src="/theme.js"></script>
+</head>
+<body class="learn">
+<header class="top"><a class="brand" href="../../" aria-label="ORKr home"><img class="logo" src="../../orkr-logo.svg" width="22" height="22" alt="">ORKESTRATE</a><span class="lr-links"><a class="ghost small btnlink" href="../../learn/">Learn</a><a class="ghost small btnlink" href="/">Open ORKr</a></span></header>
+<main class="wrap article">
+  
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Learn</a> <span aria-hidden="true">/</span> <span>Productivity</span></nav>
+  <h1>Grok Bot task manager: one plan for every job your bot runs</h1>
+  <div class="l-answer" role="note" aria-label="Short answer"><p><strong>Short answer:</strong> A Grok Bot task manager is one list where you hand jobs to your bot and see what came back. Write the jobs down, give each one an owner and a due date, let Grok Bot work and report to one place, review every result before it counts, and keep the sending and paying with you.</p></div>
+  <p class="lead">A Grok Bot task manager is the list where you hand work to your bot and see what came back. Grok Bot can research, compare, draft, and run routines while you do something else. Once it has more than a couple of jobs, the hard part is no longer the work. It is the list: which job the bot has, when it is due, and what finished while you were away.</p>
+  <p class="lead">ORKr is the planner app that helps you manage your AI agents, so you get more done and save time. It is a planner, not an agent. You keep your goals and tasks in ORKr and set Grok Bot on the tasks it should do. Grok Bot connects through ORKr&#39;s MCP connector, picks up the task you set it, does the work in your own Grok account, and reports back. You review every result on its task in Today. ORKr does not do the work itself, and it does not send texts or emails.</p>
+  <p class="lead">The example below is made up. Priya runs a small bookkeeping business on her own. Her Grok Bot takes the research and the drafts, and Priya keeps the client calls, the sending, and the paying. The same steps work with one bot or several, and with Claude or another agent next to Grok Bot.</p>
+  <p class="lead">New to running more than one agent? Read <a href="https://orkr.app/learn/how-to-manage-multiple-ai-agents/">How to manage multiple AI agents</a>. Want a plan for the whole year before you hand out tasks? Try the free <a href="https://orkr.app/learn/build-your-2027-plan/">Build your 2027 plan</a> tool. It needs no sign-up, and nothing you type leaves the page.</p>
+  <p class="meta d">Last reviewed <time datetime="2026-12-11">December 11, 2026</time> · 7 steps · <span class="tag">Productivity</span> <span class="tag">Getting started</span></p>
+  <div class="l-share" role="group" aria-label="Share this story">
+    <a class="l-share-btn" href="https://x.com/intent/post?text=Grok%20Bot%20task%20manager%3A%20one%20plan%20for%20every%20job%20your%20bot%20runs&amp;url=https%3A%2F%2Forkr.app%2Flearn%2Fgrok-bot-task-manager-one-plan-for-every-bot%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X, opens in a new tab"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.4 1.6h2.1L9.7 7.1 16 14.4h-4.7L7.6 9.8 3.2 14.4H1l5.5-6.2L0 1.6h4.8l3.2 4.3 4.4-4.3zm-.7 11.5h1.2L4.4 2.8H3.1l8.6 10.3z"/></svg><span>Share on X</span></a>
+    <a class="l-share-btn" href="mailto:?subject=Grok%20Bot%20task%20manager%3A%20one%20plan%20for%20every%20job%20your%20bot%20runs&amp;body=I%20thought%20you%20might%20like%20this%20story%20from%20ORKr%20Learn.%0A%0Ahttps%3A%2F%2Forkr.app%2Flearn%2Fgrok-bot-task-manager-one-plan-for-every-bot%2F" aria-label="Email this story"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.3 4.1 L8 8.4 L13.7 4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email</span></a>
+    <button type="button" class="l-share-btn" data-share="copy" data-url="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/" aria-label="Copy link"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.2V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6A1.2 1.2 0 0 0 3.7 10.5H5.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Copy link</span></button>
+    <button type="button" class="l-share-btn" data-share="native" data-title="Grok Bot task manager: one plan for every job your bot runs" data-text="Grok Bot task manager: one plan for every job your bot runs" data-url="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/" hidden aria-label="Share"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.4v7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.1 5.1 L8 2.3 L10.9 5.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 8.2v3.6A1.6 1.6 0 0 0 4.8 13.4h6.4A1.6 1.6 0 0 0 12.8 11.8V8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Share</span></button>
+  </div>
+  <a class="primary big btnlink start-btn" href="../../">Start a plan in ORKr</a>
+  <ol class="l-steps">
+    
+    <li class="card l-step" id="step-1">
+      <span class="num" aria-hidden="true">1</span>
+      <div>
+        <h2>Write the jobs down before you give them to Grok Bot</h2>
+        <p>Time: about 10 minutes. Who: you.</p>
+  <p>Needs: a rough list of what is on your plate this week.</p>
+  <p>Start with the work, not the bot. Write each job in a few words, then sort it into two piles: jobs a bot can finish on its own, like research, comparisons, drafts, and summaries, and jobs only you can do, like sending, paying, signing, and calls.</p>
+  <p>Priya&#39;s bot pile: compare three receipt apps for a client, draft the January reminder email for her clients, and summarize the new mileage rate from the official page. Her own pile: call a new client and send the reminder email after she reads it.</p>
+  <p>In ORKr, open <a href="/?view=plan">Plan</a> and type a goal in the New goal box, then tap Add Task or Goal. Priya&#39;s goal is &quot;Get January client work done by Jan 31.&quot; Add each job with Add a task and pick that goal, so the jobs stay together.</p>
+  <p>Checkpoint: one goal with every job from both piles under it.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        <div class="l-prompt"><div class="row-between"><span class="label">Prompt</span><button type="button" class="copy" data-copy="p0">Copy</button></div><pre id="p0">Here is what is on my plate this week: (paste your list). Sort it into two lists: jobs an AI bot can finish on its own (research, comparisons, drafts, summaries) and jobs only I can do (sending, paying, signing, calls). For each bot job, write a one-line task and one line on what done looks like. Do not start any of the work.</pre></div>
+      </div>
+    </li>
+    <li class="card l-step" id="step-2">
+      <span class="num" aria-hidden="true">2</span>
+      <div>
+        <h2>Connect Grok Bot to your ORKr plan once</h2>
+        <p>Time: about 5 minutes, once. Who: you.</p>
+  <p>Needs: your own Grok account with Grok Bot.</p>
+  <p>Open <a href="/?view=agents">Agents</a> and tap Connect Grok. Tap Copy the Server URL. In Grok, tap Add Connectors, scroll to the bottom, and tap Custom Connector. Name it ORKr, paste the Server URL, and tap Add Connector. Approve when ORKr asks. You do this once.</p>
+  <p>Grok shows as not connected in ORKr until it makes its own call to ORKr. That is normal.</p>
+  <p>One switch to know: each connected agent has a Can take tasks switch in My Agents, and it is on for a new Grok or Claude connection. While it is off, the bot can read your plan but gets no tasks. Turn it off when you want Grok Bot to pause.</p>
+  <p>Checkpoint: Grok Bot is connected and its Can take tasks switch is On.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You set it up</span></div>
+        
+        
+      </div>
+    </li>
+    <li class="card l-step" id="step-3">
+      <span class="num" aria-hidden="true">3</span>
+      <div>
+        <h2>Set Grok Bot on the jobs it should do, with due dates</h2>
+        <p>Time: about 5 minutes. Who: you.</p>
+  <p>Needs: your goal and tasks from step 1.</p>
+  <p>On each bot job, tap the assignee chip, tap Set an agent, and pick Grok. The task now shows Waiting for that agent. On each job that is yours, pick Do it myself, so it is clear who owns it.</p>
+  <p>Give every task that has a deadline a due date, and write one clear line in the task: what to do and what done looks like. A short brief gets a better result than a long chat. Priya writes: &quot;Compare three receipt apps for a two-person firm. Price, phone app, export to a spreadsheet. Link every fact.&quot;</p>
+  <p>Depending on how your Grok Bot is set up, it starts right away or the next time it checks in.</p>
+  <p>Checkpoint: every task has one owner, and every bot task says Waiting for Grok.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        <div class="l-prompt"><div class="row-between"><span class="label">Prompt</span><button type="button" class="copy" data-copy="p2">Copy</button></div><pre id="p2">Research task: compare three receipt apps for a two-person bookkeeping firm. For each one, give the monthly price, whether it has a phone app, and whether it exports to a spreadsheet. Link the official page for every fact and mark anything you could not confirm. Do not sign up for anything. Reply with: Result, Needs my OK, Next step, in under 150 words.</pre></div>
+      </div>
+    </li>
+    <li class="card l-step" id="step-4">
+      <span class="num" aria-hidden="true">4</span>
+      <div>
+        <h2>How does Grok Bot get its tasks and report back?</h2>
+        <p>Time: none for you while it works. Who: Grok Bot.</p>
+  <p>Needs: Grok Bot connected, with Can take tasks On.</p>
+  <p>Grok Bot asks ORKr for its next task, marks it as working, does the job, and reports a short result. It uses five tools on your plan: list your goals, get its next task, report its status, add a note, and ask you a short question with answer buttons (ask_user). None of them send a message, buy, book, or post.</p>
+  <p>For jobs that can run while you sleep, like research and drafts, see <a href="https://orkr.app/learn/work-while-you-sleep-overnight-ai-agent-routines/">Plan overnight work and review what your agents finished</a>.</p>
+  <p>Checkpoint: the task says &quot;Grok finished. Your OK.&quot;, and the result is waiting on the task.</p>
+        <div class="tl-tags"><span class="tag agent-tag">Grok Bot does this</span></div>
+        
+        
+      </div>
+    </li>
+    <li class="card l-step" id="step-5">
+      <span class="num" aria-hidden="true">5</span>
+      <div>
+        <h2>Review every result on its task before it counts</h2>
+        <p>Time: about 5 minutes per result. Who: you.</p>
+  <p>Needs: a result from Grok Bot.</p>
+  <p>Open <a href="/?view=plan">Today</a>. Each finished task says who it is from, like &quot;Grok finished. Your OK.&quot;, and shows what came back. Read it against what you asked. Does it link where facts came from? Is there a line that needs your OK?</p>
+  <p>If it is right, tap Looks good, done. If it is close, tap Change this, type what to change, and send it back, and the task goes back to the agent with your note. If the result points to a new job, tap Change this, then Make a task from this instead.</p>
+  <p>Priya&#39;s receipt app comparison is missing one price. She replies &quot;Add the price for the second app from its own pricing page&quot; and sends it back. Prices change, so she checks the store&#39;s own page before she tells a client.</p>
+  <p>Checkpoint: every result is checked off, sent back, or turned into a new task.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You check it</span></div>
+        
+        
+      </div>
+    </li>
+    <li class="card l-step" id="step-6">
+      <span class="num" aria-hidden="true">6</span>
+      <div>
+        <h2>Which jobs should stay with you, not the bot?</h2>
+        <p>Time: ongoing. Who: you.</p>
+  <p>Needs: nothing.</p>
+  <p>A Grok Bot task manager works best when the bot drafts and you decide. Set every task that sends, books, buys, or signs to Do it myself. Priya&#39;s bot drafts the client reminder. Priya reads it, edits it, and sends it from her own email.</p>
+  <p>Keep passwords, card numbers, and one-time codes out of every task and every chat. If a job needs one, it is your job, not the bot&#39;s.</p>
+  <p>Checkpoint: no bot task sends, pays, or signs anything.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        
+      </div>
+    </li>
+    <li class="card l-step" id="step-7">
+      <span class="num" aria-hidden="true">7</span>
+      <div>
+        <h2>Review the week in 15 minutes and add the next jobs</h2>
+        <p>Time: about 15 minutes, once a week. Who: you, with Grok Bot&#39;s help.</p>
+  <p>Needs: your plan.</p>
+  <p>Once a week, look at the goal. What got done, what is overdue, and what is next? Ask Grok Bot for a short summary of the week from your plan, then add next week&#39;s jobs and set the owners.</p>
+  <p>If results keep coming back weak, the fix is usually a clearer task, not another bot. For more on briefs and checking work, read <a href="https://orkr.app/learn/how-to-set-up-an-ai-team-that-works/">How to set up an AI team that works</a>.</p>
+  <p>Checkpoint: next week&#39;s jobs are on the plan, each with one owner.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You and Grok Bot</span></div>
+        
+        <div class="l-prompt"><div class="row-between"><span class="label">Prompt</span><button type="button" class="copy" data-copy="p6">Copy</button></div><pre id="p6">Read my ORKr plan for the goal (goal name). Write a short weekly summary: what got done, what is overdue, and what is waiting for my review. Then suggest up to five jobs for next week, each with an owner (me or my bot) and a due date. Suggest only. Do not change my plan.</pre></div>
+      </div>
+    </li>
+  </ol>
+  <section class="card l-faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2><h3>How do I connect Grok Bot to ORKr?</h3><p>Open Agents and tap Connect Grok, then copy the Server URL. In Grok, add it as a Custom Connector named ORKr, and approve when ORKr asks. You do this once.</p><h3>Why does Grok show as not connected?</h3><p>Grok shows as not connected in ORKr until it makes its own call to ORKr. That is normal. Also check that its Can take tasks switch in My Agents is on. It is on for a new Grok connection.</p><h3>Can Grok Bot send messages or buy things through ORKr?</h3><p>No. It uses five tools on your plan: list your goals, get its next task, report its status, add a note, and ask you a short question with answer buttons (ask_user). None of them send a message, buy, book, or post.</p><h3>What if results keep coming back weak?</h3><p>The fix is usually a clearer task, not another bot. Write one clear line in the task: what to do and what done looks like.</p></section>
+  <section class="card l-outro" aria-labelledby="short-version"><h2 id="short-version">The short version</h2><p>A Grok Bot task manager comes down to a few habits. Write the jobs down. Give each one an owner and a due date. Let the bot work and report back to one place. Review before anything counts, and keep the sending and paying with you.</p>
+  <p>In ORKr you write the goals and tasks on Plan, connect Grok Bot and any other agents on Agents, and review what they report on each task in Today. ORKr never does the work itself, and it does not send texts or emails.</p>
+  <p>ORKr costs $9.99 a month or $99.99 a year. The monthly plan starts with a 7-day free trial. Prices can change, so check the app. <a href="https://orkr.app/">Open ORKr</a> to start a plan, or try the free <a href="https://orkr.app/learn/build-your-2027-plan/">Build your 2027 plan</a> tool to map out the year.</p><p class="d small">ORKr is independent and not affiliated with xAI, Anthropic, or any AI provider. ORKr is a planner, not an agent. Priya, her business, and her tasks are an example made up for this guide. Grok Bot features and plans belong to xAI and can change, so check Grok&#39;s own help pages. Agents draft and research; you decide, send, book, buy, and pay.</p>
+    <a class="primary big btnlink start-btn" href="../../">Start a plan in ORKr</a>
+    <div class="l-share" role="group" aria-label="Share this story">
+    <a class="l-share-btn" href="https://x.com/intent/post?text=Grok%20Bot%20task%20manager%3A%20one%20plan%20for%20every%20job%20your%20bot%20runs&amp;url=https%3A%2F%2Forkr.app%2Flearn%2Fgrok-bot-task-manager-one-plan-for-every-bot%2F" target="_blank" rel="noopener noreferrer" aria-label="Share on X, opens in a new tab"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.4 1.6h2.1L9.7 7.1 16 14.4h-4.7L7.6 9.8 3.2 14.4H1l5.5-6.2L0 1.6h4.8l3.2 4.3 4.4-4.3zm-.7 11.5h1.2L4.4 2.8H3.1l8.6 10.3z"/></svg><span>Share on X</span></a>
+    <a class="l-share-btn" href="mailto:?subject=Grok%20Bot%20task%20manager%3A%20one%20plan%20for%20every%20job%20your%20bot%20runs&amp;body=I%20thought%20you%20might%20like%20this%20story%20from%20ORKr%20Learn.%0A%0Ahttps%3A%2F%2Forkr.app%2Flearn%2Fgrok-bot-task-manager-one-plan-for-every-bot%2F" aria-label="Email this story"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.3 4.1 L8 8.4 L13.7 4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email</span></a>
+    <button type="button" class="l-share-btn" data-share="copy" data-url="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/" aria-label="Copy link"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.2V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6A1.2 1.2 0 0 0 3.7 10.5H5.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Copy link</span></button>
+    <button type="button" class="l-share-btn" data-share="native" data-title="Grok Bot task manager: one plan for every job your bot runs" data-text="Grok Bot task manager: one plan for every job your bot runs" data-url="https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/" hidden aria-label="Share"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.4v7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.1 5.1 L8 2.3 L10.9 5.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 8.2v3.6A1.6 1.6 0 0 0 4.8 13.4h6.4A1.6 1.6 0 0 0 12.8 11.8V8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Share</span></button>
+  </div>
+    <p class="d small">Agents draft. You approve, post, send, book, and pay. Keep passwords, card numbers, and codes out of every chat.</p></section>
+  <nav class="card l-related" aria-labelledby="related-h"><h2 id="related-h">Related guides</h2><ul data-related="how-to-manage-multiple-ai-agents,work-while-you-sleep-overnight-ai-agent-routines,you-are-the-bottleneck-one-list-for-your-agents"><li><a href="../how-to-manage-multiple-ai-agents/">How to manage multiple AI agents: one plan, due dates, a review</a></li><li><a href="../work-while-you-sleep-overnight-ai-agent-routines/">Plan overnight work and review what your agents finished</a></li><li><a href="../you-are-the-bottleneck-one-list-for-your-agents/">You are the bottleneck: one list of what your agents need from you</a></li><li><a href="/pricing/">ORKr pricing and features</a></li><li><a href="../orkr-vs-todoist-for-managing-ai-agents/">ORKr vs Todoist for managing AI agents</a></li></ul></nav>
+</main>
+<footer class="foot"><p class="wl-learn"><a href="/">Open the ORKr web app</a>. It works in any browser. <a href="/pricing/">Pricing</a>. <a href="/builders/">MCP Directory</a>. <a href="/waitlist">Get the iPhone app when it's out</a>.</p><p>ORKr is an independent tool, not made by or affiliated with xAI, Anthropic, Google, InstaClaw, or any AI provider. Tool notes are general descriptions, not endorsements. Features change fast, so check each tool's own site.</p></footer>
+<script src="../../learn/learn.js"></script>
+</body>
+</html>

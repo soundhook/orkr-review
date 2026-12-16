@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A share from ORKr</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The planner app that helps you manage your AI agents, so you get more done and save time.">
+<link rel="icon" href="/favicon.png">
+<style>
+:root{--blue:#1A6BFF;--bg:#F4F6F8;--card:#FFFFFF;--ink:#0A0B0D;--ink2:#545A66;--sep:rgba(10,11,13,.09);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--blue:#2E6BFF;--bg:#0A0B0D;--card:#15171B;--ink:#F3F5F8;--ink2:#B4BAC4;--sep:rgba(255,255,255,.09)}}
+html,body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 32px) 20px 40px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-bottom:24px}
+.card{background:var(--card);border-radius:20px;padding:28px 24px;box-shadow:0 0 0 1px var(--sep);text-align:center}
+.face{width:88px;height:88px;border-radius:50%;margin:0 auto 14px;display:block}
+.big{font-size:56px;font-weight:700;line-height:1.05;margin:6px 0 4px;overflow-wrap:anywhere}
+.unit{font-size:20px;font-weight:600;margin:0 0 8px}
+.line{font-size:17px;color:var(--ink2);margin:4px 0;overflow-wrap:anywhere}
+.say{font-size:15px;color:var(--ink2);margin:14px 0 0}
+.cta{display:block;margin:22px 0 0;padding:14px 18px;border-radius:14px;background:var(--blue);color:#fff;text-align:center;font-weight:600;font-size:17px;text-decoration:none}
+.note{font-size:14px;color:var(--ink2);text-align:center;margin:12px 0 0}
+</style>
+<script src="/theme.js"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/?utm_source=friend&amp;utm_medium=share&amp;utm_campaign=share-page"><img src="/orkr-logo.svg" width="26" height="26" alt="">ORKr</a>
+<section class="card" id="card" aria-live="polite">
+<img class="face" src="/orkr-logo.svg" alt="Donny, the ORKr smile">
+<p class="big" id="big">ORKr</p><p class="unit" id="unit"></p><p class="line" id="line">The planner app that helps you manage your AI agents, so you get more done and save time.</p><p class="line" id="sub"></p>
+<p class="say" id="say">A friend shared this with you. It is read only.</p>
+</section>
+<a class="cta" id="cta" href="/?utm_source=friend&amp;utm_medium=share&amp;utm_campaign=share-page">Make your own plan</a>
+<p class="note">The planner app that helps you manage your AI agents, so you get more done and save time.</p>
+</main>
+<script src="/gamify.js?v=game1213a"></script>
+<script>
+(function () {
+  var G = window.OrkrGame; if (!G) return;
+  var d = G.readLink(location.hash); if (!d) return;
+  var L = G.cardLines(d), set = function (id, t) { var el = document.getElementById(id); el.textContent = t || ""; el.hidden = !t; };
+  set("big", L.big); set("unit", L.unit); set("line", L.line); set("sub", L.sub || "");
+  set("say", "A friend shared this from ORKr. Donny says nice work. It is read only.");
+  document.title = (L.big + " " + (L.unit || "")).trim() + " · ORKr";
+  var c = document.getElementById("cta"); c.href = "/?utm_source=friend&utm_medium=share&utm_campaign=" + encodeURIComponent(d.k);
+})();
+</script>
+</body>
+</html>

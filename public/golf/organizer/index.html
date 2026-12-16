@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F4F7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0E0C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/golf/organizer/favicon.ico" sizes="any">
+<link rel="icon" href="/golf/organizer/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/golf/organizer/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/golf/organizer/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Golf Organizer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Golf Organizer: a hole by hole plan and round tracker for any course | ORKr</title>
+<meta name="description" content="Golf Organizer builds a plan for the course you are playing from live course data: search for the course, pick your tee, and get hole by hole notes, handicap strokes, wind at your tee time, and a one thumb round tracker that saves on your phone.">
+<link rel="canonical" href="https://orkr.app/golf/organizer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORKr">
+<meta property="og:title" content="Golf Organizer">
+<meta property="og:description" content="Search for your course, pick your tee, and get a hole by hole plan, wind at the tee time, and a one thumb round tracker.">
+<meta property="og:url" content="https://orkr.app/golf/organizer/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/golf/planner.css">
+<script defer data-domain="orkr.app" src="https://plausible.io/js/script.manual.js"></script>
+<script defer src="/plausible-orkr.js"></script>
+<script defer src="/golf/planner.js"></script>
+<script src="/theme.js"></script>
+</head>
+<body>
+<header class="g-top"><a class="g-brand" href="/" aria-label="ORKr home"><img src="/orkr-logo.svg" width="22" height="22" alt="">ORKESTRATE</a><a class="g-jump" href="#tracker">Round tracker</a></header>
+<main class="g-wrap">
+  <p class="g-kicker">Golf Organizer</p>
+  <h1>Golf Organizer</h1>
+  <p class="g-lead">Plan a round at any course. Search for your course, pick your tee, and get a hole by hole plan from live course data, with the wind at your tee time. Then keep score with one thumb. Your round saves on your phone, even with no signal.</p>
+
+  <section class="g-card" id="course-card" aria-labelledby="c-h">
+    <h2 id="c-h">Your course</h2>
+    <form id="q-form" class="g-find" role="search" autocomplete="off">
+      <label class="g-lab" for="q">Course name</label>
+      <div class="g-findrow"><input id="q" name="q" type="search" enterkeyhint="search" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Course name"><button type="submit" class="g-act primary" id="q-go">Find course</button></div>
+    </form>
+    <p class="g-msg" id="q-msg" role="status" aria-live="polite"></p>
+    <ul class="g-results" id="results" aria-label="Matching courses"></ul>
+    <p class="g-sel" id="course-sel"></p>
+  </section>
+
+  <section class="g-card" id="you-card" aria-labelledby="y-h">
+    <h2 id="y-h">You and your round</h2>
+    <div class="g-row"><span class="g-lab" id="tee-lab">Your tee</span><div id="tee-box" class="g-btns" role="group" aria-labelledby="tee-lab"><span class="g-muted g-small">Pick a course first.</span></div></div>
+    <div class="g-fields">
+      <div class="g-field"><label for="idx-in">Handicap index</label><input id="idx-in" type="number" inputmode="decimal" step="0.1" min="-10" max="54" placeholder="Optional"></div>
+      <div class="g-field"><label for="carry-in">Driver carry, yd</label><input id="carry-in" type="number" inputmode="numeric" min="100" max="400" step="1" placeholder="Optional"></div>
+      <div class="g-field g-wide"><label for="ball-in">Ball you are playing</label><input id="ball-in" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Optional. Type any ball"><div class="g-chips" id="ball-chips" role="group" aria-label="Common balls"></div></div>
+      <div class="g-field"><label for="day-in">Day</label><select id="day-in"><option value="0">Today</option><option value="1">Tomorrow</option><option value="2">In 2 days</option><option value="3">In 3 days</option></select></div>
+      <div class="g-field"><label for="hour-in">Tee time</label><select id="hour-in"></select></div>
+    </div>
+    <p class="g-small g-muted" id="carry-note">No number yet. Add your driver carry to see long iron holes.</p>
+    <div class="g-acts"><button type="button" class="g-act primary" id="go">Make my plan</button></div>
+    <p class="g-msg" id="plan-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <div id="plan" hidden>
+    <div class="g-card g-head" id="plan-head"></div>
+
+    <section class="g-card" id="inputs" aria-labelledby="in-h">
+      <h2 id="in-h">Course and player inputs</h2>
+      <div id="course-box" class="g-grid"></div>
+      <div class="g-player">
+        <h3>Player inputs <span class="g-tag">from the player, not GolfKit</span></h3>
+        <ul id="player-box" class="g-kv"></ul>
+      </div>
+    </section>
+
+    <section class="g-card" id="wind" aria-labelledby="wind-h">
+      <h2 id="wind-h">Wind at the tee time</h2>
+      <div id="wind-box"></div>
+    </section>
+
+    <section id="holes" aria-labelledby="holes-h">
+      <h2 id="holes-h" class="g-h2">Hole by hole plan</h2>
+      <div id="longiron-box"></div>
+      <div id="holes-box"></div>
+    </section>
+
+    <section class="g-card g-tracker" id="tracker" aria-labelledby="tr-h">
+      <h2 id="tr-h">Round tracker</h2>
+      <p class="g-muted g-small">Tap as you go. Saved on this phone after every tap.</p>
+      <div id="tracker-box"></div>
+    </section>
+  </div>
+
+  <section class="g-card" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How ORKr built this</h2>
+    <ol class="g-steps">
+      <li><b>Task.</b> In ORKr, the goal was a plan for a round at a course you may not know, with a due time before the tee time. The task went to an agent connected through ORKr's MCP connector.</li>
+      <li><b>Course search.</b> Your search runs <code>search_courses</code> on GolfKit. Picking a course reads <code>get_course</code> and <code>list_tees</code>.</li>
+      <li><b>Course facts.</b> Your plan reads <code>get_tee_rating</code> and <code>get_tee_scorecard</code> for your tee, then <code>list_holes</code>, <code>get_hole</code>, <code>get_tee_boxes</code> and <code>get_hazard_distances</code> for the holes. Yards to the green and your handicap strokes are worked out from those numbers.</li>
+      <li><b>Wind.</b> Hourly wind for the tee time comes from Open-Meteo. Each hole's direction from the mapped centerline sets into, down or cross.</li>
+      <li><b>Plan.</b> The page turns those numbers into a short note per hole: where the trouble is from your tee, how far is left, and which holes leave a long iron.</li>
+      <li><b>Tracker.</b> A round tracker for the course, saved on the phone. When you finish, send the round to your ORKr goal as a note.</li>
+    </ol>
+  </section>
+
+  <section class="g-card" id="about" aria-labelledby="ab-h">
+    <h2 id="ab-h">About these numbers</h2>
+    <p class="g-small">Yardages are straight line from the mapped tee box, with no elevation adjustment. Hazard reach is to the near edge and carry is to clear the far edge. Long iron here means 190 yards or more left after a drive of your own driver carry, a rule of thumb, not a club fitting. The ball you pick is only a note for your round and changes no yardage. Score to beat is par plus your course handicap. Course data is fetched live and kept for no more than 24 hours.</p>
+    <p id="fetched" class="g-small g-muted"></p>
+    <p class="g-attr" id="attr">Course data from <a href="https://golfkit.dev" rel="noopener">GolfKit</a>. Hole map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL). <a href="https://open-meteo.com" rel="noopener">Weather data by Open-Meteo.com</a>.</p>
+  </section>
+  <p class="g-foot"><a href="/">ORKr</a> is a planner for your goals and the agents you connect. It does not do the work itself.</p>
+</main>
+</body>
+</html>

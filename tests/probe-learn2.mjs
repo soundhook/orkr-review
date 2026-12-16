@@ -1,0 +1,13 @@
+import { launch, ctxFor, watch, connectAgent } from "./brief-lib.mjs";
+const BASE = "http://127.0.0.1:21914";
+const b = await launch("chromium"); const ctx = await ctxFor(b, "chromium", "phone", "light", BASE); const p = await ctx.newPage(); const errs = watch(p);
+const W = (ms) => p.waitForTimeout(ms); const body = () => p.evaluate(() => document.querySelector("#sx").innerText);
+await p.goto(`${BASE}/?template=learn-something`, { waitUntil: "load" }); await W(1200);
+await p.fill("#sx-lt-topic", process.argv[2] || "sketch people"); await W(300);
+await p.locator("[data-sx=learn-opt]", { hasText: "2 hours" }).click(); await p.locator("[data-sx=learn-opt]", { hasText: "Brand new" }).click(); await W(300);
+console.log("=== GOAL PREVIEW\n" + (await p.evaluate(() => document.querySelector("#sx [data-s=learn]").innerText)).split("Your goal")[1].slice(0, 300));
+await p.locator("[data-sx=learn-add]").click(); await W(1500);
+console.log("=== AFTER CREATE\n" + await body()); await p.screenshot({ path: "../screenshots/probe-2-created.png", fullPage: true });
+const st = await p.evaluate(() => JSON.parse(localStorage.getItem("orkr.ritual.v1")));
+const g = st.goals.find(x => x.learn); console.log("GOAL", JSON.stringify({ text: g.text, done_when: g.done_when, learn: g.learn, subs: g.subtasks.map(t => ({ id: t.id, text: t.text, who: t.who, ctx: t.context })) }, null, 1));
+await b.close(); console.log("ERRS", errs);

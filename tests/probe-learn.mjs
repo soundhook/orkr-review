@@ -1,0 +1,10 @@
+import { launch, ctxFor, watch } from "./brief-lib.mjs";
+const BASE = "http://127.0.0.1:21914";
+const b = await launch("chromium"); const ctx = await ctxFor(b, "chromium", "phone", "light", BASE); const p = await ctx.newPage(); const errs = watch(p);
+const txt = () => p.evaluate(() => (document.querySelector("#sx [data-s=learn]")||document.body).innerText);
+await p.goto(`${BASE}/?template=learn-something`, { waitUntil: "load" }); await p.waitForTimeout(1500);
+console.log("=== SCREEN 1\n" + await txt()); await p.screenshot({ path: "../screenshots/probe-learn-1.png", fullPage: true });
+const btns = await p.evaluate(() => [...document.querySelectorAll("#sx button, #sx input, #sx a")].filter(e=>e.offsetParent).map(e => (e.tagName+" "+(e.dataset.sx||"")+" "+(e.id||"")+" "+(e.innerText||e.placeholder||e.value||"")).trim().slice(0,90)));
+console.log(btns.join("\n"));
+console.log("ERRS", errs);
+await b.close();

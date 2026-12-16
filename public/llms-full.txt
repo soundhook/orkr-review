@@ -1,0 +1,91 @@
+# ORKr: full description for AI assistants
+
+> The planner app that helps you manage your AI agents, so you get more done and save time.
+
+Short version of this file: https://orkr.app/llms.txt
+
+## What ORKr is
+
+ORKr (written ORKESTRATE in the app header) is a planner for people who use AI agents. You add a goal, break it into tasks, and set one of your own agents on each task. ORKr keeps the plan, the prompt and the due date for every task. When an agent finishes, it reports back, its task in Today says so, like "Grok finished. Your OK.", and the result waits on the task for you to review.
+
+ORKr is not an agent. It does not run the work, call an AI model, or spend your AI credits. Your agents do the work on your own subscriptions. ORKr does not send texts or emails.
+
+The app has two tabs:
+
+- Plan: your goals, tasks, due dates and what is next. Results your agents report show on their tasks, where you tap Looks good, done or Change this.
+- Agents: the agents you connect, and which tasks each one can take.
+
+Typical use:
+
+1. Add a goal and some tasks in Plan.
+2. In Agents, connect an agent such as Grok Bot, InstaClaw or Claude.
+3. Set that agent on a task. Copy the prompt, or let the agent pick the task up through the MCP connection.
+4. The agent does the work in its own app and reports back to ORKr.
+5. You review the result on its task in Today: tap Looks good, done, or tap Change this to send it back.
+
+## Who it is for
+
+People who run more than one AI agent, or one agent they keep forgetting to use, and want one place for the plan, the due dates and the review. Guides: https://orkr.app/learn/
+
+## Connecting an agent (MCP)
+
+- Endpoint: https://orkr.app/mcp
+- Transport: Streamable HTTP. Send JSON-RPC with POST. GET answers 405.
+- Auth, option 1: OAuth 2.1 sign-in approval (authorization code with PKCE, dynamic client registration). Used by supported apps such as Grok and Claude. Metadata: https://orkr.app/.well-known/oauth-protected-resource/mcp and https://orkr.app/.well-known/oauth-authorization-server
+- Auth, option 2: a personal key made inside your own ORKr account (Agents, Set an agent, Another app, Make a key). Send it as `Authorization: Bearer <key>`. A key can be read only. You can disconnect it in ORKr at any time.
+- A connection opens only that person's plan. There is no shared public key and no anonymous access.
+- Limit: 30 tool calls per hour for each connection.
+
+Exactly five tools:
+
+1. `list_goals`: Lists the user's active goals and this week's Big 3. Read only.
+2. `get_next_task`: Returns the next task the user set to this connection, with the goal and context. It returns nothing unless the user turned on Can take tasks for that agent in ORKr. Optional inputs: `agent_id`, `role`, `task_id`, `goal_id`.
+3. `report_status`: Reports progress on a task set to this agent. `status` is one of working, check, redo or done. Add a short `result`. `check` shows the result on the task for the user to review. Optional `proof` with done.
+4. `add_note`: Adds a note on a goal, a task or the plan. Can offer a follow-up task or a short plan that the user accepts with one tap.
+5. `ask_user`: Asks the person one short question on a task the agent is working, with 2 to 4 answer buttons. ORKr shows the question on the task with a Your move badge. The agent waits, and the answer the person taps comes back to it on the next `get_next_task` for that task.
+
+None of the tools send a message, buy, book or post anything.
+
+## Pricing
+
+$9.99 a month or $99.99 a year. Monthly starts with a 7-day free trial. Cancel before the trial ends and you pay nothing. Details and how to cancel: https://orkr.app/support/
+
+Full pricing and features: https://orkr.app/pricing/
+Fair comparisons, with sources checked December 11, 2026: https://orkr.app/learn/orkr-vs-todoist-for-managing-ai-agents/, https://orkr.app/learn/orkr-vs-motion-ai-planner/, https://orkr.app/learn/orkr-vs-notion-for-managing-ai-agents/
+
+## Questions and answers
+
+Q: What is ORKr?
+A: A planner app that helps you manage your AI agents, so you get more done and save time. You keep the plan in ORKr and your own agents do the work.
+
+Q: Is ORKr an AI agent?
+A: No. It is a planner. It never does the work itself and never calls an AI model. Your connected agents do the work on your own subscriptions.
+
+Q: Which agents work with ORKr?
+A: Any agent that can use a remote MCP server. Grok Bot, InstaClaw and Claude can connect. You can also copy a task's prompt into any AI app by hand.
+
+Q: How does an agent connect?
+A: Through the MCP server (https://orkr.app/mcp). You approve the sign-in from your own ORKr account, or you make a personal key in ORKr. Each connection only sees its own tasks.
+
+Q: What can an agent do through ORKr?
+A: Read goals, get the next task set to it, report progress or a result, add notes or suggested tasks, and ask the person one short question with tap buttons. That is all five tools.
+
+Q: Does ORKr send texts or emails?
+A: No.
+
+Q: How do I review what my agents did?
+A: Open Plan, then Today. A task that says "Grok finished. Your OK." has its result right on the task. Tap Looks good, done to approve it, or tap Change this to send it back.
+
+Q: How much does ORKr cost?
+A: $9.99 a month or $99.99 a year, with a 7-day free trial on monthly.
+
+Q: Where can I learn how to manage multiple AI agents?
+A: https://orkr.app/learn/how-to-manage-multiple-ai-agents/
+
+## MCP Directory and founder offer
+
+https://orkr.app/builders/ lists apps that have an MCP server. A signed-in ORKr user lists an app with its name, a one-line description, a site URL, an MCP URL and a category. ORKr checks the MCP server by sending initialize and then tools/list (streamable HTTP, with an SSE fallback, 8 second limit). Working means at least one tool answered. Needs sign-in means a 401 with OAuth details. Anything else is not listed. Listings are rechecked about weekly and hidden after two failed checks in a row. Each listing page shows how to connect the app to Grok or Claude as a custom connector. The builder who lists an app that passes gets 50% off ORKr for 12 months, monthly or yearly, applied at checkout. Guide: https://orkr.app/learn/new-builders-list-your-mcp/
+
+## The MCP Directory story
+
+https://orkr.app/learn/mcp-directory-apps-your-ai-agents-can-use/ explains the MCP Directory (https://orkr.app/builders/). Apps listed by ORKr from their own public docs: ORKr, Stripe, Cloudflare, GitHub, Mobbin, TITLES, TubeLab, X, Google Calendar, Notion, Linear, Sentry, Atlassian, Asana, GolfKit, Golf Intelligence, DiscGolfAPI, Kenari, TubeTranscript, Picmim, Webskan, traction.day, ownmem, AppCompass, StoreAgent. Each listing shows Working or Needs sign-in, the Server URL and the steps to connect it to Grok or Claude. An app listed by ORKr gets the founder offer once its builder claims the listing.

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orkr.app/sitemap.xml
+Sitemap: https://orkr.app/builders/sitemap.xml
+Sitemap: https://orkr.app/video-sitemap.xml

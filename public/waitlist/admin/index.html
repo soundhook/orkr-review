@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="wl-page wl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F4F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="ORKr">
+<meta name="apple-mobile-web-app-title" content="ORKr">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<title>Waitlist | ORKr</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/waitlist.css?v=72fe2053446c">
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/inter-latin-wght-normal.woff2") format("woff2")}</style>
+<script src="/waitlist-admin.js?v=4ed140d78853" defer></script>
+<script src="/theme.js"></script>
+</head>
+<body class="wl-body">
+<header class="wl-top"><a class="wl-brand" href="/" aria-label="ORKr home"><img src="/orkr-logo.svg" width="28" height="28" alt="">ORKESTRATE</a></header>
+<main class="wl-main wl-admin">
+  <h1 class="wl-hero" style="font-size:28px">Waitlist</h1>
+  <p class="wl-lead" id="wa-status" role="status">Checking this browser.</p>
+  <form class="wl-card wl-form" id="wa-key" hidden novalidate>
+    <p class="wl-sub">This page is for the owner. Enter your ORKr key. It stays in this tab and is sent only to orkr.app.</p>
+    <label class="wl-label" for="wa-key-in">ORKr key</label>
+    <input class="wl-in" id="wa-key-in" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p class="wl-msg" id="wa-key-msg" role="alert"></p>
+    <button class="wl-btn" type="submit" style="margin-top:10px">Show the waitlist</button>
+  </form>
+  <section id="wa-data" hidden>
+    <div class="wl-stat"><div><b id="wa-count">0</b><span>on the list</span></div><div><b id="wa-24">0</b><span>last 24 hours</span></div><div><b id="wa-7">0</b><span>last 7 days</span></div><div><b id="wa-land">0</b><span>from the landing page</span></div></div>
+    <p><button type="button" class="wl-link" id="wa-csv">Download all as CSV</button></p>
+    <table><thead><tr><th scope="col">Email</th><th scope="col">Name</th><th scope="col">Joined</th></tr></thead><tbody id="wa-rows"></tbody></table>
+  </section>
+</main>
+</body>
+</html>

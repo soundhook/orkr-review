@@ -1,0 +1,14 @@
+import { launch, ctxFor } from "./brief-lib.mjs";
+import crypto from "node:crypto";
+const BASE = "http://127.0.0.1:8913";
+const b = await launch("chromium"); const ctx = await ctxFor(b, "chromium", "phone", "light", BASE); const p = await ctx.newPage();
+await p.goto(`${BASE}/?view=plan`, { waitUntil: "load" }); await p.waitForTimeout(1000);
+await p.fill("#sx-goal-text", "X goal"); await p.locator("button", { hasText: /^Add Task or Goal$/ }).first().click(); await p.waitForTimeout(800);
+console.log("cookies", (await ctx.cookies()).map(c => c.name + " secure=" + c.secure));
+const redirect = "https://grok.com/connectors/callback";
+const reg = await (await fetch(BASE + "/oauth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ client_name: "ORKr", redirect_uris: [redirect], token_endpoint_auth_method: "none" }) })).json();
+const v = crypto.randomBytes(32).toString("base64url"), ch = crypto.createHash("sha256").update(v).digest("base64url");
+const q = { response_type: "code", client_id: reg.client_id, redirect_uri: redirect, code_challenge: ch, code_challenge_method: "S256", state: "s", scope: "orkr.plan", resource: "https://orkr.app/mcp" };
+const ap = await ctx.newPage(); await ap.goto(BASE + "/oauth/authorize?" + new URLSearchParams(q), { waitUntil: "load" });
+console.log((await ap.evaluate(() => document.body.innerText)).slice(0, 800));
+await b.close();

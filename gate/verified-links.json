@@ -1,0 +1,78 @@
+{
+ "_about": "ORKr verified connect steps (Dec 16, 2026, the owner's rule: connect steps and outside links ship only once proven on a real account). gate/check-verified-links.mjs fails the deploy gate if a connect sheet shows an outside link or a connect step that is not listed here. Add an entry only with real proof (date, what was seen, file). Never add to make a check pass.",
+ "urls": [
+  {
+   "id": "claude-prefill",
+   "url_prefix": "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=",
+   "proof": "Claude's add-custom-connector link with name and Server URL filled in. the owner's video showed ORKr added and its 4 tools listed in Claude Connectors.",
+   "proof_date": "2026-12-04",
+   "proof_file": "",
+   "proof_ref": "the owner's Dec 4 2026 video in chat (file not kept on the box)"
+  },
+  {
+   "id": "claude-start",
+   "url_prefix": "https://claude.ai/new?q=",
+   "proof": "Open Claude to start: Claude opened on the owner's iPhone with the prompt filled in and ran ORKr Get next task.",
+   "proof_date": "2026-12-16 06:49 PT",
+   "proof_file": "/home/box/agent-data/agents/ca48b00a-9141-4c3a-8434-aa72963ef9e7/attachments/74e46e6ac8ebe0dda571484815ab173b2373647d1cbe51962fdac3d5acf004c2.mp4",
+   "proof_ref": "the owner's iPhone screen recording, Dec 16 2026"
+  }
+ ],
+ "steps": [
+  {
+   "id": "grok-bot-app-manual",
+   "proof": "Grok Bot app on the owner's iPhone: Add Connectors, scroll to the bottom, Custom Connector, name ORKr and Server URL https://orkr.app/mcp, Add Connector, Approve in ORKr. list_goals answered.",
+   "proof_date": "2026-12-04 16:08 PT",
+   "proof_file": "",
+   "proof_ref": "the owner's chat Dec 4 2026 and shared memory (learned 2026-12-05)",
+   "texts": [
+    "Tap Add Connectors, scroll to the bottom, then tap Custom Connector.",
+    "Type ORKr as the name, paste the Server URL, then tap Add Connector.",
+    "In the Grok Bot app, tap Add Connectors, scroll to the bottom, then tap Custom Connector.",
+    "Tap Add Connector.",
+    " Add Connectors, scroll to the bottom, then \" + vl + \" Custom Connector."
+   ]
+  },
+  {
+   "id": "gemini-desktop-buttons",
+   "proof": "Button locations only: the owner's Mac, Gemini web, Customize in the left menu, Connectors tab, + Custom next to Search. Full Gemini connect to ORKr is NOT proven yet, so ORKr shows no Gemini link, only these steps.",
+   "proof_date": "2026-12-15 18:43 PT",
+   "proof_file": "/workspace/owner-photos/gemini-connectors-real.jpg",
+   "proof_ref": "the owner's photo of his Mac screen",
+   "texts": [
+    "In Gemini on your computer, click Customize in the left menu, then Connectors.",
+    "Click + Custom, next to Search, then paste the link."
+   ]
+  }
+ ],
+ "not_connect": [
+  {
+   "url_prefix": "https://grok-bot.directory/",
+   "why": "Find a bot for this job directory link on Set an agent. Not a connect step."
+  },
+  {
+   "url_prefix": "https://plausible.io",
+   "why": "Analytics script on builders pages."
+  },
+  {
+   "url_prefix": "https://schema.org",
+   "why": "Structured data type, not shown."
+  },
+  {
+   "url_prefix": "http://www.sitemaps.org/",
+   "why": "Sitemap namespace, not shown."
+  },
+  {
+   "url_prefix": "https://store/",
+   "why": "Internal Durable Object address, not shown."
+  },
+  {
+   "url_prefix": "http://www.w3.org/",
+   "why": "SVG namespace, not shown."
+  },
+  {
+   "url_prefix": "https://${host}",
+   "why": "A builder's own site, for the listing claim file check (src/builders.js). Built at run time, never a connect step."
+  }
+ ]
+}

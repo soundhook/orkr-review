@@ -1,0 +1,177 @@
+/* Learn something template screen. Uses the simple shell tokens so light and dark stay readable. */
+#sx[data-view="learn"] .sx-screen[data-s="learn"]{display:block}
+#sx .sx-lt .sx-h1{margin-bottom:8px}
+#sx .sx-lt .sx-lead{margin:0 0 16px}
+#sx .sx-lt-input{
+  width:100%;min-height:44px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--sx-sep-strong);background:var(--sx-surface);color:var(--sx-text);
+  font-size:16px;line-height:22px;font-weight:600;margin:0 0 8px;
+}
+#sx .sx-lt-input[readonly]{color:var(--sx-text)}
+#sx .sx-lt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+#sx .sx-lt-chip{
+  display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--sx-sep-strong);background:var(--sx-surface);color:var(--sx-text);
+  font-size:13px;line-height:18px;font-weight:600;width:auto;
+}
+#sx .sx-lt-chip.is-on{background:var(--sx-field);color:var(--sx-agent);border-color:transparent}
+#sx .sx-lt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+#sx .sx-lt-step{display:inline-flex;align-items:center;gap:8px}
+#sx .sx-lt-step-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--sx-sep-strong);
+  background:var(--sx-surface-2);color:var(--sx-text);font-size:22px;line-height:1;font-weight:600;
+}
+#sx .sx-lt-step b{font-size:17px;min-width:1.2em;text-align:center;color:var(--sx-text)}
+#sx .sx-lt-check{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;font-size:15px;line-height:21px;color:var(--sx-text)}
+#sx .sx-lt-check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--sx-blue)}
+#sx .sx-lt-task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--sx-sep)}
+#sx .sx-lt-task:first-of-type{border-top:0;padding-top:4px}
+#sx .sx-lt-ring{
+  flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  margin-top:1px;box-sizing:border-box;border:2px solid var(--sx-radio-ring);background:transparent;
+}
+#sx .sx-lt-ring.is-agent{
+  border-color:var(--sx-agent);color:var(--sx-agent);font-size:12px;font-weight:800;
+}
+#sx .sx-lt-task-b{min-width:0;flex:1}
+#sx .sx-lt-task h3{margin:0;font-size:16px;line-height:22px;font-weight:700;letter-spacing:-.01em;color:var(--sx-text)}
+#sx .sx-lt-meta{margin:3px 0 0;font-size:13px;line-height:18px;color:var(--sx-text-2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#sx .sx-lt-due{
+  display:inline-flex;align-items:center;min-height:22px;padding:0 8px;border-radius:999px;
+  background:var(--sx-wait-tint);color:var(--sx-wait);font-size:12px;font-weight:700;
+}
+#sx .sx-lt-skip{margin-left:auto;flex:none;align-self:center}
+#sx .sx-lt-err{color:var(--sx-bad, #9B1C1C);font-size:14px;line-height:20px;margin:8px 0}
+#sx .sx-lt-foot{margin-top:10px}
+#sx .sx-lt-skipped{margin-top:8px}
+
+/* Quiet notes on the template screen use the stronger secondary text so light mode clears 4.5:1. */
+#sx .sx-lt .sx-note{color:var(--sx-text-2)}
+
+/* Spoon-fed plan summary and the two reveal choices. */
+#sx .sx-lt-sum{padding:0 0 12px;border-bottom:1px solid var(--sx-sep);margin:0 0 12px}
+#sx .sx-lt-goal{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.01em;color:var(--sx-text);margin:2px 0 4px}
+#sx .sx-lt-count{font-size:15px;line-height:21px;color:var(--sx-text-2);margin:0}
+#sx .sx-lt-agent-off{margin-top:2px;font-size:14px}
+#sx .sx-lt-listlab{margin:0 0 4px}
+#sx .sx-lt-left{margin:12px 0 0}
+#sx .sx-lt-more{display:flex;gap:8px;margin-top:10px}
+#sx .sx-lt-more .sx-lt-more-btn{width:auto;flex:1;min-width:0;gap:6px;flex-wrap:wrap;padding:10px 12px}
+#sx .sx-lt-go-sub{display:block;flex-basis:100%;font-size:12.5px;line-height:16px;font-weight:500;color:var(--sx-text-2)}
+#sx .sx-lt-chev{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+#sx .sx-lt-chev.is-up{transform:translateY(2px) rotate(-135deg)}
+@media (max-width:420px){#sx .sx-lt-more{flex-direction:row}#sx .sx-lt-more .sx-lt-more-btn{font-size:14px;padding:8px 8px}}
+#sx .sx-lt-skip{font-size:14px;white-space:nowrap}
+#sx .sx-lt-open{min-height:44px;margin:-13px 0;font-size:14px;text-decoration:underline}
+#sx .sx-ts-course{margin:2px 0 6px}
+#sx .sx-ts-course .sx-link{min-height:44px}
+
+/* Fix: the date input and every field stay inside their card (iOS gives a date input its own width). */
+#sx .sx-lt-input{box-sizing:border-box;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+#sx .sx-lt-input[type="date"]{display:block;width:100%;text-align:left}
+#sx .sx-lt-input[type="date"]::-webkit-date-and-time-value{text-align:left}
+#sx .sx-lt .sx-card{min-width:0;overflow-wrap:anywhere}
+
+/* Two-way choice at the top of the Learn something screen. */
+#sx .sx-lt-mode{display:flex;gap:4px;padding:4px;margin:0 0 14px;border-radius:14px;background:var(--sx-field)}
+#sx .sx-lt-mode-b{flex:1;min-width:0;min-height:44px;padding:8px 6px;border:0;border-radius:11px;background:transparent;color:var(--sx-text-2);font-size:14px;line-height:18px;font-weight:600}
+#sx .sx-lt-mode-b.is-on{background:var(--sx-surface);color:var(--sx-text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#sx .sx-lt-optlab{margin:14px 0 4px}
+#sx .sx-lt-optlab .sx-opt{font-weight:400;color:var(--sx-text-2);margin-left:4px}
+#sx .sx-lt-goal-empty{margin:2px 0 0;font-size:15px;line-height:21px;color:var(--sx-text-2)}
+#sx .sx-lt-prev .sx-lt-task{border-top:0;padding-top:0}
+#sx .sx-lt-own{display:block;margin:10px auto 14px;min-height:44px}
+#sx .sx-lt-next h2{font-size:17px;line-height:22px;margin:0 0 8px}
+#sx .sx-lt-steps{margin:0;padding-left:20px;font-size:15px;line-height:21px;color:var(--sx-text)}
+#sx .sx-lt-steps li{margin:0 0 6px}
+#sx .sx-lt-new .sx-btn.sx-primary{margin-top:4px}
+
+/* Plan, Goals: where a Learn something new goal is, and the steps its agent suggested. */
+#sx .sx-lg{margin:12px 0;padding:12px;border-radius:14px;background:var(--sx-field)}
+#sx .sx-lg-h{font-size:17px;line-height:22px;font-weight:700;margin:10px 0 4px;color:var(--sx-text)}
+#sx .sx-lg .sx-sub{color:var(--sx-text-2)}
+#sx .sx-lg-strip{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+#sx .sx-lg-strip li{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:12px;line-height:16px;color:var(--sx-text-2)}
+#sx .sx-lg-strip li.is-now{color:var(--sx-text);font-weight:700}
+#sx .sx-lg-dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid var(--sx-radio-ring);box-sizing:border-box}
+#sx .sx-lg-strip li.is-now .sx-lg-dot{border-color:var(--sx-agent);color:var(--sx-agent)}
+#sx .sx-lg-strip li.is-done .sx-lg-dot{border-color:var(--sx-agent);background:var(--sx-agent);color:var(--sx-surface)}
+#sx .sx-lg-says{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--sx-text);font-style:italic}
+#sx .sx-ls-list{list-style:none;margin:10px 0 0;padding:0}
+#sx .sx-ls-step{padding:12px;margin:0 0 8px;border-radius:12px;background:var(--sx-surface);border:1px solid var(--sx-sep)}
+#sx .sx-ls-step.is-first{border-color:var(--sx-agent)}
+#sx .sx-ls-n{display:flex;gap:8px;align-items:center;margin:0 0 4px;font-size:12.5px;line-height:18px;font-weight:700;color:var(--sx-text-2)}
+#sx .sx-ls-step h4{margin:0;font-size:16px;line-height:22px;font-weight:700;color:var(--sx-text)}
+#sx .sx-ls-d{margin:4px 0 8px;font-size:14px;line-height:20px;color:var(--sx-text-2);overflow-wrap:anywhere}
+#sx .sx-ls-d a{text-decoration:underline;min-height:0}
+#sx .sx-ls-skip{margin-left:auto;min-height:44px}
+#sx .sx-lg-left{margin:4px 0 0}
+#sx .sx-lg-self{display:block;min-height:44px;margin-top:6px}
+#sx .sx-lg-nx{margin:2px 0 0;font-size:16px;line-height:22px;font-weight:700;color:var(--sx-text)}
+#sx .sx-lg .sx-acts-row{flex-wrap:wrap}
+#sx .sx-lt [data-sx=learn-add]{margin-bottom:12px}
+
+/* Learn goal task list: the assignee chip sits in the row, before the Today/Week pill. */
+
+#sx .sx-lg-label{display:flex;flex-direction:column;min-width:0;flex:1}
+
+/* Toasts (all users): on a phone the toast sits just under the top bar, not over the task list, tiles or the bottom dock. */
+@media (max-width:899px){
+  #toast.toast{top:calc(64px + env(safe-area-inset-top,0px));bottom:auto!important;transform:translateX(-50%) translateY(-10px);max-width:calc(100vw - 32px);z-index:60}
+  #toast.toast.show{transform:translateX(-50%) translateY(0)}
+}
+
+#sx .sx-lg-label{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;flex:1}
+#sx .sx-lg-who{font-size:12.5px;line-height:17px;font-weight:600;color:var(--sx-text-2)}
+#sx .sx-lg-who.is-agent{color:var(--sx-agent)}
+/* While a toast shows on a phone, the screen content starts below it, so the toast never covers a task, an Undo bar or a tile. */
+@media (max-width:899px){
+  body:has(#toast.show) #sx .sx-screen{padding-top:calc(var(--sx-toast-h, 44px) + 10px)}
+}
+#sx .sx-screen{scroll-padding-top:calc(var(--sx-toast-h, 44px) + 80px)}
+#sx .sx-goalcard,#sx .sx-lg{scroll-margin-top:calc(var(--sx-toast-h, 44px) + 80px)}
+
+/* Step numbers in the Learn preview (all users): before adding, nothing can be checked, so each step shows its number in one left column. */
+#sx .sx-lt-task.is-sub{padding-left:0}
+#sx .sx-lt-num{
+  flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  margin-top:1px;box-sizing:border-box;border:2px solid var(--sx-radio-ring);background:transparent;
+  font-size:13px;line-height:1;font-weight:800;color:var(--sx-text);font-variant-numeric:tabular-nums;
+}
+#sx .sx-lt-title{
+  display:block;width:100%;min-height:0;margin:0;padding:0;border:0;background:none;position:relative;
+  font:inherit;font-size:16px;line-height:22px;font-weight:700;letter-spacing:-.01em;color:var(--sx-text);
+  text-align:left;cursor:pointer;overflow-wrap:anywhere;
+}
+/* 44px tap area without adding height: the extra reach stays inside the row padding. */
+#sx .sx-lt-title::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}
+#sx .sx-lt-title:focus-visible{outline:2px solid var(--sx-blue);outline-offset:2px;border-radius:6px}
+@media (hover:hover){#sx .sx-lt-title:hover{text-decoration:underline;text-underline-offset:3px}}
+#sx .sx-lt-info-title{margin:4px 0 0;font-size:19px;line-height:25px;font-weight:800;letter-spacing:-.01em;color:var(--sx-text)}
+#sx .sx-lt-info .sx-sub{margin:2px 0 0}
+
+/* Phones 359px and narrower: tighten the Learn preview so Schedule my lessons sits above the bottom dock on the first view. */
+@media (max-width:359px){
+  #sx[data-view="learn"] .sx-main{padding-top:8px}
+  #sx .sx-lt .sx-subhead{min-height:36px}
+  #sx .sx-lt .sx-subhead .sx-back{min-height:36px}
+  #sx .sx-lt .sx-h1{margin-top:0;margin-bottom:6px}
+  #sx .sx-lt-mode{margin-bottom:10px}
+  #sx .sx-lt-plan{padding-top:12px;padding-bottom:12px}
+  #sx .sx-lt-sum{padding-bottom:8px;margin-bottom:8px}
+  #sx .sx-lt-task{padding-top:8px;padding-bottom:8px}
+  #sx .sx-lt-left{margin-top:8px}
+  #sx .sx-lt-more{margin-top:6px}
+}
+
+/* "Get seen" starter plan: group headings inside the step list (Days 1 to 7, Fridays). */
+#sx .sx-lt-grp{margin:16px 0 2px;font-size:13px;line-height:18px;font-weight:700;color:var(--sx-text-2)}
+#sx .sx-lt-grp:first-child{margin-top:0}
+#sx .sx-lt-exnote{margin:6px 0 0}
+#sx .sx-lt-step0{margin:0 0 8px;font-size:17px;line-height:24px;font-weight:700}
+#sx .sx-lt-eyebrow{margin:0 0 2px}
+#sx .sx-lt-setup{margin:12px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;color:var(--sx-text-2)}
+#sx .sx-lt-setup li{margin:4px 0}
+#sx .sx-lt-sk{font-weight:700;color:var(--sx-text)}
+/* Dec 9 draft: the toast now sits in its own row above the app (simple.css), so the old phone gap under it is not needed. */
+@media (max-width:899px){body:has(#toast.show) #sx .sx-screen{padding-top:0}}

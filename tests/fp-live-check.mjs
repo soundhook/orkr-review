@@ -1,0 +1,13 @@
+import { createRequire } from "node:module";
+const pw = createRequire("/node_modules/")("/node_modules/playwright-core");
+const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
+const b = await pw.chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, userAgent: UA, isMobile: true, hasTouch: true, colorScheme: "light" });
+const p = await ctx.newPage(); const errs = []; p.on("pageerror", e => errs.push(e.message));
+await p.goto("https://orkr.app/", { waitUntil: "load" }); await p.locator(".sx-fp-h").waitFor({ timeout: 15000 }); await p.waitForTimeout(1200);
+console.log("default", await p.evaluate(() => document.documentElement.getAttribute("data-fp")), "|", (await p.locator(".sx-fp-h").innerText()).replace(/\s+/g, " "), "|", await p.locator(".sx-fp-sub").innerText(), "|", await p.locator(".sx-fp-go").innerText());
+await p.screenshot({ path: "/workspace/orkr-review/next-push-1212-golf-icon/shots-first-page/live/live-default-chromium-phone-light.png" });
+await p.goto("https://orkr.app/?fp=pick", { waitUntil: "load" }); await p.locator(".sx-fp-h").waitFor({ timeout: 15000 }); await p.waitForTimeout(1000);
+console.log("pick", await p.evaluate(() => document.documentElement.getAttribute("data-fp")), "|", await p.locator(".sx-fp-sub").innerText(), "|", await p.locator(".sx-fp-go").innerText());
+console.log("errors", errs.length);
+await b.close();

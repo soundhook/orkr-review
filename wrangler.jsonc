@@ -1,0 +1,29 @@
+// ORKr production worker config (worker name: orkr, served at https://orkr.app).
+// This file describes the live setup. It holds NO secret values.
+// Secrets live only in Cloudflare (Workers > orkr > Settings > Variables and Secrets):
+//   MCP_TOKEN, APP_KEY, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, ORKR_ACCESS_CODE, GOLFKIT_API_KEY
+// The send_email binding WAITLIST_MAIL is also kept on the worker.
+// Deploys keep existing secrets and the email binding (keep_bindings: secret_text, send_email).
+{
+  "name": "orkr",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "STORE", "class_name": "OrkrStore" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["OrkrStore"] }
+  ],
+  "vars": {
+    "MCP_STORE": "durable-object"
+  }
+}

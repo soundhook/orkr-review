@@ -1,0 +1,50 @@
+/* ORKr game pieces (all users): Donny the smile, streak card, check-off pop, all-done moment, week card, share sheet. Same colors and fonts as simple.css. */
+#sx .sx-dn-face{flex:none;display:inline-block;width:36px;height:36px;border-radius:50%;background-color:var(--sx-done);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cpath d='M778.24 512A266.24 266.24 0 0 1 245.76 512' fill='none' stroke='%23fff' stroke-width='81.92'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+#sx .sx-donny{padding:14px 16px;margin:0 0 12px}
+#sx .sx-dn-row{display:flex;align-items:center;gap:12px}
+#sx .sx-dn-txt{flex:1;min-width:0}
+#sx .sx-dn-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:17px;color:var(--sx-text)}
+#sx .sx-dn-off{font-size:13px;color:var(--sx-text-3);font-weight:500}
+#sx .sx-dn-say{margin:2px 0 0;font-size:14px;color:var(--sx-text-2)}
+#sx .sx-dn-share{flex:none;align-self:flex-start;font-size:15px;font-weight:600;padding:4px 0 4px 8px;min-height:32px}
+#sx .sx-dn-loop{margin:10px 0 0;font-size:13px;color:var(--sx-text-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sx .sx-dn-dots{display:inline-flex;gap:4px}
+#sx .sx-dn-dots i{width:10px;height:10px;border-radius:50%;background:var(--sx-fill);box-shadow:inset 0 0 0 1px var(--sx-sep-strong)}
+#sx .sx-dn-dots i.on{background:var(--sx-done);box-shadow:none}
+#sx .sx-dn-one{margin:8px 0 0;font-size:14px;color:var(--sx-text-2)}
+#sx .sx-dn-lab{font-weight:600;color:var(--sx-text)}
+#sx .sx-dn-onebtn{text-align:left;font-size:14px;padding:0;min-height:0}
+#sx .sx-dn-min{color:var(--sx-text-3);font-size:13px}
+#sx .sx-pause .sx-acts{margin-top:10px}
+#sx .sx-empty-dn{display:flex;align-items:center;gap:10px}
+#sx .sx-empty-dn .sx-dn-face{width:28px;height:28px}
+#sx .sx-dt-share{margin-left:12px;font-size:14px}
+#sx .sx-gm-goal{font-size:14px;margin-left:auto}
+#sx .sx-dn-pop{position:fixed;left:50%;bottom:calc(var(--sx-dock,64px) + env(safe-area-inset-bottom,0px) + 16px);z-index:60;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--sx-surface);box-shadow:0 6px 24px rgba(10,11,13,.16),0 0 0 1px var(--sx-sep);color:var(--sx-text);font-size:14px;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .18s ease,transform .18s ease}
+#sx .sx-dn-pop.is-on{opacity:1;transform:translate(-50%,0)}
+#sx .sx-dn-pop .sx-dn-face{width:30px;height:30px}
+#sx .sx-dn-pop.is-on .sx-dn-face{animation:sx-dn-smile .5s cubic-bezier(.2,1.4,.3,1)}
+#sx .sx-dn-pop-t{font-weight:700}
+#sx .sx-dn-pop-n{color:var(--sx-text-2)}
+@keyframes sx-dn-smile{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.18) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+#sx .sx-celebrate{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,11,13,.38);animation:sx-dn-fade .2s ease}
+#sx .sx-cel-card{width:100%;max-width:360px;background:var(--sx-surface);border-radius:20px;padding:26px 22px 20px;text-align:center;box-shadow:0 12px 40px rgba(10,11,13,.25)}
+#sx .sx-cel-card .sx-acts{justify-content:center;margin-top:16px;gap:10px}
+#sx .sx-dn-big{width:96px;height:96px;margin:0 auto 12px;display:block;animation:sx-dn-big .7s cubic-bezier(.2,1.4,.3,1)}
+#sx .sx-cel-n{font-size:16px;color:var(--sx-text);margin:6px 0 4px}
+@keyframes sx-dn-big{0%{transform:scale(.3)}55%{transform:scale(1.15)}75%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes sx-dn-fade{from{opacity:0}to{opacity:1}}
+#sx .sx-gm-canvas{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:12px;box-shadow:0 0 0 1px var(--sx-sep);margin:4px 0 12px}
+#sx .sx-gm-post{margin:2px 0 6px;padding:10px 12px;border-radius:10px;background:var(--sx-surface-2);font-size:14px;color:var(--sx-text);overflow-wrap:anywhere}
+#sx .sx-gm-acts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+#sx .sx-gm-acts .sx-btn{text-decoration:none}
+@media (prefers-reduced-motion:reduce){#sx .sx-dn-pop,#sx .sx-dn-pop.is-on .sx-dn-face,#sx .sx-dn-big,#sx .sx-celebrate{animation:none;transition:none}}
+#sx .sx-celebrate a.sx-btn,#sx .sx-gm-share a.sx-btn{text-decoration:none}
+@media (min-width:900px){#sx .sx-dn-pop{bottom:32px}}
+#sx .sx-cel{text-align:center;padding:20px 16px}
+#sx .sx-cel .sx-dn-big{width:72px;height:72px;margin:0 auto 8px;animation:none}
+#sx .sx-cel-new .sx-dn-big{animation:sx-dn-big .7s cubic-bezier(.2,1.4,.3,1)}
+#sx .sx-cel-h{margin:2px 0}
+#sx .sx-cel-acts{justify-content:center;align-items:center;gap:14px;margin-top:10px}
+#sx .sx-cel a.sx-btn{text-decoration:none}
+@media (prefers-reduced-motion:reduce){#sx .sx-cel-new .sx-dn-big{animation:none}}

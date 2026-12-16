@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+
+# secrets and keys: never commit
+.app-key
+.mcp-token
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.secrets/
+secrets.*
+*storage-state*.json
+*storageState*.json
+
+# deploy and rollback scripts (they can carry secrets)
+deploy.js
+deploy-*.js
+rollback*.js
+rollback*.js.hashes.json
+deploy-work/
+deploy-pass/
+
+# test output, screenshots, videos, logs
+shots-*/
+**/shots/
+**/screenshots/
+work/
+tests/fp-logs/**
+!tests/fp-logs/gate-suite.txt
+tests/cards/logs/
+tests/cards/out/
+*.log
+*.pid
+*.png
+!public/**/*.png
+*.mp4
+!public/**/*.mp4
+*.mov
+*.webm
+
+# backups and scratch
+*.bak
+*.bak-*
+__pycache__/
+.wrangler/
+.DS_Store

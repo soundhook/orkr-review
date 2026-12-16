@@ -1,0 +1,54 @@
+/* Build your 2027 plan (free tool). Uses the Learn page look (styles.css + learn.css) and adds the form and plan parts. */
+body.p27{--p27-in:#fff;--p27-line:#cfd9e4;--p27-ink:#1d2530;--p27-soft:#5b6470;--p27-acc:#0a74c9;--p27-acc-ink:#fff;--p27-tint:#eef5fd;--p27-err:#a1261b}
+@media (prefers-color-scheme:dark){body.p27{--p27-in:#15181d;--p27-line:#2d343d;--p27-ink:#eef1f5;--p27-soft:#a9b2bd;--p27-acc:#4aa8f0;--p27-acc-ink:#06121f;--p27-tint:#132233;--p27-err:#ff8a7a}}
+body.p27 .p27-card{padding:18px;margin:16px 0;border-radius:18px}
+body.p27 .p27-lab{display:block;margin:14px 0 6px;font-weight:650;font-size:15px;color:var(--p27-ink)}
+body.p27 .p27-form .p27-lab:first-child{margin-top:0}
+body.p27 .p27-opt{font-weight:500;font-size:13px;color:var(--p27-soft);margin-left:4px}
+body.p27 .p27-in{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid var(--p27-line);border-radius:12px;background:var(--p27-in);color:var(--p27-ink);font:inherit;font-size:16px}
+body.p27 .p27-in:focus{outline:2px solid var(--p27-acc);outline-offset:1px;border-color:var(--p27-acc)}
+body.p27 select.p27-in{appearance:auto}
+body.p27 .p27-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+body.p27 .p27-chips .chip{min-height:36px;cursor:pointer}
+body.p27 .p27-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){body.p27 .p27-row{grid-template-columns:1fr}}
+body.p27 .p27-agents{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+body.p27 .p27-agents legend{padding:0;width:100%}
+body.p27 .p27-radio{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--p27-line);border-radius:999px;background:var(--p27-in);color:var(--p27-ink);cursor:pointer;font-size:15px}
+body.p27 .p27-radio:has(input:checked){border-color:var(--p27-acc);background:var(--p27-tint)}
+body.p27 .p27-radio input{accent-color:var(--p27-acc);margin:0}
+body.p27 .p27-btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--p27-line);background:var(--p27-in);color:var(--p27-ink);font:inherit;font-weight:650;font-size:15px;cursor:pointer}
+body.p27 .p27-btn.done{border-color:var(--p27-acc);color:var(--p27-acc)}
+body.p27 .p27-primary{background:var(--p27-acc);border-color:var(--p27-acc);color:var(--p27-acc-ink)}
+body.p27 .p27-primary.done{color:var(--p27-acc-ink)}
+body.p27 .p27-go{width:100%;margin-top:18px;min-height:50px;font-size:17px}
+body.p27 .p27-err{margin:14px 0 0;color:var(--p27-err);font-weight:600}
+body.p27 .p27-privacy{margin:10px 0 0;text-align:center}
+body.p27 .p27-eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--p27-acc)}
+body.p27 .p27-card h2{margin:4px 0 8px;font-size:24px;line-height:1.25;color:var(--p27-ink);overflow-wrap:anywhere}
+body.p27 .p27-card h2:focus{outline:none}
+body.p27 .p27-h2{font-size:20px!important}
+body.p27 .p27-sum,body.p27 .p27-done{margin:0 0 6px;color:var(--p27-soft)}
+body.p27 .p27-sub{margin:20px 0 8px;font-size:17px;color:var(--p27-ink)}
+body.p27 .p27-phases{margin:0;padding-left:22px}
+body.p27 .p27-phases li{margin:0 0 10px;color:var(--p27-ink)}
+body.p27 .p27-dates{display:inline-block;margin-left:6px;font-size:13px;color:var(--p27-soft)}
+body.p27 .p27-ptext{display:block;color:var(--p27-soft);font-size:15px}
+body.p27 .p27-weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){body.p27 .p27-weeks{grid-template-columns:1fr}}
+body.p27 .p27-week{border:1px solid var(--p27-line);border-radius:14px;padding:12px 14px;background:var(--p27-in)}
+body.p27 .p27-wk{margin:0 0 6px;color:var(--p27-ink)}
+body.p27 .p27-wk span{color:var(--p27-soft);font-size:14px;margin:0 4px}
+body.p27 .p27-who{margin:8px 0 2px;font-size:13px;font-weight:700;color:var(--p27-soft);text-transform:uppercase;letter-spacing:.03em}
+body.p27 .p27-ag{color:var(--p27-acc)}
+body.p27 .p27-week ul,body.p27 .p27-rhythm{margin:0;padding-left:20px;color:var(--p27-ink);font-size:15px}
+body.p27 .p27-week li,body.p27 .p27-rhythm li{margin:2px 0}
+body.p27 .p27-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+body.p27 .p27-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}
+body.p27 .p27-open{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:6px 0 4px}
+body.p27 .p27-how p{color:var(--p27-ink)}
+@media print{
+  body.p27 .top,body.p27 .foot,body.p27 .p27-form,body.p27 .p27-how,body.p27 .p27-orkr,body.p27 .p27-actions,body.p27 .crumbs,body.p27 .lead{display:none!important}
+  body.p27,body.p27 .p27-card,body.p27 .p27-week{background:#fff!important;color:#000!important;box-shadow:none!important}
+  body.p27 .p27-out{display:block!important}
+}

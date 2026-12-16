@@ -1,0 +1,13 @@
+{
+  "name": "orkr",
+  "private": true,
+  "description": "ORKr (orkr.app): a Cloudflare Worker plus static site that lets people manage a fleet of AI agents.",
+  "type": "module",
+  "scripts": {
+    "test:gate": "bash gate/run-fixture-suite.sh ."
+  },
+  "devDependencies": {
+    "playwright": "1.x",
+    "playwright-core": "1.x"
+  }
+}

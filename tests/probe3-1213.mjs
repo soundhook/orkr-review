@@ -1,0 +1,17 @@
+import { launch, ctxFor, watch } from "./brief-lib.mjs";
+const BASE = "http://127.0.0.1:8913";
+const b = await launch("chromium"); const ctx = await ctxFor(b, "chromium", "phone", "light", BASE); const p = await ctx.newPage(); p.setDefaultTimeout(6000);
+const sleep = (ms) => p.waitForTimeout(ms);
+await p.goto(`${BASE}/?view=plan`, { waitUntil: "load" }); await sleep(1200);
+await p.fill("#sx-goal-text", "G"); await p.locator("button", { hasText: /^Add Task or Goal$/ }).first().click(); await sleep(900);
+await p.fill("#sx-task-text", "Alpha"); await p.locator("button", { hasText: /^Add task$/ }).first().click(); await sleep(900);
+const dump = async (l) => console.log(l, JSON.stringify(await p.evaluate(() => [...document.querySelectorAll("li")].filter(li => /Alpha/.test(li.innerText)).map(li => li.className + " :: " + [...li.querySelectorAll("[data-sx]")].filter(e => e.offsetParent).map(e => e.dataset.sx + "=" + (e.innerText||"").trim().slice(0,20)).join(", ")))));
+await dump("after add");
+await p.locator("button:visible", { hasText: /^Copy prompt$/ }).first().click(); await sleep(500);
+await dump("after copy");
+await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await sleep(1600); await dump("after back");
+await p.mouse.click(200, 120); await sleep(500); await dump("after tap outside");
+await p.locator('[data-sx="pick"]:visible').first().click(); await sleep(400); await dump("after Set an agent tap");
+await p.locator('[data-sx="toggle"]').first().click(); await sleep(2600);
+console.log(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll("li")].filter(li => /Alpha/.test(li.innerText)).map(li => li.className + " :: " + li.innerText.slice(0,80) + " :: " + [...li.querySelectorAll("[data-sx]")].map(e => e.dataset.sx).join(",")))));
+await b.close();

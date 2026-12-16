@@ -1,0 +1,122 @@
+/* ORKr waitlist card and page. Self-contained: works on the landing page (inside simple.css) and on /waitlist.
+   Light and dark follow the system, same palette as the app. Every text/background pair is 4.5:1 or better. */
+.wl{--wl-blue:#1559E0;--wl-blue-press:#0F47B8;--wl-onblue:#FFFFFF;--wl-surface:#FFFFFF;--wl-field:#F4F6F9;--wl-text:#0A0B0D;--wl-text2:#444A56;--wl-line:#8A92A0;--wl-sep:rgba(10,11,13,.12);--wl-ok:#08713F;--wl-ok-tint:#E3F3EA;--wl-err:#B3261E;--wl-link:#1450CC;
+  --wl-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){.wl{--wl-blue:#6FA0FF;--wl-blue-press:#8DB5FF;--wl-onblue:#06102A;--wl-surface:#15171B;--wl-field:#0F1114;--wl-text:#F3F5F8;--wl-text2:#B9BFCA;--wl-line:#7C8594;--wl-sep:rgba(255,255,255,.14);--wl-ok:#6BDDA5;--wl-ok-tint:rgba(92,214,154,.16);--wl-err:#FF9C94;--wl-link:#9CBCFF}}
+.wl-card{box-sizing:border-box;margin:16px 0;padding:18px 16px;border-radius:18px;background:var(--wl-surface);color:var(--wl-text);font-family:var(--wl-font);box-shadow:0 0 0 1px var(--wl-sep);text-align:left}
+.wl-card *{box-sizing:border-box}
+.wl-h{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--wl-text)}
+.wl-sub{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--wl-text2)}
+.wl-form{margin:0}
+.wl-row{display:flex;flex-direction:column;gap:10px}
+.wl-label{display:block;margin:0 0 4px;font-size:13px;font-weight:600;color:var(--wl-text2)}
+.wl-opt{font-weight:500}
+.wl-in{display:block;width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--wl-line);background:var(--wl-field);color:var(--wl-text);font:16px/1.3 var(--wl-font);-webkit-appearance:none;appearance:none}
+.wl-in::placeholder{color:var(--wl-text2);opacity:.85}
+.wl-in:focus-visible{outline:3px solid var(--wl-blue);outline-offset:1px;border-color:var(--wl-blue)}
+.wl-btn,#sx .wl-btn{display:block;width:100%;min-height:48px;padding:12px 20px;border:0;border-radius:12px;background:var(--wl-blue);color:var(--wl-onblue);font:700 16px/1.2 var(--wl-font);cursor:pointer;-webkit-appearance:none;appearance:none;text-align:center;letter-spacing:normal}
+.wl-btn:hover,#sx .wl-btn:hover{background:var(--wl-blue-press)}
+.wl-btn:focus-visible,#sx .wl-btn:focus-visible{outline:3px solid var(--wl-text);outline-offset:2px}
+.wl-btn[disabled],#sx .wl-btn[disabled]{opacity:.65;cursor:default}
+.wl-hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0}
+.wl-fine{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--wl-text2)}
+.wl-fine a,.wl-link,#sx .wl-link{color:var(--wl-link);text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.wl-msg{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--wl-err);font-weight:600}
+.wl-msg:empty{display:none}
+.wl-done{display:none}
+.wl-card.is-done .wl-form,.wl-card.is-done .wl-sub,.wl-card.is-done .wl-h{display:none}
+.wl-card.is-done .wl-done{display:block}
+.wl-done-t{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.015em;color:var(--wl-ok)}
+.wl-done-p{margin:0;font-size:15px;line-height:1.45;color:var(--wl-text2)}
+.wl-done-p+.wl-done-p{margin-top:8px}
+@media (min-width:640px){
+  .wl-card.wl-compact .wl-row{flex-direction:row;align-items:flex-end}
+  .wl-card.wl-compact .wl-field{flex:1 1 auto}
+  .wl-card.wl-compact .wl-btn,#sx .wl-card.wl-compact .wl-btn{width:auto;flex:none}
+}
+/* Landing card sits under the heading on the first screen. Keep it calm and short. */
+.wl-landing{margin:14px 0 18px;padding:14px}
+.wl-landing .wl-h{font-size:17px}
+.wl-landing .wl-sub{margin-bottom:10px;font-size:14px}
+
+/* The /waitlist page */
+html.wl-page,html.wl-page body{margin:0;background:#F4F6F8;color:#0A0B0D}
+@media (prefers-color-scheme:dark){html.wl-page,html.wl-page body{background:#0A0B0D;color:#F3F5F8}}
+body.wl-body{min-height:100vh;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45}
+.wl-top{display:flex;align-items:center;gap:10px;padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));max-width:720px;width:100%;margin:0 auto}
+.wl-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.wl-brand img{width:28px;height:28px;display:block}
+.wl-main{flex:1;max-width:520px;width:100%;margin:0 auto;padding:16px 16px 32px}
+.wl-hero{margin:8px 0 8px;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.wl-lead{margin:0 0 6px;font-size:18px;line-height:1.45;color:var(--wl-text2)}
+html.wl-page .wl-main{--wl-text2:#444A56}
+@media (prefers-color-scheme:dark){html.wl-page .wl-main{--wl-text2:#B9BFCA}}
+.wl-page-card{margin-top:18px;padding:20px 18px}
+.wl-page-card .wl-h{font-size:20px}
+.wl-more{margin:20px 0 0;font-size:15px;color:var(--wl-text2)}
+.wl-more a{color:var(--wl-link)}
+.wl-foot{max-width:520px;width:100%;margin:0 auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom));font-size:13px;line-height:1.5;color:#444A56}
+.wl-foot a{color:#1450CC}
+@media (prefers-color-scheme:dark){.wl-foot{color:#B9BFCA}.wl-foot a{color:#9CBCFF}}
+.wl-foot p{margin:6px 0}
+@media (min-width:720px){.wl-hero{font-size:44px}.wl-main{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){.wl *{transition:none!important;animation:none!important}}
+/* Owner count page */
+.wl-admin table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;margin-top:12px}
+.wl-admin th:nth-child(1){width:52%}.wl-admin th:nth-child(2){width:24%}.wl-admin th:nth-child(3){width:24%}
+.wl-admin th,.wl-admin td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--wl-sep);overflow-wrap:anywhere}
+.wl-admin th{color:var(--wl-text2);font-weight:600}
+.wl-stat{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.wl-stat div{flex:1 1 120px;min-width:0;padding:10px 12px;border-radius:12px;background:var(--wl-field);box-shadow:0 0 0 1px var(--wl-sep)}
+.wl-stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.wl-stat span{font-size:13px;color:var(--wl-text2)}
+/* The landing card lives inside #sx, whose reset rules are more specific. Restate the text colors and spacing there. */
+#sx .wl-h{color:var(--wl-text);margin:0 0 4px}
+#sx .wl-sub,#sx .wl-fine,#sx .wl-done-p{color:var(--wl-text2)}
+#sx .wl-done-t{color:var(--wl-ok);margin:0 0 4px}
+#sx .wl-msg{color:var(--wl-err)}
+#sx .wl-fine{margin:12px 0 0}
+#sx .wl-fine a,#sx .wl-done-p a{color:var(--wl-link)}
+/* Inside the landing intro, simple.css styles every #intro p. Win that back for the card's own text. */
+#sx .sx-intro-slot #intro p.wl-sub{color:var(--wl-text2);font-size:14px;line-height:1.45;margin:0 0 10px}
+#sx .sx-intro-slot #intro p.wl-fine{color:var(--wl-text2);font-size:13px;line-height:1.45;margin:12px 0 0}
+#sx .sx-intro-slot #intro p.wl-msg{color:var(--wl-err);font-size:14px;line-height:1.4;margin:10px 0 0}
+#sx .sx-intro-slot #intro p.wl-done-t{color:var(--wl-ok);font-size:17px;line-height:1.25;margin:0 0 4px}
+#sx .sx-intro-slot #intro p.wl-done-p{color:var(--wl-text2);font-size:15px;line-height:1.45;margin:0}
+.wl-body,.wl-body *{box-sizing:border-box}
+
+/* Home page while the planner is private: lockup, one line, the form. */
+body.wl-home{align-items:stretch}
+.wl-home-main{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:520px;padding-top:clamp(24px,9vh,96px);padding-bottom:24px}
+.wl-lockup{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 14px;font-size:inherit}
+.wl-lockup img{width:56px;height:56px;display:block;flex:none}
+.wl-word{font-size:34px;line-height:1;font-weight:800;letter-spacing:-.035em;color:#0A0B0D}
+@media (prefers-color-scheme:dark){.wl-word{color:#F3F5F8}}
+.wl-tag{margin:0 0 22px;font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.01em;color:#1A6BFF}
+@media (prefers-color-scheme:dark){.wl-tag{color:#6FA0FF}}
+.wl-home-main .wl-card{width:100%}
+@media (min-width:720px){.wl-lockup img{width:72px;height:72px}.wl-word{font-size:48px}.wl-tag{font-size:24px;margin-bottom:28px}}
+@media (max-width:360px){.wl-word{font-size:28px}.wl-lockup img{width:46px;height:46px}.wl-tag{font-size:18px}}
+.wl-home-foot{text-align:center}
+.wl-quiet{font-size:13px;color:inherit;opacity:1;text-decoration:underline;text-underline-offset:2px}
+.wl-home-foot .wl-link{color:#1450CC}
+@media (prefers-color-scheme:dark){.wl-home-foot .wl-link{color:#9CBCFF}}
+.wl-access{margin:10px auto 8px;max-width:360px;text-align:left}
+.wl-access[hidden]{display:none}
+.wl-access .wl-row{flex-direction:row;align-items:stretch}
+.wl-access .wl-in{flex:1 1 auto;min-width:0}
+.wl-access .wl-btn{width:auto;flex:none;min-height:48px}
+.wl-access .wl-label{color:inherit}
+.wl-home-foot .wl-msg{color:#B3261E}
+@media (prefers-color-scheme:dark){.wl-home-foot .wl-msg{color:#FF9C94}}
+.wl-tag{text-wrap:balance}
+/* Footer links: small to the eye, 44px tall to a thumb. */
+.wl-home-foot p:first-child a,.wl-home-foot .wl-quiet{display:inline-block;padding:12px 6px;margin:-12px -3px;vertical-align:baseline}
+
+/* GB-27: the web app is open. A link styled as the main button, and the iPhone list button in the quieter style. */
+a.wl-btn.wl-btn-link{text-decoration:none;box-sizing:border-box}
+a.wl-btn.wl-btn-link:visited{color:var(--wl-onblue)}
+.wl-btn.wl-btn-2{background:var(--wl-field);color:var(--wl-link);box-shadow:inset 0 0 0 1.5px var(--wl-link)}
+.wl-btn.wl-btn-2:hover{background:var(--wl-field);color:var(--wl-text)}
+.wl-open-card{margin-top:22px}
+.wl-open-card+.wl-page-card{margin-top:14px}

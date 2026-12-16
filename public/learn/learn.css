@@ -1,0 +1,339 @@
+/* ORKr Learn pages. Builds on ../styles.css (v3 light theme). */
+.learn .top{display:flex;justify-content:space-between;align-items:center}
+.btnlink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.primary.btnlink{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:var(--pill);font-weight:600;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+a.primary.big{width:100%;padding:16px;font-size:16.5px;margin:6px 0 18px}
+a.ghost.btnlink{background:var(--surface);border:1px solid var(--line);border-radius:var(--pill);color:var(--text)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.draft-banner{background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:var(--radius-sm);padding:10px 14px;font-size:14px;margin:0 0 16px}
+.draft-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:var(--pill);padding:2px 9px;margin-bottom:8px}
+input[type=search]{width:100%;background:var(--field);border:1px solid var(--line);border-radius:var(--pill);padding:12px 18px;font-size:16px;outline:none}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.l-cards{list-style:none;padding:0;margin:18px 0 0}
+.l-card h2{font-size:19px;margin:0 0 6px;line-height:1.3}
+.l-card h2 a{color:var(--text);text-decoration:none}
+.l-card h2 a:hover{color:var(--accent-ink);text-decoration:underline}
+.l-card p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.crumbs{font-size:14px;color:var(--faint);margin-bottom:8px}
+.crumbs a{color:var(--accent-ink)}
+.article h1{font-size:30px;line-height:1.2;margin:0 0 12px;letter-spacing:-.02em}
+.article .meta{margin:-10px 0 16px}
+.l-steps{list-style:none;padding:0;margin:0}
+.l-step{display:flex;gap:14px;align-items:flex-start}
+.l-step .num{flex:0 0 30px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:14px}
+.l-step>div{min-width:0;flex:1}
+.l-step h2{font-size:18px;margin:2px 0 6px}
+.l-step p{margin:0 0 10px;color:var(--muted)}
+.l-prompt{margin-top:10px}
+.l-prompt pre{white-space:pre-wrap;word-break:break-word;background:var(--field);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;margin:6px 0 0}
+.l-outro p{margin:0 0 10px}
+
+/* Solid, readable Learn in light and dark. No frost, no colored glow behind the cards.
+   Card titles and body use official tokens so they cannot stay stuck on light-mode ink. */
+body.learn{background:var(--o-bg);color:var(--o-text)}
+body.learn::before{content:none;display:none;background:none}
+body.learn .top{
+  background:var(--o-bg);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:none;
+  border-bottom:1px solid var(--o-sep);
+  color:var(--o-text);
+}
+body.learn .top .brand{color:var(--o-text);white-space:nowrap}
+body.learn .top .ghost,body.learn .top .btnlink,body.learn a.ghost.btnlink,body.learn .copy{
+  background:var(--o-surface);color:var(--o-text);
+  border:1px solid var(--o-sep-strong);
+  backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+}
+body.learn .card,body.learn .l-card,body.learn .l-step{
+  background:var(--o-surface);color:var(--o-text);
+  box-shadow:var(--o-shadow-1);
+}
+body.learn .l-card h2,body.learn .l-card h2 a,body.learn .l-step h2,body.learn .article h1,body.learn .intro h1{
+  color:var(--o-text);
+}
+body.learn .l-card h2 a:hover{color:var(--o-link)}
+body.learn .l-card p,body.learn .l-step p,body.learn .lead,body.learn .crumbs,body.learn .d,body.learn .meta,body.learn .label,body.learn .foot,body.learn .foot p{
+  color:var(--o-text-2);
+}
+body.learn .crumbs a{color:var(--o-link)}
+body.learn .tag,body.learn .agent-tag,body.learn .tool-tag{
+  background:var(--o-fill);color:var(--o-text);border:1px solid var(--o-sep);
+}
+body.learn input[type=search],body.learn .l-prompt pre{
+  background:var(--o-surface-2);color:var(--o-text);border-color:var(--o-sep);
+}
+body.learn .num{background:var(--o-primary-tint);color:var(--o-link);border:0}
+body.learn .chip{background:var(--o-fill);color:var(--o-text);border-color:var(--o-sep)}
+body.learn .toggle .chip[aria-pressed=true]{background:var(--o-primary);color:#fff;border-color:var(--o-primary)}
+
+
+/* Reachable footer on iPhone Safari: the toolbar covers the bottom of the
+   viewport, and env(safe-area-inset-bottom) only covers the home indicator. */
+body.learn .foot{
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 1023px){
+  body.learn .foot{
+    padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+  body.learn .wrap, body.learn .article{
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  html:has(body.learn), body.learn{
+    scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+
+/* The Learn "..." menu must be solid. The shared .o-glass style lets page copy show through. */
+body.learn #o-more-panel, body.learn .o-more-panel{
+  background:var(--o-surface);
+  color:var(--o-text);
+  border:1px solid var(--o-sep-strong);
+  box-shadow:var(--o-shadow-2);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+
+
+/* ORKr style guide for Learn (Dec 4). Same tokens as the app (simple.css), color for scanning.
+   Light: soft blue-white gradient, white rounded cards. Dark: the app's near-black with raised cards. */
+body.learn{
+  --lr-blue:#1A6BFF;--lr-blue-press:#1458D6;--lr-link:#1458D6;--lr-agent:#1450CC;--lr-field:#EEF3FF;
+  --lr-bg:#F4F6F8;--lr-surface:#FFFFFF;--lr-surface-2:#F4F6F9;--lr-text:#0A0B0D;--lr-text-2:#545A66;
+  --lr-sep:rgba(10,11,13,.09);--lr-pos:#08713F;--lr-pos-tint:#E3F3EA;
+  --lr-blue-tint:#E6EEFF;--lr-prompt-bg:#F3F7FF;--lr-prompt-line:#C9DAFF;
+  --lr-shadow:0 1px 2px rgba(10,11,13,.05),0 0 0 1px rgba(10,11,13,.06),0 8px 24px rgba(26,107,255,.06);
+  --lr-grad:linear-gradient(180deg,#EAF1FF 0%,#F4F7FB 340px,#F4F6F8 100%);
+  /* tag tones: [bg, ink], each pair at least 4.5:1 */
+  --t-blue-bg:#E6EEFF;--t-blue:#1450CC;--t-green-bg:#E3F3EA;--t-green:#08713F;--t-amber-bg:#FFF1D6;--t-amber:#7A4200;
+  --t-purple-bg:#F1E8FF;--t-purple:#6B2FC7;--t-pink-bg:#FFE6F0;--t-pink:#A3195B;--t-teal-bg:#DDF4F3;--t-teal:#0B6468;
+  --t-coral-bg:#FFE9E3;--t-coral:#A33A12;--t-indigo-bg:#E8E9FF;--t-indigo:#3A3FB8;--t-slate-bg:#ECEFF3;--t-slate:#3F4654;
+  background:var(--lr-grad);background-color:var(--lr-bg);background-attachment:fixed;color:var(--lr-text);
+}
+@media (prefers-color-scheme:dark){
+  body.learn{
+    --lr-blue:#2E6BFF;--lr-blue-press:#4A80FF;--lr-link:#9CBCFF;--lr-agent:#9CBCFF;--lr-field:#1A2744;
+    --lr-bg:#0A0B0D;--lr-surface:#15171B;--lr-surface-2:#1C1F25;--lr-text:#F3F5F8;--lr-text-2:#B4BAC4;
+    --lr-sep:rgba(255,255,255,.09);--lr-pos:#6BDDA5;--lr-pos-tint:rgba(92,214,154,.16);
+    --lr-blue-tint:rgba(46,107,255,.22);--lr-prompt-bg:#141C2E;--lr-prompt-line:rgba(156,188,255,.30);
+    --lr-shadow:0 0 0 1px rgba(255,255,255,.08);
+    --lr-grad:linear-gradient(180deg,#0E1424 0%,#0A0B0D 340px,#0A0B0D 100%);
+    /* Stronger fills so tags stay visible on dark cards; ink on fill stays at least 4.5:1. */
+    --t-blue-bg:rgba(46,107,255,.62);--t-blue:#A9C4FF;--t-green-bg:rgba(92,214,154,.39);--t-green:#7BE3B0;--t-amber-bg:rgba(244,183,64,.37);--t-amber:#F6C25A;
+    --t-purple-bg:rgba(160,110,255,.50);--t-purple:#D2B6FF;--t-pink-bg:rgba(255,100,160,.44);--t-pink:#FFA8CB;--t-teal-bg:rgba(60,200,200,.42);--t-teal:#86E0DF;
+    --t-coral-bg:rgba(255,120,80,.44);--t-coral:#FFB49A;--t-indigo-bg:rgba(120,125,255,.52);--t-indigo:#BFC2FF;--t-slate-bg:rgba(255,255,255,.29);--t-slate:#D0D5DC;
+  }
+}
+body.learn .top{background:var(--lr-bg);border-bottom:1px solid var(--lr-sep);color:var(--lr-text)}
+body.learn .top .brand{display:inline-flex;align-items:center;gap:10px;color:var(--lr-text);font-size:17px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+body.learn .top .brand .logo{width:28px;height:28px}
+body.learn .top a.ghost.btnlink,body.learn .top-r a.ghost.btnlink,body.learn .top .ghost{background:var(--lr-blue-tint);color:var(--lr-agent);border:1px solid transparent;font-weight:600}
+body.learn .wrap{max-width:760px}
+body.learn .lead,body.learn .l-step p,body.learn .l-outro p{max-width:68ch;line-height:1.6}
+body.learn .intro h1,body.learn .article h1{color:var(--lr-text);font-weight:800;letter-spacing:-.02em}
+body.learn .l-step h2,body.learn .l-card h2{color:var(--lr-text);font-weight:700}
+body.learn .lead{color:var(--lr-text-2)}
+body.learn .soon-tag.step-tag{background:var(--lr-blue-tint);color:var(--lr-agent);border-color:transparent}
+body.learn .card,body.learn .l-card,body.learn .l-step,body.learn .l-outro{background:var(--lr-surface);color:var(--lr-text);border:0;border-radius:18px;box-shadow:var(--lr-shadow)}
+body.learn .l-card{transition:box-shadow .15s}
+body.learn .l-card:hover{box-shadow:var(--lr-shadow),0 0 0 2px var(--lr-prompt-line)}
+body.learn .l-card h2 a{color:var(--lr-text)}
+body.learn .l-card h2 a:hover,body.learn .l-card h2 a:focus-visible{color:var(--lr-link)}
+body.learn .l-card p,body.learn .l-step p,body.learn .d,body.learn .meta,body.learn .crumbs,body.learn .foot p{color:var(--lr-text-2)}
+body.learn .crumbs a,body.learn .article p a,body.learn .l-outro p a,body.learn .foot a{color:var(--lr-link);text-decoration:underline;text-underline-offset:2px}
+body.learn input[type=search]{background:var(--lr-surface);color:var(--lr-text);border:1px solid var(--lr-sep)}
+body.learn input[type=search]:focus{border-color:var(--lr-blue);box-shadow:0 0 0 3px var(--lr-blue-tint)}
+body.learn a.primary.btnlink{background:var(--lr-blue);border-color:var(--lr-blue);color:#fff}
+body.learn a.primary.btnlink:hover{background:var(--lr-blue-press)}
+/* Step numbers: the app's colored avatar circle. */
+body.learn .l-step .num{flex:0 0 32px;width:32px;height:32px;background:var(--lr-blue);color:#fff;font-weight:700;border:0;box-shadow:0 2px 6px rgba(26,107,255,.28)}
+/* Which agent / good fit callouts. */
+body.learn .tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+body.learn .tag{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:600;border:0;background:var(--t-slate-bg);color:var(--t-slate)}
+body.learn .agent-tag{background:var(--lr-blue-tint);color:var(--lr-agent)}
+body.learn .agent-tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lr-blue);margin-right:6px;vertical-align:1px}
+body.learn .tool-tag{background:var(--lr-pos-tint);color:var(--lr-pos)}
+/* Topic tags: one soft color per tag, same everywhere (learn.js sets data-tone). */
+body.learn [data-tone=blue],body.learn .tag[data-tone=blue],body.learn .meta .tag[data-tone=blue],body.learn .d .tag[data-tone=blue]{background:var(--t-blue-bg);color:var(--t-blue)}
+body.learn [data-tone=green],body.learn .tag[data-tone=green],body.learn .meta .tag[data-tone=green],body.learn .d .tag[data-tone=green]{background:var(--t-green-bg);color:var(--t-green)}
+body.learn [data-tone=amber],body.learn .tag[data-tone=amber],body.learn .meta .tag[data-tone=amber],body.learn .d .tag[data-tone=amber]{background:var(--t-amber-bg);color:var(--t-amber)}
+body.learn [data-tone=purple],body.learn .tag[data-tone=purple],body.learn .meta .tag[data-tone=purple],body.learn .d .tag[data-tone=purple]{background:var(--t-purple-bg);color:var(--t-purple)}
+body.learn [data-tone=pink],body.learn .tag[data-tone=pink],body.learn .meta .tag[data-tone=pink],body.learn .d .tag[data-tone=pink]{background:var(--t-pink-bg);color:var(--t-pink)}
+body.learn [data-tone=teal],body.learn .tag[data-tone=teal],body.learn .meta .tag[data-tone=teal],body.learn .d .tag[data-tone=teal]{background:var(--t-teal-bg);color:var(--t-teal)}
+body.learn [data-tone=coral],body.learn .tag[data-tone=coral],body.learn .meta .tag[data-tone=coral],body.learn .d .tag[data-tone=coral]{background:var(--t-coral-bg);color:var(--t-coral)}
+body.learn [data-tone=indigo],body.learn .tag[data-tone=indigo],body.learn .meta .tag[data-tone=indigo],body.learn .d .tag[data-tone=indigo]{background:var(--t-indigo-bg);color:var(--t-indigo)}
+body.learn [data-tone=slate],body.learn .tag[data-tone=slate],body.learn .meta .tag[data-tone=slate],body.learn .d .tag[data-tone=slate]{background:var(--t-slate-bg);color:var(--t-slate)}
+@media (prefers-color-scheme:dark){
+  body.learn .tag,body.learn .meta .tag,body.learn .d .tag,body.learn [data-tone]{box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 70%, transparent)}
+}
+
+body.learn .chip[data-tone]{border:1px solid transparent;font-weight:600}
+body.learn .toggle .chip[data-tone][aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+body.learn .toggle .chip[data-tone][aria-pressed=true]::before{content:"\2713 "}
+/* Copyable prompts: tinted blue block so they stand out from the step text. */
+body.learn .l-prompt{background:var(--lr-prompt-bg);border:1px solid var(--lr-prompt-line);border-left:4px solid var(--lr-blue);border-radius:12px;padding:10px 12px 12px}
+body.learn .l-prompt .label{color:var(--lr-agent);font-weight:700}
+body.learn .l-prompt pre{background:transparent;border:0;padding:6px 0 0;color:var(--lr-text);font-size:14px;line-height:1.55}
+body.learn .l-prompt .copy{background:var(--lr-blue);color:#fff;border:0;border-radius:999px;font-weight:600;padding:6px 14px;min-height:32px}
+body.learn .l-prompt .copy.done{background:var(--lr-pos-tint);color:var(--lr-pos)}
+body.learn .foot{border-top:1px solid var(--lr-sep)}
+body.learn #o-more-panel,body.learn .o-more-panel{background:var(--lr-surface);color:var(--lr-text)}
+/* Phone header stays solid when scrolled: the shared compact glass bar let guide text show through behind ORKESTRATE. */
+body.learn.o-compact-chrome .top,body.learn.o-compact-chrome.o-scrolled .top{background:var(--lr-bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.learn.o-compact-chrome .top::after{display:none}
+body.learn .o-bar-title{color:var(--lr-text-2)}
+
+/* Share row: Share on X, Email, and Copy link (or native Share on phones). */
+body.learn .l-share{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:4px 0 18px;
+}
+body.learn .l-outro .l-share{margin:16px 0 10px}
+body.learn .l-share-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  box-sizing:border-box;
+  min-height:44px;
+  min-width:44px;
+  padding:8px 13px;
+  border-radius:999px;
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:0;
+  text-decoration:none;
+  color:var(--lr-text);
+  background:var(--lr-surface);
+  border:1px solid color-mix(in srgb, var(--lr-text) 16%, transparent);
+  box-shadow:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+body.learn .l-share-btn:hover{
+  border-color:var(--lr-blue);
+  color:var(--lr-agent);
+}
+body.learn .l-share-btn:focus-visible{
+  outline:2px solid var(--lr-blue);
+  outline-offset:2px;
+  border-color:var(--lr-blue);
+  color:var(--lr-agent);
+}
+body.learn .l-share-btn.done{
+  background:var(--lr-pos-tint);
+  color:var(--lr-pos);
+  border-color:transparent;
+}
+body.learn .l-share-btn .l-share-ic,
+body.learn .l-share-btn svg{width:16px;height:16px;flex:0 0 16px;display:block}
+/* display:inline-flex would otherwise override the hidden attribute. */
+body.learn .l-share-btn[hidden]{display:none !important}
+@media (max-width: 430px){
+  body.learn .l-share{gap:6px}
+  body.learn .l-share-btn{padding:8px 11px;font-size:13px}
+}
+
+/* Long source links (URLs) wrap inside the story instead of pushing the page sideways on a phone. */
+body.learn .l-step>div,body.learn .article p,body.learn .article li,body.learn .lead,body.learn .l-step p{overflow-wrap:anywhere}
+
+/* Learn header (all users): the scroll title "Learn" that learn.js adds is centred over the Learn and Open ORKr pills on phones,
+   so it is not shown on Learn pages. On phones the Learn pill is redundant (you are already on Learn), so only Open ORKr stays
+   beside the ... menu. Desktop keeps the links as they were. */
+body.learn .top .o-bar-title{display:none!important}
+@media (max-width:1023px){
+  body.learn .top{flex-wrap:nowrap}
+  body.learn .top .lr-links{display:inline-flex;align-items:center;gap:6px;flex:none;margin-left:auto}
+  body.learn .top .lr-links > a[href$="learn/"]:not([href="/"]){display:none}
+  body.learn .top .o-more-btn{margin-left:8px}
+}
+@media (max-width:359px){
+  body.learn .top{padding-left:10px;padding-right:10px;gap:6px}
+  body.learn .top .o-more-btn{margin-left:2px}
+  body.learn .top .lr-links > a{padding-left:10px;padding-right:10px}
+}
+
+/* Learn something start card, at the top of the Learn list (all users). Both buttons open the ORKr planner. */
+body.learn .l-start{padding:18px 18px 16px;margin:18px 0 6px}
+body.learn .l-start h2{font-size:19px;line-height:1.3;margin:0 0 6px;color:var(--lr-text);font-weight:700}
+body.learn .l-start p{margin:0 0 12px;color:var(--lr-text-2);font-size:15px;line-height:1.55}
+body.learn .l-start p.d{margin:12px 0 0;font-size:13px;line-height:1.5}
+body.learn .l-start-acts{display:flex;flex-wrap:wrap;gap:8px}
+body.learn .l-start-acts .btnlink{box-sizing:border-box;min-height:44px;padding:10px 18px;font-size:15px;font-weight:600;line-height:1.2;text-align:center;border-radius:999px}
+body.learn .l-start-acts a.primary.btnlink{box-shadow:none}
+body.learn .l-start-acts a.ghost.btnlink{background:var(--lr-blue-tint);color:var(--lr-agent);border:1px solid transparent}
+body.learn .l-start-acts a.ghost.btnlink:hover{border-color:var(--lr-blue)}
+body.learn .l-start-acts a:focus-visible{outline:2px solid var(--lr-blue);outline-offset:2px}
+@media (max-width:480px){
+  body.learn .l-start-acts{flex-direction:column}
+  body.learn .l-start-acts .btnlink{width:100%}
+}
+/* button-review (all users): topic chips and the header buttons keep their look but take a 44px tall tap. */
+body.learn #l-tags .chip,body.learn .top .btnlink,body.learn .top .ghost{position:relative}
+body.learn #l-tags .chip::after,body.learn .top .btnlink::after,body.learn .top .ghost::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+
+/* Learn header on desktop (all users): the Learn pages carry two navs, the Learn | Open ORKr pills in the page (lr-links) and the
+   Learn | Planner pair that learn.js adds (top-r). On desktop that showed "Learn" twice. Desktop keeps one nav, the Learn | Planner
+   pair on the right, as before the Open ORKr pill was added. Phones are unchanged (Open ORKr beside the ... menu, Learn and Planner inside it). */
+@media (min-width:1024px){
+  body.learn .top .lr-links{display:none}
+}
+
+/* Dec 11: short answer, FAQ, related guides, section headings for AI search */
+body.learn .l-answer{background:var(--lr-prompt-bg);border:1px solid var(--lr-prompt-line);border-left:4px solid var(--lr-blue);border-radius:12px;padding:12px 14px;margin:6px 0 16px;max-width:72ch}
+body.learn .l-answer p{margin:0;color:var(--lr-text);line-height:1.6}
+body.learn .l-answer strong{color:var(--lr-text)}
+body.learn .l-outro h2,body.learn .l-faq h2,body.learn .l-related h2{font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--lr-text);font-weight:700}
+body.learn .l-faq,body.learn .l-related{margin:16px 0;padding:18px 18px 8px}
+body.learn .l-faq h3{font-size:16px;line-height:1.35;margin:14px 0 4px;color:var(--lr-text);font-weight:700}
+body.learn .l-faq h3:first-of-type{margin-top:0}
+body.learn .l-faq p{margin:0 0 10px;color:var(--lr-text-2);max-width:68ch;line-height:1.6}
+body.learn .l-related ul{margin:0 0 10px;padding-left:20px}
+body.learn .l-related li{margin:0 0 8px;line-height:1.5}
+body.learn .l-related a{color:var(--lr-link);text-decoration:underline;text-underline-offset:2px}
+body.learn .l-step h3,body.learn .article>h3{font-size:16px;line-height:1.35;margin:14px 0 6px;color:var(--lr-text);font-weight:700}
+body.learn .l-step ol,body.learn .l-step ul,body.learn .article>ul{margin:0 0 10px;padding-left:22px;color:var(--lr-text-2);max-width:68ch}
+body.learn .l-step li,body.learn .article>ul li{margin:0 0 6px;line-height:1.6}
+body.learn .l-outro{margin-top:16px}
+
+/* Dec 11: pricing and comparison pages */
+body.learn .l-sec{margin:16px 0;padding:18px 18px 10px}
+body.learn .l-sec h2{font-size:19px;line-height:1.3;margin:0 0 10px;color:var(--lr-text);font-weight:700}
+body.learn .l-sec h3{font-size:16px;line-height:1.35;margin:12px 0 4px;color:var(--lr-text);font-weight:700}
+body.learn .l-sec p,body.learn .l-sec li{color:var(--lr-text-2);line-height:1.6;max-width:70ch}
+body.learn .l-sec ul{margin:0 0 10px;padding-left:20px}
+body.learn .l-sec li{margin:0 0 8px}
+body.learn .l-sec a{color:var(--lr-link);text-underline-offset:2px}
+body.learn .l-sec li strong{color:var(--lr-text)}
+body.learn .l-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}
+body.learn .l-plan{background:var(--lr-prompt-bg);border:1px solid var(--lr-prompt-line);border-radius:14px;padding:14px 16px}
+body.learn .l-plan h3{margin:0 0 4px}
+body.learn .l-plan p{margin:0 0 6px}
+body.learn .l-plan .l-price{font-size:30px;font-weight:800;line-height:1.1;color:var(--lr-text);margin:2px 0 8px}
+body.learn .l-plan .l-price span{font-size:15px;font-weight:600;color:var(--lr-text-2)}
+body.learn .l-tablewrap{margin:8px 0 10px}
+body.learn .l-table{width:100%;border-collapse:collapse;font-size:15px}
+body.learn .l-table th,body.learn .l-table td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--lr-prompt-line);line-height:1.5}
+body.learn .l-table thead th{color:var(--lr-text);font-weight:700}
+body.learn .l-table tbody th{color:var(--lr-text);font-weight:700;width:20%}
+body.learn .l-table td{color:var(--lr-text-2);width:40%}
+body.learn .l-table td a{color:var(--lr-link);white-space:nowrap}
+body.learn .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){
+  body.learn .l-plans{grid-template-columns:1fr}
+  body.learn .l-table thead{display:none}
+  body.learn .l-table,body.learn .l-table tbody,body.learn .l-table tr,body.learn .l-table th,body.learn .l-table td{display:block;width:auto}
+  body.learn .l-table tr{padding:8px 0;border-bottom:1px solid var(--lr-prompt-line)}
+  body.learn .l-table th,body.learn .l-table td{border:0;padding:4px 0;width:100%;max-width:none;box-sizing:border-box}
+  body.learn .l-table tbody th{width:100%;font-size:16px}
+  body.learn .l-table td::before{content:attr(data-label) ": ";font-weight:700;color:var(--lr-text)}
+}
+
+/* launch video on the MCP Directory story */
+body.learn .l-video{margin:20px auto;max-width:360px}body.learn .l-video video{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:16px;background:#eceef3}body.learn .l-video figcaption{font-size:14px;line-height:20px;text-align:center;margin-top:8px;opacity:.78}

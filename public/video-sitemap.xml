@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<url>
+  <loc>https://orkr.app/learn/mcp-directory-apps-your-ai-agents-can-use/</loc>
+  <video:video>
+    <video:thumbnail_loc>https://orkr.app/learn/mcp-directory-apps-your-ai-agents-can-use/launch-poster.jpg</video:thumbnail_loc>
+    <video:title>ORKr MCP Directory launch</video:title>
+    <video:description>ORKr&#39;s MCP Directory lists apps with MCP servers your AI agents can use. Builders who list a working MCP get 50% off ORKr for 12 months.</video:description>
+    <video:content_loc>https://orkr.app/learn/mcp-directory-apps-your-ai-agents-can-use/launch.mp4</video:content_loc>
+    <video:duration>2</video:duration>
+    <video:publication_date>2026-12-11</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
+</url>
+</urlset>

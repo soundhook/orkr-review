@@ -1,0 +1,6 @@
+import fs from "node:fs";
+const KEY = fs.readFileSync("/workspace/golfkit/.secrets/api.key", "utf8").trim();
+let id = 1; const rpc = async (method, params) => { const r = await fetch("https://api.golfkit.dev/mcp", { method: "POST", headers: { Authorization: "Bearer " + KEY, "Content-Type": "application/json", Accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: id++, method, params }) }); const t = await r.text(); try { return JSON.parse(t); } catch (e) { const m = t.match(/^data: (.*)$/m); return JSON.parse(m[1]); } };
+await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "probe", version: "1" } });
+const tl = await rpc("tools/list", {});
+for (const t of tl.result.tools) if (/^(search_courses|list_tees|get_course|get_tee|get_tee_rating|get_course_handicap|get_tee_scorecard|list_holes|get_hole|get_tee_boxes|get_green_distances|get_hazard_distances|recommend_tee)$/.test(t.name)) console.log(t.name, "|", (t.description || "").slice(0, 160).replace(/\n/g, " "), "|", JSON.stringify(t.inputSchema.properties ? Object.fromEntries(Object.entries(t.inputSchema.properties).map(([k, v]) => [k, v.type + (v.enum ? ":" + v.enum.join("/") : "")])) : {}), "req", JSON.stringify(t.inputSchema.required || []));

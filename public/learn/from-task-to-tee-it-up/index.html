@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#EEF3FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF3FF">
+<meta name="application-name" content="ORKr">
+<meta name="apple-mobile-web-app-title" content="ORKr">
+<link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<link rel="icon" href="../../favicon.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2" sizes="180x180">
+<link rel="manifest" href="../../site.webmanifest?v=2">
+<title>From Task to Tee It Up: a golf app with GolfKit MCP | ORKr</title>
+<meta name="description" content="From task to tee it up: add one ORKr task, set your Grok or Claude bot on it, and let it build your own golf app with the GolfKit MCP. Then play, and check it off.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://orkr.app/learn/from-task-to-tee-it-up/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ORKr">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="From Task to Tee It Up | ORKr Learn">
+<meta property="og:description" content="From task to tee it up: add one ORKr task, set your Grok or Claude bot on it, and let it build your own golf app with the GolfKit MCP. Then play, and check it off.">
+<meta property="og:url" content="https://orkr.app/learn/from-task-to-tee-it-up/">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta property="og:image" content="https://orkr.app/learn/from-task-to-tee-it-up/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORKESTRATE: From Task to Tee It Up">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From Task to Tee It Up | ORKr Learn">
+<meta name="twitter:description" content="From task to tee it up: add one ORKr task, set your Grok or Claude bot on it, and let it build your own golf app with the GolfKit MCP. Then play, and check it off.">
+<meta name="twitter:image" content="https://orkr.app/learn/from-task-to-tee-it-up/og.png">
+<meta name="twitter:image:alt" content="ORKESTRATE: From Task to Tee It Up">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../learn/learn.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From Task to Tee It Up","description":"From task to tee it up: add one ORKr task, set your Grok or Claude bot on it, and let it build your own golf app with the GolfKit MCP. Then play, and check it off.","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Organization","name":"ORKr","url":"https://orkr.app"},"publisher":{"@type":"Organization","name":"ORKr","url":"https://orkr.app"},"mainEntityOfPage":"https://orkr.app/learn/from-task-to-tee-it-up/","keywords":"Creative, Tools","image":"https://orkr.app/learn/from-task-to-tee-it-up/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ORKr","item":"https://orkr.app/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://orkr.app/learn/"},{"@type":"ListItem","position":3,"name":"From Task to Tee It Up","item":"https://orkr.app/learn/from-task-to-tee-it-up/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the GolfKit MCP?","acceptedAnswer":{"@type":"Answer","text":"GolfKit (golfkit.dev), by Jacob Safar, is an MCP that gives an AI agent golf course data, such as course search, tees, scorecards, hole distances and hazards. An agent connected to it can use that data to build a golf app."}},{"@type":"Question","name":"Do I need to know how to code to make a golf app this way?","acceptedAnswer":{"@type":"Answer","text":"No. You write one task in plain words that says what the app should do, set your Grok or Claude bot on it, and check what comes back. Your bot does the building on your own subscription."}},{"@type":"Question","name":"What does the Golf Organizer do?","acceptedAnswer":{"@type":"Answer","text":"It plans a round at any course. You search for your course, pick your tee, and get a hole by hole plan with distances, bunkers and the wind at your tee time. Then you keep score with a one thumb round tracker that saves on your phone, even with no signal."}},{"@type":"Question","name":"What credits does a GolfKit app need to show?","acceptedAnswer":{"@type":"Answer","text":"The Golf Organizer shows these at the bottom of the page: Course data from GolfKit. Hole map data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo.com. GolfKit data is for display and is kept for no more than 24 hours."}}]}</script>
+<script defer data-domain="orkr.app" src="https://plausible.io/js/script.manual.js"></script>
+<script defer src="/plausible-orkr.js"></script>
+<script src="/theme.js"></script>
+</head>
+<body class="learn">
+<header class="top"><a class="brand" href="../../" aria-label="ORKr home"><img class="logo" src="../../orkr-logo.svg" width="22" height="22" alt="">ORKESTRATE</a><span class="lr-links"><a class="ghost small btnlink" href="../../learn/">Learn</a><a class="ghost small btnlink" href="/">Open ORKr</a></span></header>
+<main class="wrap article">
+  
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Learn</a> <span aria-hidden="true">/</span> <span>Creative</span></nav>
+  <h1>From Task to Tee It Up</h1>
+  <div class="l-answer" role="note" aria-label="Short answer"><p><strong>Short answer:</strong> To make your own golf app, add one task in ORKr that describes it, connect your Grok or Claude bot to ORKr, and tap Set an agent on the task. Your bot builds the app with the GolfKit MCP: course search, tee pick, hole by hole distances and bunkers, the wind at your tee time, and a one thumb round tracker. Use it on the course, then give the task your OK and check it off.</p></div>
+  <p class="lead">One task in ORKr can turn into an app you use on the golf course. You write the task, set your own Grok or Claude bot on it, and the bot builds the app with the GolfKit MCP. You play your round with it, look over what came back, and check the task off.</p>
+  <h3>The real build behind this story</h3>
+  <p class="lead">This story follows a real build. Johnny added one task in ORKr, &quot;Create A Golf App Using Golf Kit MCP&quot;. Grok took the task and built the <a href="https://orkr.app/golf/organizer/">Golf Organizer</a>, a hole by hole plan and round tracker for any course, using the GolfKit MCP from <a href="https://golfkit.dev/" target="_blank" rel="noopener noreferrer">golfkit.dev</a> by Jacob Safar (@jacobsafar on X). On Sunday, December 13, 2026, Johnny used it at Oak Creek in Irvine. On hole 8, a par 4 of 322 yards, he made a birdie 3 with a pitching wedge and one putt, and he was 33 through 8 holes. Then he checked the task off in ORKr.</p>
+  <p class="lead">You can follow the same path for your own golf app, or for any small app an MCP can supply the data for. The six steps below go in order: add a task, connect your bot, set the bot on the task, let it build, use it on the course, and give it your OK.</p>
+  <p class="meta d">Last reviewed <time datetime="2026-12-14">December 14, 2026</time> · 6 steps · <span class="tag">Creative</span> <span class="tag">Tools</span></p>
+  <div class="l-share" role="group" aria-label="Share this story">
+    <a class="l-share-btn" href="https://x.com/intent/post?text=From%20Task%20to%20Tee%20It%20Up&amp;url=https%3A%2F%2Forkr.app%2Flearn%2Ffrom-task-to-tee-it-up%2F%3Futm_source%3Dx" target="_blank" rel="noopener noreferrer" aria-label="Share on X, opens in a new tab"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.4 1.6h2.1L9.7 7.1 16 14.4h-4.7L7.6 9.8 3.2 14.4H1l5.5-6.2L0 1.6h4.8l3.2 4.3 4.4-4.3zm-.7 11.5h1.2L4.4 2.8H3.1l8.6 10.3z"/></svg><span>Share on X</span></a>
+    <a class="l-share-btn" href="mailto:?subject=From%20Task%20to%20Tee%20It%20Up&amp;body=I%20thought%20you%20might%20like%20this%20story%20from%20ORKr%20Learn.%0A%0Ahttps%3A%2F%2Forkr.app%2Flearn%2Ffrom-task-to-tee-it-up%2F" aria-label="Email this story"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.3 4.1 L8 8.4 L13.7 4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email</span></a>
+    <button type="button" class="l-share-btn" data-share="copy" data-url="https://orkr.app/learn/from-task-to-tee-it-up/" aria-label="Copy link"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.2V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6A1.2 1.2 0 0 0 3.7 10.5H5.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Copy link</span></button>
+    <button type="button" class="l-share-btn" data-share="native" data-title="From Task to Tee It Up" data-text="From Task to Tee It Up" data-url="https://orkr.app/learn/from-task-to-tee-it-up/" hidden aria-label="Share"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.4v7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.1 5.1 L8 2.3 L10.9 5.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 8.2v3.6A1.6 1.6 0 0 0 4.8 13.4h6.4A1.6 1.6 0 0 0 12.8 11.8V8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Share</span></button>
+  </div>
+  <a class="primary big btnlink start-btn" href="../../">Start a plan in ORKr</a>
+  <ol class="l-steps">
+    
+    <li class="card l-step" id="step-1">
+      <span class="num" aria-hidden="true">1</span>
+      <div>
+        <h2>How do you start a golf app with one ORKr task?</h2>
+        <p>Time: about 2 minutes. Who: you.</p>
+  <p>Needs: ORKr open on Plan, in your browser or on your phone.</p>
+  <p>Open <a href="/?view=plan">Plan</a> in ORKr and tap Add a task. Type what you want built, in plain words, and say what the app should do. You do not need to pick a goal.</p>
+  <p>Here is a sample task you can copy and change:</p>
+  <p>Create a golf app using GolfKit MCP. Make a page I can open on my phone that finds my course, lets me pick my tee, and shows a hole by hole plan with distances and bunkers and the wind at my tee time. Add a round tracker I can use with one thumb that saves on my phone. Show the GolfKit credits on the page. Report back on this task when it is ready.</p>
+  <p>Add the course you play, your tees, or anything else you care about, like a score to beat.</p>
+  <p>Checkpoint: one task on your plan that describes the golf app you want.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        <div class="l-prompt"><div class="row-between"><span class="label">Prompt</span><button type="button" class="copy" data-copy="p0">Copy</button></div><pre id="p0">Create a golf app using GolfKit MCP. Make a page I can open on my phone that finds my course, lets me pick my tee, and shows a hole by hole plan with distances and bunkers and the wind at my tee time. Add a round tracker I can use with one thumb that saves on my phone. Show the GolfKit credits on the page. Report back on this task when it is ready.</pre></div>
+      </div>
+    </li>
+    <li class="card l-step" id="step-2">
+      <span class="num" aria-hidden="true">2</span>
+      <div>
+        <h2>How do you connect your Grok or Claude bot to ORKr?</h2>
+        <p>Time: about 5 minutes, once. Who: you.</p>
+  <p>Needs: your own Grok or Claude account.</p>
+  <p>Skip this step if your bot is already connected.</p>
+  <p>For Grok Bot on iPhone, the path Johnny used was:</p><ol><li>In Grok Bot, tap Add Connectors.</li><li>Scroll to the bottom, to Custom Connectors, and tap Custom Connector.</li><li>Enter a name and the Server URL https://orkr.app/mcp.</li><li>Tap Add Connector.</li></ol>
+  <p>In ORKr, the Connect Grok form on the task or on <a href="/?view=agents">Agents</a> shows the same steps: tap Copy the Server URL, tap Add Connectors, scroll to the bottom and tap Custom Connector, name it ORKr and paste the Server URL, then tap Add Connector.</p>
+  <p>For Claude, tap Connect Claude in ORKr. Claude opens with the Name and Server URL filled in. Tap Add, then Connect.</p>
+  <p>Connecting is the step that lets your bot see the tasks you set for it. ORKr shows a bot as connected after it makes a real call to ORKr.</p>
+  <p>Checkpoint: your bot shows as connected on Agents.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        
+      </div>
+    </li>
+    <li class="card l-step" id="step-3">
+      <span class="num" aria-hidden="true">3</span>
+      <div>
+        <h2>How do you set your bot on the task?</h2>
+        <p>Time: about 1 minute. Who: you.</p>
+  <p>Needs: the task from step 1, and your connected bot.</p>
+  <p>On the task, tap Set an agent and pick your Grok or Claude bot. The task now belongs to that bot, and it does the work on your own subscription.</p>
+  <p>If your bot is not connected yet, Connect Grok stays on that row, so you can connect it from the task.</p>
+  <p>Checkpoint: the task shows your bot&#39;s name instead of Set an agent.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        
+      </div>
+    </li>
+    <li class="card l-step" id="step-4">
+      <span class="num" aria-hidden="true">4</span>
+      <div>
+        <h2>What does your bot build with the GolfKit MCP?</h2>
+        <p>Time: the bot does the work. Who: your bot.</p>
+  <p>Needs: the GolfKit MCP connected to your bot. GolfKit is at <a href="https://golfkit.dev/" target="_blank" rel="noopener noreferrer">golfkit.dev</a>.</p>
+  <p>The bot picks up the task, and the task shows it is working. For Johnny&#39;s build, Grok used GolfKit for the course search, the tee pick, hole by hole distances and bunkers, and the plan for each hole. The wind at the tee time comes from Open-Meteo, and each hole is marked into, down, or across the wind. Then it added a round tracker you can use with one thumb.</p>
+  <p>The finished app, the Golf Organizer, lets you search for any course, pick your tee, add your handicap index and driver carry, and tap Make my plan. Each hole gets a short note: where the trouble is from your tee, how far is left, and which holes leave a long iron.</p>
+  <p>GolfKit asks for its credits on any page that shows its data, and asks that its data be shown and not stored for more than 24 hours. The Golf Organizer shows them at the bottom of the page: Course data from GolfKit. Hole map data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo.com. Ask your bot to keep the same credits, and the 24 hour limit, in your app.</p>
+  <p>When the bot finishes, the task says so, like &quot;Grok finished. Your OK.&quot;, and the result waits on the task.</p>
+  <p>Checkpoint: the bot reports back with a link to your golf app, and the task waits for your OK.</p>
+        <div class="tl-tags"><span class="tag agent-tag">Your bot does it, you check</span></div>
+        
+        <div class="l-prompt"><div class="row-between"><span class="label">Prompt</span><button type="button" class="copy" data-copy="p3">Copy</button></div><pre id="p3">Use the ORKr connector to find your task: Create a golf app using GolfKit MCP. Use the GolfKit MCP for the course search, tees, scorecard, hole distances and hazards. Show the wind at the tee time. Add a one thumb round tracker that saves on the phone. Put these credits on the page: Course data from GolfKit. Hole map data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo.com. Keep GolfKit data for no more than 24 hours. Report back on the task with the link when it is ready, and wait for my OK.</pre></div>
+      </div>
+    </li>
+    <li class="card l-step" id="step-5">
+      <span class="num" aria-hidden="true">5</span>
+      <div>
+        <h2>How do you use your golf app on the course?</h2>
+        <p>Time: your round. Who: you.</p>
+  <p>Needs: your phone, and your golf app open in the browser.</p>
+  <p>Before the round, find your course, pick your tee, and tap Make my plan. Read the hole by hole plan, including the wind at your tee time.</p>
+  <p>During the round, use the tracker. On each hole, tap your score, fairway, green, approach club, putts, and penalty strokes. It saves on your phone after every tap, even with no signal.</p>
+  <p>On Sunday at Oak Creek, Johnny tracked his round this way. Hole 8 is a par 4 of 322 yards. He hit the fairway and the green, used a pitching wedge for his approach, and made one putt for a birdie 3. Through 8 holes he was 33.</p>
+  <p>When you finish, you can send the round to your ORKr goal as a note, or copy it.</p>
+  <figure class="l-shot" style="margin:16px auto;max-width:560px"><img src="hole-8-birdie.webp" alt="Two real frames from Johnny&#x27;s round on hole 8 at Oak Creek. Left: the Hole 8, par 4, 322 yd header, score 3, fairway hit, green hit, PW approach. Right: the same hole scrolled down, PW approach, 1 putt, and a round summary of 33 after 8 holes." width="1776" height="1912" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px"><figcaption class="d small" style="text-align:center;margin-top:8px">Johnny&#39;s tracker on hole 8 at Oak Creek, Sunday, December 13, in two frames from his recording: the Hole 8, par 4, 322 yd header with the PW approach, then the same hole scrolled down with 1 putt and 33 after 8 holes.</figcaption></figure>
+        <p>Checkpoint: your round is tracked, hole by hole.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        
+      </div>
+    </li>
+    <li class="card l-step" id="step-6">
+      <span class="num" aria-hidden="true">6</span>
+      <div>
+        <h2>How do you give the task your OK and check it off?</h2>
+        <p>Time: about 2 minutes. Who: you.</p>
+  <p>Needs: the task in ORKr, waiting for your OK.</p>
+  <p>Open the task and look at what your bot built. Open the app on your phone and try it the way you would on the course.</p>
+  <p>If it is right, tap Looks good, done. The task is checked off and moves to Done today. If something is off, tap Change this and tell your bot what to change.</p>
+  <p>After his round, Johnny checked off &quot;Create A Golf App Using Golf Kit MCP&quot;. His screen showed &quot;Done. 17 tasks checked off today.&quot; He later shared the build on X: <a href="https://x.com/ORKRAPP/status/2132490007084736728" target="_blank" rel="noopener noreferrer">the Golf Organizer video post</a>.</p>
+  <figure class="l-shot" style="margin:16px auto;max-width:320px"><img src="task-checked-off.webp" alt="ORKr on Johnny&#x27;s iPhone: the task Create A Golf App Using Golf Kit MCP is checked off, with the banner Done. 17 tasks checked off today." width="622" height="340" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px"><figcaption class="d small" style="text-align:center;margin-top:8px">The task checked off in ORKr: &quot;Done. 17 tasks checked off today.&quot;</figcaption></figure>
+        <p>Checkpoint: the task is checked off and shows in Done today.</p>
+        <div class="tl-tags"><span class="tag agent-tag">You do this</span></div>
+        
+        
+      </div>
+    </li>
+  </ol>
+  <section class="card l-faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2><h3>What is the GolfKit MCP?</h3><p>GolfKit (golfkit.dev), by Jacob Safar, is an MCP that gives an AI agent golf course data, such as course search, tees, scorecards, hole distances and hazards. An agent connected to it can use that data to build a golf app.</p><h3>Do I need to know how to code to make a golf app this way?</h3><p>No. You write one task in plain words that says what the app should do, set your Grok or Claude bot on it, and check what comes back. Your bot does the building on your own subscription.</p><h3>What does the Golf Organizer do?</h3><p>It plans a round at any course. You search for your course, pick your tee, and get a hole by hole plan with distances, bunkers and the wind at your tee time. Then you keep score with a one thumb round tracker that saves on your phone, even with no signal.</p><h3>What credits does a GolfKit app need to show?</h3><p>The Golf Organizer shows these at the bottom of the page: Course data from GolfKit. Hole map data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo.com. GolfKit data is for display and is kept for no more than 24 hours.</p></section>
+  <section class="card l-outro" aria-labelledby="short-version"><h2 id="short-version">The short version</h2><p>From task to tee it up takes six steps: add one task, connect your Grok or Claude bot, set it on the task, let it build your golf app with the GolfKit MCP, use it on the course, and give it your OK. You write the task and check the result. Your bot does the building, on your own subscription.</p>
+  <p>Try the app from this story, the <a href="https://orkr.app/golf/organizer/">Golf Organizer</a>, to see what one task can turn into. To see more apps your agents can use, read <a href="https://orkr.app/learn/mcp-directory-apps-your-ai-agents-can-use/">The MCP Directory: apps your AI agents can use</a>.</p>
+  <p>ORKr is a planner for your goals and the agents you connect. It does not do the work itself, and it does not send texts or emails.</p><p class="d small"><b>Sources</b></p><p class="d small"><a href="https://golfkit.dev/" target="_blank" rel="noopener noreferrer">GolfKit</a></p><p class="d small"><a href="https://orkr.app/golf/organizer/" target="_blank" rel="noopener noreferrer">Golf Organizer on ORKr</a></p><p class="d small"><a href="https://x.com/ORKRAPP/status/2132490007084736728" target="_blank" rel="noopener noreferrer">The build on X, with the video</a></p><p class="d small"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap copyright</a></p><p class="d small"><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p><p class="d small">Course data from GolfKit (golfkit.dev). Hole map data © OpenStreetMap contributors (ODbL). Weather data by Open-Meteo.com. GolfKit data is for display and is kept for no more than 24 hours. ORKr is independent and not affiliated with GolfKit, Jacob Safar, xAI, Anthropic, OpenAI, Google, or any AI provider. Your bot does the building on your own subscription, and you check the result. Features change, so check each tool&#39;s own site.</p>
+    <a class="primary big btnlink start-btn" href="../../">Start a plan in ORKr</a>
+    <div class="l-share" role="group" aria-label="Share this story">
+    <a class="l-share-btn" href="https://x.com/intent/post?text=From%20Task%20to%20Tee%20It%20Up&amp;url=https%3A%2F%2Forkr.app%2Flearn%2Ffrom-task-to-tee-it-up%2F%3Futm_source%3Dx" target="_blank" rel="noopener noreferrer" aria-label="Share on X, opens in a new tab"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12.4 1.6h2.1L9.7 7.1 16 14.4h-4.7L7.6 9.8 3.2 14.4H1l5.5-6.2L0 1.6h4.8l3.2 4.3 4.4-4.3zm-.7 11.5h1.2L4.4 2.8H3.1l8.6 10.3z"/></svg><span>Share on X</span></a>
+    <a class="l-share-btn" href="mailto:?subject=From%20Task%20to%20Tee%20It%20Up&amp;body=I%20thought%20you%20might%20like%20this%20story%20from%20ORKr%20Learn.%0A%0Ahttps%3A%2F%2Forkr.app%2Flearn%2Ffrom-task-to-tee-it-up%2F" aria-label="Email this story"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.3 4.1 L8 8.4 L13.7 4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Email</span></a>
+    <button type="button" class="l-share-btn" data-share="copy" data-url="https://orkr.app/learn/from-task-to-tee-it-up/" aria-label="Copy link"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.2" y="5.2" width="8" height="8" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 5.2V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6A1.2 1.2 0 0 0 3.7 10.5H5.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Copy link</span></button>
+    <button type="button" class="l-share-btn" data-share="native" data-title="From Task to Tee It Up" data-text="From Task to Tee It Up" data-url="https://orkr.app/learn/from-task-to-tee-it-up/" hidden aria-label="Share"><svg class="l-share-ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.4v7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.1 5.1 L8 2.3 L10.9 5.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 8.2v3.6A1.6 1.6 0 0 0 4.8 13.4h6.4A1.6 1.6 0 0 0 12.8 11.8V8.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Share</span></button>
+  </div>
+    <p class="d small">Agents draft. You approve, post, send, book, and pay. Keep passwords, card numbers, and codes out of every chat.</p></section>
+  <section class="card l-sec l-mcp-dir" aria-labelledby="mcp-dir-h"><h2 id="mcp-dir-h">Built an app with an MCP server?</h2><p>If you built an app that has an MCP server, you can add it to the <a href="https://orkr.app/builders/">ORKr MCP Directory</a>, where people look for apps their AI agents can use. To add yours, fill in the <a href="https://orkr.app/builders/list/">List your app</a> form. A listing shows in the directory once ORKr has checked that its MCP server answers.</p></section>
+  <nav class="card l-related" aria-labelledby="related-h"><h2 id="related-h">Related guides</h2><ul data-related="mcp-directory-apps-your-ai-agents-can-use,how-to-manage-multiple-ai-agents,make-a-roblox-game-with-ai-agents"><li><a href="../mcp-directory-apps-your-ai-agents-can-use/">The MCP Directory: apps your AI agents can use</a></li><li><a href="../how-to-manage-multiple-ai-agents/">How to manage multiple AI agents: one plan, due dates, a review</a></li><li><a href="../make-a-roblox-game-with-ai-agents/">Plan a Roblox game overnight, then build it with Roblox Build</a></li></ul></nav>
+</main>
+<footer class="foot"><p class="wl-learn"><a href="/">Open the ORKr web app</a>. It works in any browser. <a href="/pricing/">Pricing</a>. <a href="/builders/">MCP Directory</a>. <a href="/waitlist">Get the iPhone app when it's out</a>.</p><p>ORKr is an independent tool, not made by or affiliated with xAI, Anthropic, Google, InstaClaw, or any AI provider. Tool notes are general descriptions, not endorsements. Features change fast, so check each tool's own site.</p></footer>
+<script src="../../learn/learn.js"></script>
+</body>
+</html>

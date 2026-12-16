@@ -1,0 +1,12 @@
+import { launch, ctxFor } from "./cards/brief-lib.mjs";
+const BASE="http://127.0.0.1:23471";
+const b = await launch("webkit"); const ctx = await ctxFor(b, "webkit", "phone", "light", BASE); const p = await ctx.newPage(); const W=(m)=>p.waitForTimeout(m);
+await p.goto(BASE+"/",{waitUntil:"load"}); await W(1000);
+await p.fill("#sx-goal-text","ORKestrate"); await p.locator("button",{hasText:/^Add Task or Goal$/}).first().click(); await W(500);
+await p.fill("#sx-task-text","Find 3 bounce houses under $300"); const r=p.locator("input[name=goal]"); if (await r.count()>1) await r.nth(1).check();
+await p.locator("button",{hasText:/^Add task$/}).first().click(); await W(900);
+const rows=p.locator(".sx-pick-row"); console.log("rows", await rows.allInnerTexts());
+await rows.filter({hasText:/Grok bot/}).first().click(); await W(800);
+console.log(await p.locator(".sx-gw button").allInnerTexts());
+await p.screenshot({path:"work/dbg-wk.png"});
+await b.close();

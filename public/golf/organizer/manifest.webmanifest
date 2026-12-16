@@ -1,0 +1,16 @@
+{
+  "id": "/golf/organizer/",
+  "name": "ORKr Golf Organizer",
+  "short_name": "Golf Organizer",
+  "description": "Plan a round at any course, hole by hole, and keep score with one thumb.",
+  "start_url": "/golf/organizer/?utm_source=homescreen",
+  "scope": "/golf/organizer/",
+  "display": "standalone",
+  "background_color": "#1A2922",
+  "theme_color": "#1A2922",
+  "icons": [
+    { "src": "/golf/organizer/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/golf/organizer/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/golf/organizer/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

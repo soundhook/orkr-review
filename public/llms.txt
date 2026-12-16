@@ -1,0 +1,75 @@
+# ORKr
+
+> The planner app that helps you manage your AI agents, so you get more done and save time.
+
+ORKr is a planner, not an agent. You keep your goals and tasks in ORKr and give each task to one of your own AI agents, such as Grok Bot, InstaClaw or Claude. The agent does the work on your own subscription. ORKr holds the plan, assigns the jobs, keeps each prompt and due date, and records what the agent reports back. You review each result right on its task in Today. ORKr never does the work itself and does not send texts or emails.
+
+The app has two tabs: Plan and Agents. Agent results come back to the task in Today on Plan, where a finished task says "Grok finished. Your OK." and you tap Looks good, done. Agents connect through a remote MCP server at https://orkr.app/mcp with exactly five tools. Connecting needs a sign-in approval (OAuth) or a personal key made inside your own ORKr account. There is no shared public key.
+
+Pricing: $9.99 a month or $99.99 a year. Monthly starts with a 7-day free trial. Cancel before the trial ends and you pay nothing. Public launch: December 9, 2026.
+
+## Product
+
+- [ORKr web app](https://orkr.app/): Open the planner. Set goals, add tasks, set an agent on each task, copy the prompt, and review results on each task in Today.
+- [Pricing and features](https://orkr.app/pricing/): $9.99 a month or $99.99 a year, a 7-day free trial on monthly, every feature, and a short FAQ.
+- [MCP Directory](https://orkr.app/builders/): Apps with an MCP server that ORKr checked (initialize and tools/list), each with steps to connect it to Grok or Claude. Builders list their own apps at https://orkr.app/builders/list/ and get 50% off ORKr for 12 months when the MCP passes.
+- [Support, billing and cancelling](https://orkr.app/support/): Prices, the free trial, how to cancel, refunds, and how to contact the ORKr team.
+- [Privacy](https://orkr.app/privacy/): How ORKr handles your data.
+- [Build your 2027 plan](https://orkr.app/learn/build-your-2027-plan/): A free tool with no sign-up. Type one goal and get a weekly plan, a month by month outline, and a prompt for your AI agent.
+
+## Connect your agents (MCP)
+
+- MCP endpoint: https://orkr.app/mcp (Streamable HTTP, POST JSON-RPC). It needs auth. Use an OAuth sign-in approval from a supported app such as Grok or Claude, or send a personal key as `Authorization: Bearer <key>`. Make the key in ORKr under Agents, Set an agent, Another app.
+- [OAuth protected resource metadata](https://orkr.app/.well-known/oauth-protected-resource/mcp): For MCP clients that sign in with OAuth.
+- [OAuth authorization server metadata](https://orkr.app/.well-known/oauth-authorization-server): Authorization code with PKCE.
+
+The five MCP tools. They only read and write the user's plan. None of them call an AI model, send a message, buy, book or post.
+
+- `list_goals`: List the user's active goals and this week's Big 3. Read only.
+- `get_next_task`: Return the next task the user set to this connection, with its goal, prompt and due date. Returns nothing unless the user turned on Can take tasks for that agent.
+- `report_status`: Report progress on a task: working, check, redo or done, plus a short result for the user to review.
+- `add_note`: Add a note on a goal, a task or the plan. An agent can also suggest a follow-up task or a plan that the user accepts with one tap.
+- `ask_user`: Ask the person one short question on a task the agent is working, with 2 to 4 answer buttons. ORKr shows the question on the task, and the answer the person taps comes back to the agent.
+
+## Learn: guides for managing AI agents
+
+- [Learn index](https://orkr.app/learn/): All ORKr guides.
+- [ORKr vs Todoist for managing AI agents](https://orkr.app/learn/orkr-vs-todoist-for-managing-ai-agents/): ORKr vs Todoist, compared fairly for managing AI agents. Sources checked December 11, 2026.
+- [ORKr vs Motion: two AI planners compared](https://orkr.app/learn/orkr-vs-motion-ai-planner/): ORKr vs Motion, compared fairly. Sources checked December 11, 2026.
+- [ORKr vs Notion for managing AI agents](https://orkr.app/learn/orkr-vs-notion-for-managing-ai-agents/): ORKr vs Notion for managing AI agents, compared fairly. Sources checked December 11, 2026.
+- [How to manage multiple AI agents: one plan, due dates, a review](https://orkr.app/learn/how-to-manage-multiple-ai-agents/): Give every task one owner and a due date, and review results in one place.
+- [An AI goal planner where your agents do the groundwork](https://orkr.app/learn/ai-goal-planner-your-agents-do-the-groundwork/): Your own agents do the research and drafts toward a goal, and you check the results.
+- [How to set up an AI team that works](https://orkr.app/learn/how-to-set-up-an-ai-team-that-works/): One job per bot, a clear brief, a separate checker, and a person who approves what goes out.
+- [How to give always-on AI agents a plan to follow](https://orkr.app/learn/how-to-give-always-on-ai-agents-a-plan-to-follow/): Direct day, week, month and big goals across your fleet, then review the work.
+- [Plan overnight work and review what your agents finished](https://orkr.app/learn/work-while-you-sleep-overnight-ai-agent-routines/): Safe overnight routines for research, drafts and summaries, reviewed over coffee.
+- [Plan your day: the Pomodoro Technique, modernized](https://orkr.app/learn/plan-your-day-with-ai-agents-so-they-dont-sit-idle/): Turn the day's plan into clear tasks so no agent sits idle.
+- [Plan your week and month, and connect agents to your goals](https://orkr.app/learn/plan-your-week-and-month-with-a-fleet-of-ai-agents/): Break a month into weeks and weeks into agent-sized tasks.
+- [Agent Maxxing: your agent needs a better boss](https://orkr.app/learn/agent-maxxing-your-agent-needs-a-better-boss/): Onboard agents like a new hire and give jobs that end in a result.
+- [Your AI subscription is a gym membership you barely use](https://orkr.app/learn/your-ai-subscription-is-a-gym-membership-you-barely-use/): Why a paid agent with no plan sits unused, and how a plan fixes it.
+- [Grok University gets you directing agents. Then manage the fleet](https://orkr.app/learn/grok-university-then-manage-the-fleet/): Keep a fleet on task after you learn to direct agents.
+- [How to keep your New Year's resolutions with an AI agent and a plan](https://orkr.app/learn/how-to-keep-your-new-years-resolutions-with-an-ai-agent-and-a-plan/): How to keep your New Year's resolutions: turn one resolution into small weekly tasks, let an AI agent do the groundwork, and review progress once a week.
+- [I Made Something Amazing. Now What? A Lesson Plan to Get Users](https://orkr.app/learn/how-to-get-users-for-your-app-a-lesson-plan/): How to get users for your app: making it with AI is the easy part. Ten lessons on defining your user, Google, AI agents, stories, and the boring daily work.
+- [Grok Bot task manager: one plan for every job your bot runs](https://orkr.app/learn/grok-bot-task-manager-one-plan-for-every-bot/): A Grok Bot task manager keeps one plan for your bot: set it on each task, add a due date, and review what it reports in one place. Steps and prompts.
+- [2027 goals: break them into weekly tasks and get your time back](https://orkr.app/learn/2027-goals-break-them-into-weekly-tasks/): Set your 2027 goals, break each one into weekly tasks, and let your AI agents build the plan and the drafts, so you approve less and get your time back.
+- [You are the bottleneck: one list of what your agents need from you](https://orkr.app/learn/you-are-the-bottleneck-one-list-for-your-agents/): You are the bottleneck when every agent waits on your OK. Put what each one needs from you on one list, clear it in order, and get your time back.
+- [Goals for 2027 ideas: pick three and plan the first week with agents](https://orkr.app/learn/goals-for-2027-ideas-pick-three-and-plan-the-first-week/): Goals for 2027 ideas and examples by area. Pick three: one to grow, one to learn, one for time back. Your AI agents build the plan for week one.
+- [Weekly review template for your AI agents: get your time back](https://orkr.app/learn/weekly-review-template-for-your-ai-agents/): A weekly review template for a team of AI agents: what came back, what waits on you, what went quiet, and what to hand off next, so you get your time back.
+- [From Task to Tee It Up](https://orkr.app/learn/from-task-to-tee-it-up/): From task to tee it up: add one ORKr task, set your Grok or Claude bot on it, and let it build your own golf app with the GolfKit MCP. Then play, and check it off.
+- [Learn a skill in 30 days with an AI agent and a plan](https://orkr.app/learn/learn-a-skill-in-30-days-with-an-ai-agent-and-a-plan/): How to learn a skill in 30 days: one finish line, a short session each day, an AI agent that finds the lessons and sets up practice, and a Sunday check.
+- [Write a to-do list before bed to fall asleep faster](https://orkr.app/learn/write-a-to-do-list-before-bed-to-fall-asleep-faster/): A 2018 Baylor sleep lab study found people who wrote a to-do list before bed fell asleep about 9 minutes faster. What it found, and how daytime planning helps.
+- [Building isn't the moat anymore: distribution is the game](https://orkr.app/learn/building-isnt-the-moat-distribution-is-the-game/): About 390,000 new apps and games hit the App Store in Q3 2026, a record. Five ways to get your app noticed anyway, with AI agents doing the daily distribution work.
+- [Connect Grok Bot to ORKr](https://orkr.app/learn/connect-grok-bot-to-orkr/): The easy way to connect Grok Bot to ORKr: App Connector walks you through it one big button at a time. Or follow the steps yourself.
+- [How to assign tasks to Claude and Grok and track what they report back](https://orkr.app/learn/assign-tasks-to-claude-and-grok-and-track-what-they-report-back/): Put every task in one planner, set each one to Claude or Grok, and read what each agent reports back on the same task. Five steps in ORKr.
+- [AI goal planner where agents do the work](https://orkr.app/learn/ai-goal-planner-where-agents-do-the-work/): An AI goal planner where agents do the work holds your goals, hands each task to your own AI agent, and shows you what came back for your OK. Five steps.
+
+## Optional
+
+- [Less screen time, more IRL: let your agents do the busywork](https://orkr.app/learn/less-screen-time-more-irl-with-ai-agents/): Hand the screen work to your own bot and spend the time away from the screen.
+- [Plan a Roblox game overnight, then build it with Roblox Build](https://orkr.app/learn/make-a-roblox-game-with-ai-agents/): An agent writes the prompts overnight and you build and share.
+- [Research your family history and draw the family tree](https://orkr.app/learn/research-your-family-history-and-draw-the-family-tree/): Plan genealogy research and check the family tree that comes back.
+- [New Year resolutions: you are not thinking big enough](https://orkr.app/learn/new-year-resolutions-you-are-not-thinking-big-enough/): Direct a fleet of agents at one big goal.
+- [The tools got cheaper. Directing them is the job.](https://orkr.app/learn/the-tools-got-cheaper-directing-them-is-the-job/): Organizing agents and checking their work is what stays valuable.
+- [What should kids study in the age of superintelligence?](https://orkr.app/learn/what-should-kids-study-in-the-age-of-superintelligence/): A calm parent guide.
+- [Sitemap](https://orkr.app/sitemap.xml): Every public page.
+- [New builders: list your MCP and get found](https://orkr.app/learn/new-builders-list-your-mcp/): How the MCP Directory and the founder offer work.
+- [The MCP Directory: apps your AI agents can use](https://orkr.app/learn/mcp-directory-apps-your-ai-agents-can-use/): Which apps are listed in the MCP Directory, how to connect one to Grok or Claude, and how to use it on an ORKr task.

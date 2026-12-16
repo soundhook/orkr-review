@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" class="o-simple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<style>
+/* First paint: brand only. Hide classic chrome before JS. Explicit colors, not simple.css variables. */
+html.o-simple,html.o-simple body{background:#F4F6F8!important;color:#0A0B0D}
+@media (prefers-color-scheme:dark){
+  html.o-simple,html.o-simple body{background:#0A0B0D!important;color:#F3F5F8}
+}
+html.o-simple body>header.top,
+html.o-simple body>nav.tabs,
+html.o-simple body>main.wrap,
+html.o-simple body>footer.foot{display:none!important}
+#sx-boot{display:none}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip):not(:has(#sx)) #sx-boot{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  position:fixed;inset:0;z-index:9999;margin:0;
+  background:#F4F6F8;color:#0A0B0D;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip):not(:has(#sx)) #sx-boot>img[src*="orkr-logo"]{width:28px;height:28px;display:block;flex:none}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip):not(:has(#sx)) #sx-boot b{
+  font-size:17px;line-height:22px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:#0A0B0D
+}
+@media (prefers-color-scheme:dark){
+  html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip):not(:has(#sx)) #sx-boot{background:#0A0B0D;color:#F3F5F8}
+  html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip):not(:has(#sx)) #sx-boot b{color:#F3F5F8}
+}
+/* First-visit splash: stays on top until the app is ready, 2s, or a tap. */
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip) #sx-boot.sx-splash-full{
+  display:flex!important;align-items:stretch;justify-content:center;gap:0;
+  position:fixed;inset:0;z-index:9999;margin:0;padding:0;cursor:pointer;overflow:hidden;
+  background:#F4F2EE!important;color:#0B0D12
+}
+html.o-simple:has(#sx-boot.sx-splash-full){background:#F4F2EE!important}
+html.o-simple:has(#sx-boot.sx-splash-full) body{background:#F4F2EE!important}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip) #sx-boot.sx-splash-full>img[src*="orkr-logo"],
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip) #sx-boot.sx-splash-full>b{display:none!important}
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip) #sx-boot.sx-splash-full .sx-splash-still,
+html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip) #sx-boot.sx-splash-full .sx-splash-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;border:0
+}
+@media (prefers-color-scheme:dark){
+  html.o-simple:not(.sx-ready):not(.sx-legacy):not(.sx-splash-skip) #sx-boot.sx-splash-full{background:#0B0D12!important;color:#F3F5F8}
+  html.o-simple:has(#sx-boot.sx-splash-full){background:#0B0D12!important}
+  html.o-simple:has(#sx-boot.sx-splash-full) body{background:#0B0D12!important}
+}
+html.sx-ready #sx-boot,html.sx-legacy #sx-boot,html:not(.o-simple) #sx-boot,html.sx-splash-skip #sx-boot{display:none!important}
+html:has(#sx) #sx-boot:not(.sx-splash-full){display:none!important}
+</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://plausible.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#EEF3FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF3FF">
+<meta name="description" content="The planner app that helps you manage your AI agents, so you get more done and save time. Set a goal, stay organized, and put the best agent platforms to work.">
+<meta name="robots" content="index, follow">
+<link rel="sitemap" type="application/xml" href="https://orkr.app/sitemap.xml">
+<meta name="application-name" content="ORKr">
+<meta name="apple-mobile-web-app-title" content="ORKr">
+<meta name="msapplication-TileColor" content="#EEF3FF">
+<meta name="msapplication-TileImage" content="icon-192.png?v=2">
+<title>The planner app that helps you manage your AI agents, so you get more done and save time.</title>
+<link rel="canonical" href="https://orkr.app/">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" href="favicon.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" sizes="180x180">
+<link rel="manifest" href="site.webmanifest?v=2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORKr">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The planner app that helps you manage your AI agents, so you get more done and save time.">
+<meta property="og:description" content="The planner app that helps you manage your AI agents, so you get more done and save time. Set a goal, stay organized, and put the best agent platforms to work.">
+<meta property="og:url" content="https://orkr.app/">
+<meta property="og:image" content="https://orkr.app/og-image-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORKr smile mark and the words: The Daily Planner that helps you ORKestrate your agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The planner app that helps you manage your AI agents, so you get more done and save time.">
+<meta name="twitter:description" content="The planner app that helps you manage your AI agents, so you get more done and save time. Set a goal, stay organized, and put the best agent platforms to work.">
+<meta name="twitter:image" content="https://orkr.app/og-image-v2.png">
+<meta name="twitter:image:alt" content="ORKr smile mark and the words: The Daily Planner that helps you ORKestrate your agents">
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="simple.css?v=claudestart1216">
+<link rel="stylesheet" href="gamify.css?v=game1213a">
+<link rel="stylesheet" href="learn-template.css?v=6cfe047ac557">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://orkr.app/#organization","name":"ORKr","url":"https://orkr.app/","logo":{"@type":"ImageObject","url":"https://orkr.app/icon-512.png","width":512,"height":512},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"johnny@orkr.app","url":"https://orkr.app/support/"},"sameAs":["https://x.com/orkrapp"]},{"@type":"WebSite","@id":"https://orkr.app/#website","name":"ORKr","url":"https://orkr.app/","inLanguage":"en-US","publisher":{"@id":"https://orkr.app/#organization"}},{"@type":"SoftwareApplication","@id":"https://orkr.app/#app","name":"ORKr","url":"https://orkr.app/","description":"The planner app that helps you manage your AI agents, so you get more done and save time.","applicationCategory":"BusinessApplication","applicationSubCategory":"Planner","operatingSystem":"Web browser","image":"https://orkr.app/og-image-v2.png","publisher":{"@id":"https://orkr.app/#organization"},"featureList":["Goals and tasks with due dates","Set one of your own AI agents, such as Grok Bot or Claude, on each task","Agents connect through a remote MCP server at https://orkr.app/mcp with OAuth or a personal key","Review what each agent reports right on its task, in your one task list"],"offers":[{"@type":"Offer","name":"ORKr monthly","price":"9.99","priceCurrency":"USD","description":"Billed monthly. Starts with a 7-day free trial.","url":"https://orkr.app/support/"},{"@type":"Offer","name":"ORKr yearly","price":"99.99","priceCurrency":"USD","description":"Billed yearly.","url":"https://orkr.app/support/"}]}]}</script>
+<script defer data-domain="orkr.app" src="https://plausible.io/js/script.manual.js"></script>
+<script defer src="/plausible-orkr.js"></script>
+<script src="/theme.js"></script>
+</head>
+<body>
+<div id="sx-boot" aria-hidden="true"><img src="orkr-logo.svg" width="28" height="28" alt=""><b>ORKESTRATE</b></div>
+<script src="splash.js?v=marquee1213a"></script>
+<header class="top">
+  <a class="brand" href="#" id="home-link" aria-label="ORKr home"><img class="logo" src="orkr-logo.svg" width="22" height="22" alt="">ORKr</a>
+  <span class="top-tag">Your planner with an agent team · ORKestrated by ORKr</span>
+  <span class="top-r"><a class="ghost small btnlink" id="learn-link" href="learn/" data-lock="goals">Learn</a><button class="ghost small" id="my-plans-btn" type="button" data-lock="team"><span class="wide-only">My plans</span><span class="narrow-only">Plans</span> <span id="plan-count" class="pill">0</span></button><button class="ghost small" id="upgrade-btn" type="button" data-paywall>Upgrade</button></span>
+</header>
+<nav class="tabs" aria-label="Tools">
+  <button type="button" class="tab tab-build" data-bd-open><svg class="ork-ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#ork-agent"/></svg>Team</button>
+  <button type="button" class="tab tab-ork" data-rt-home data-lock="team"><svg class="ork-ic" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><use href="#ork-me"/></svg>Today</button>
+  <button type="button" class="tab" data-view="safety" data-lock="team">Start safe</button>
+  <button type="button" class="tab" data-view="notes" data-lock="team">Notes</button>
+  <button type="button" class="tab" data-view="reminders" data-lock="team">Reminders <span id="rem-count" class="pill due hidden">0</span></button>
+  <button type="button" class="tab" data-trips data-lock="goals">Trips</button>
+  <button type="button" class="tab" data-view="vault" data-lock="orkestra"><span class="lock-ico" aria-hidden="true"></span>Vault</button>
+</nav>
+
+<main class="wrap">
+  <section id="saved" class="card hidden" aria-label="Saved plans">
+    <div class="row-between o-pagehead"><h2 class="o-large">My plans</h2><button class="ghost small" type="button" id="close-saved">Close</button></div>
+    <button type="button" class="ghost small full-setup-btn" data-full-setup>+ Full plan setup (routines, roadmap, every option)</button>
+    <ul id="saved-list" class="saved-list"></ul>
+  </section>
+
+  <section id="intro" class="intro">
+    <header class="o-pagehead"><h1 class="o-large intro-h">The planner app that helps you manage your AI agents, so you get more done and save time.</h1></header>
+    <p class="tagline">Set a goal. ORKr <b>ORK</b>estrates the agents you need to reach it.</p>
+    <p class="works-with">Works with Grok, InstaClaw, Claude, Muse, Gemini, or whatever comes next. Every prompt copies into any of them.</p>
+    <details class="more"><summary>Learn more</summary>
+      <p>ORKr turns your goal into a short plan: which agents to set up, what to tell each one, and what to do first. Free, and nothing you type leaves this page.</p>
+      <button type="button" class="safe-link" data-view="safety">New and a little nervous? <b>Start safe</b> <span aria-hidden="true">→</span></button>
+    </details>
+  </section>
+
+  <form id="intake" novalidate>
+    <fieldset class="card q">
+      <legend><span class="num"></span> <span class="not-starter">What's your goal?</span><span class="only-starter">Your first goal</span></legend>
+      <p class="hint-muted only-starter">One goal is plenty to start. You can add more later.</p>
+      <textarea id="goal" rows="3" maxlength="400" placeholder="Example: Grow my YouTube channel to 10,000 subscribers" required></textarea>
+      <div class="demo-row"><button type="button" class="chip demo-chip" data-demo="soundhook">▶ Try an example: SoundHook launch</button></div>
+      <div data-lock="goals" class="tpl-wrap"><p class="tpl-h">Or pick a starter goal</p>
+      <div class="chips examples" id="templates" aria-label="Quick-start templates"></div></div>
+      <p class="err hidden" id="goal-err">Tell us the goal in a few words.</p>
+    </fieldset>
+
+    <fieldset class="card q" data-lock="team">
+      <legend><span class="num"></span> How long do you have?</legend>
+      <div class="seg" role="radiogroup" id="horizon">
+        <label><input type="radio" name="horizon" value="days"><span>Days</span></label>
+        <label><input type="radio" name="horizon" value="weeks" checked><span>Weeks</span></label>
+        <label><input type="radio" name="horizon" value="months"><span>Months</span></label>
+        <label><input type="radio" name="horizon" value="ongoing"><span>Ongoing</span></label>
+      </div>
+      <p class="hint hidden" id="horizon-hint"></p>
+    </fieldset>
+
+    <fieldset class="card q" data-lock="team">
+      <legend><span class="num"></span> What kind of work is it? <span class="sub">Up to 3</span></legend>
+      <div class="chips toggle" id="work"></div>
+      <input type="text" id="other-work" class="hidden" maxlength="80" placeholder="Describe the other work">
+      <p class="hint hidden" id="work-hint"></p>
+    </fieldset>
+
+    <fieldset class="card q" data-lock="team">
+      <legend><span class="num"></span> What resources do you have to help? <span class="sub">Pick all that apply</span></legend>
+      <div class="chips toggle" id="tools"></div>
+    </fieldset>
+
+    <fieldset class="card q" data-lock="team">
+      <legend><span class="num"></span> How much time can you give it?</legend>
+      <div class="seg stack" role="radiogroup" id="capacity">
+        <label><input type="radio" name="capacity" value="low"><span><b>Low</b> Under 30 min a day</span></label>
+        <label><input type="radio" name="capacity" value="medium" checked><span><b>Medium</b> 30 to 90 min</span></label>
+        <label><input type="radio" name="capacity" value="high"><span><b>High</b> I check in often</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="card q">
+      <legend><span class="num"></span> Where will you run your agents? <span class="sub">Pick all you use</span></legend>
+      <div class="seg plat5 multi" role="group" id="platform" aria-label="AI tools you use">
+        <label><input type="checkbox" name="platform" value="grok"><span>Grok</span></label>
+        <label><input type="checkbox" name="platform" value="instaclaw"><span>InstaClaw</span></label>
+        <label><input type="checkbox" name="platform" value="claude"><span>Claude</span></label>
+        <label><input type="checkbox" name="platform" value="muse"><span>Muse</span></label>
+        <label><input type="checkbox" name="platform" value="gemini"><span>Gemini</span></label>
+        <label><input type="checkbox" name="platform" value="other"><span>Other</span></label>
+      </div>
+      <p class="hint-muted" id="platform-note"></p>
+    </fieldset>
+
+    <fieldset class="card q" data-lock="team">
+      <legend><span class="num"></span> How will you know it's working? <span class="sub">Optional</span></legend>
+      <textarea id="success" rows="2" maxlength="300" placeholder="Example: 10,000 subscribers and monetization back on"></textarea>
+    </fieldset>
+
+    <fieldset class="card q soft" id="safety-check" data-lock="team">
+      <legend>Quick safety check <span class="sub">Optional</span></legend>
+      <label class="check"><input type="checkbox" value="secrets"> No passwords, cards, or codes in chats.</label>
+      <label class="check"><input type="checkbox" value="approve"> Agents draft. I approve before anything goes out.</label>
+      <label class="check"><input type="checkbox" value="small"> I'll start with a low-stakes task.</label>
+    </fieldset>
+
+    <p class="fine">Private: nothing you type leaves this page.</p>
+    <div class="sticky-cta"><button type="submit" class="primary big" id="generate"><span class="not-starter">Set up my agents</span><span class="only-starter">Build my first agent</span></button></div>
+  </form>
+
+  <section id="output" class="hidden" aria-live="polite"></section>
+</main>
+
+<footer class="foot">
+  <p class="foot-links"><a href="pricing/">Pricing</a> · <a href="builders/">MCP Directory</a> · <a href="learn/">Learn</a> · <a href="learn/orkr-vs-todoist-for-managing-ai-agents/">ORKr vs Todoist</a> · <a href="learn/orkr-vs-motion-ai-planner/">ORKr vs Motion</a> · <a href="learn/orkr-vs-notion-for-managing-ai-agents/">ORKr vs Notion</a> · <a href="support/">Support</a> · <a href="privacy/">Privacy</a></p>
+  <p>ORKr is an independent tool. It is not made by or affiliated with SpaceX, xAI, Anthropic, Google, InstaClaw, Muse, or any AI provider, and it uses no platform logos. Plans are suggestions, so read every prompt before you use it.</p>
+</footer>
+
+<div id="checkin" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ci-title"></div>
+<div id="ops-sheet" class="modal hidden" role="dialog" aria-modal="true" aria-label="ORKr plan tools"></div>
+<div id="sheet" class="modal hidden" role="dialog" aria-modal="true" aria-label="ORKr tools"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="levels.js"></script>
+<script src="engine.js"></script>
+<script src="tracker.js"></script>
+<script src="trips.js"></script>
+<script src="teams.js"></script>
+<script src="timeline.js"></script>
+<script src="notes.js"></script>
+<script src="reminders.js"></script>
+<script src="vault.js"></script>
+<script src="ops.js"></script>
+<script src="projects.js"></script>
+<script src="ritual.js?v=fullnote1214a"></script>
+<script src="week.js"></script>
+<script src="icons.js"></script>
+<script src="backup.js"></script>
+<script src="demo.js"></script>
+<script src="app.js?v=f5db43d55d6f"></script>
+<script src="features.js"></script>
+<script src="team-hub.js"></script>
+<script src="ops-ui.js"></script>
+<script src="agent-sheet.js"></script>
+<script src="projects-ui.js"></script>
+<script src="week-ui.js"></script>
+<script src="ritual-ui.js"></script>
+<script src="builder.js"></script>
+<script src="builder-ui.js"></script>
+<script src="safety-track.js?v=a5b1e00aa948"></script>
+<script src="trips-ui.js"></script>
+<script src="teams-ui.js"></script>
+<script src="orkr-track.js"></script>
+<script src="paywall.js"></script>
+<script src="reply.js?v=abeaa1edce92"></script>
+<script src="learn-template.js?v=75b0678781fb"></script>
+<script src="plan-2027-starter.js?v=57c415fbb6ef"></script>
+<script src="apps-catalog.js?v=6ba0ba98a0be"></script>
+<script src="voice-task.js?v=fullnote1214a"></script>
+<script src="gamify.js?v=game1213a"></script>
+<script src="simple-ui.js?v=claudestart1216"></script>
+<script src="sheet-back.js?v=sweepfix1214"></script>
+<script src="mcp-preview.js"></script>
+<script src="billing.js"></script>
+</body>
+</html>
