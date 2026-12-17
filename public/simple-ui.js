@@ -1688,6 +1688,7 @@
       <div class="sx-gw-f"><label class="sx-gw-l" for="sx-cw-url">Server URL</label><input id="sx-cw-url" class="sx-gw-in sx-gw-mono" type="text" value="${esc(CLAUDE_URL)}" readonly inputmode="url"></div>
       <a class="sx-btn sx-primary sx-gw-go sx-cw-go" href="${esc(CLAUDE_GO)}" target="_blank" rel="noopener" data-sx="claude-go" data-k="${esc(key)}">Go<span class="sx-sr"> (opens Claude in a new tab)</span></a>
       ${after}
+      <p class="sx-gw-say">No Claude account? <a href="https://claude.ai" target="_blank" rel="noopener">Try Claude free or pick a paid plan<span class="sx-sr"> (opens in a new tab)</span></a>, then come back and tap Go. A free account allows one custom connector.</p>
       ${approveLine()}
       <p class="sx-gw-note">Claude shows as not connected until it makes its first real call to ORKr. ORKr assigns the task and records the report. Claude does the work in your own Claude account.</p></section>`;
   }
