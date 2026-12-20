@@ -2,9 +2,16 @@
 
 The planner app that helps you manage your AI agents, so you get more done and save time.
 
-A person adds a task, picks an agent (Grok, Claude or Gemini), the agent works it and reports back, and the person reviews the result and checks it off. Agents connect to ORKr as an app connector at `https://orkr.app/mcp`.
+A person adds a task, picks an agent (Grok or Claude), the agent works it and reports back, and the person reviews the result and checks it off. Agents connect to ORKr as an app connector at `https://orkr.app/mcp`.
 
-This copy is shared privately for security review. Please do not redistribute it.
+This repository is public and open source for Grok Bot marketplace security review.
+
+## How to test the MCP connector
+
+1. Open `https://orkr.app` and start a free plan (no credit card or test credentials required).
+2. Add a task assigned to Grok.
+3. Connect `https://orkr.app/mcp` in Grok Bot and approve the OAuth prompt.
+4. Test the MCP tools: `list_goals`, `get_next_task`, `report_status`, `ask_user`, and `add_note`.
 
 ## Where the MCP connector code lives
 
